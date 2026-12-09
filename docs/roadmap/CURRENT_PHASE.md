@@ -1,0 +1,3 @@
+# Current phase
+
+Phase 02 core runtime documentation passed its design gates as of 2026-12-09; see [Phase 02 plan](PHASE_02.md), [runtime contracts](../architecture/runtime/INDEX.md) and [handover](../handovers/PHASE_02_HANDOVER.md). Phase 01 foundation remains PARTIAL: Windows/MSVC validation and live Codex agent/hook discovery remain open. `mitra-os` is the proposed repository identifier and `mitra` the proposed CLI. All upcoming phases remain documentation-only until owner authorization for implementation. See [Phase 01 handover](../handovers/PHASE_01_HANDOVER.md) and [roadmap](MASTER_ROADMAP.md).
