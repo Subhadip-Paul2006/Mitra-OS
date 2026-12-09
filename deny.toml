@@ -1,0 +1,5 @@
+[advisories]
+ignore = []
+
+[licenses]
+confidence-threshold = 0.8

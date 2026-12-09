@@ -1,0 +1,79 @@
+[[subsystem]]
+id = "core"
+display_name = "Mitra Core"
+responsibility = "runtime, event bus, state, resources, IPC, task lifecycle and cancellation"
+dependencies = []
+future_interface = "event and task contracts"
+status = "PLANNED"
+
+[[subsystem]]
+id = "brain"
+display_name = "Mitra Brain"
+responsibility = "providers, routing, quota, context and memory"
+dependencies = ["core"]
+future_interface = "bounded provider request"
+status = "PLANNED"
+
+[[subsystem]]
+id = "voice"
+display_name = "Mitra Voice"
+responsibility = "capture, wake words, VAD, STT, TTS and language intents"
+dependencies = ["core", "brain"]
+future_interface = "audio and intent events"
+status = "PLANNED"
+
+[[subsystem]]
+id = "code"
+display_name = "Mitra Code"
+responsibility = "TUI, exploration, editing, commands, testing and checkpoints"
+dependencies = ["core", "brain", "system"]
+future_interface = "authorized coding job"
+status = "PLANNED"
+
+[[subsystem]]
+id = "connect"
+display_name = "Mitra Connect"
+responsibility = "MCP, native adapters, OAuth, permissions and offline sync"
+dependencies = ["core", "system"]
+future_interface = "capability-scoped connector"
+status = "PLANNED"
+
+[[subsystem]]
+id = "research"
+display_name = "Mitra Research"
+responsibility = "HTTP, extraction, browsers, evidence and citations"
+dependencies = ["core", "brain", "connect"]
+future_interface = "source evidence bundle"
+status = "PLANNED"
+
+[[subsystem]]
+id = "tasks"
+display_name = "Mitra Tasks"
+responsibility = "schedule, triggers, workflows, notifications and recovery"
+dependencies = ["core", "system"]
+future_interface = "durable job record"
+status = "PLANNED"
+
+[[subsystem]]
+id = "system"
+display_name = "Mitra System"
+responsibility = "Windows API, processes, files, desktop and hardware"
+dependencies = ["core"]
+future_interface = "permission-checked operation"
+status = "PLANNED"
+
+[[subsystem]]
+id = "health"
+display_name = "Mitra Health"
+responsibility = "medical information, privacy and reminders"
+dependencies = ["core", "brain", "tasks"]
+future_interface = "information-only response"
+status = "PLANNED"
+
+[[subsystem]]
+id = "desktop"
+display_name = "Mitra Desktop"
+responsibility = "GUI, tray, settings, managers and installer lifecycle"
+dependencies = ["core", "connect", "tasks"]
+future_interface = "user-session UI event"
+status = "PLANNED"

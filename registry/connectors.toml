@@ -1,0 +1,181 @@
+[[connector]]
+id = "notepad-files"
+purpose = "local notes"
+required_permissions = ["file-read", "file-write"]
+authentication = "none"
+network = "offline"
+offline_capability = "possible"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "offline-calendar"
+purpose = "local calendar"
+required_permissions = ["calendar-read", "calendar-write"]
+authentication = "none"
+network = "offline"
+offline_capability = "possible"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "google-calendar"
+purpose = "cloud calendar"
+required_permissions = ["calendar-read", "calendar-write"]
+authentication = "OAuth"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "google-maps"
+purpose = "maps and places"
+required_permissions = ["network", "location"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "youtube"
+purpose = "video metadata"
+required_permissions = ["network"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "google-drive"
+purpose = "cloud files"
+required_permissions = ["file-read", "file-write"]
+authentication = "OAuth"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "gmail"
+purpose = "mail"
+required_permissions = ["mail-read", "mail-send"]
+authentication = "OAuth"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "github"
+purpose = "repositories"
+required_permissions = ["repo-read", "repo-write"]
+authentication = "OAuth or token"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "telegram"
+purpose = "messaging"
+required_permissions = ["message-read", "message-send"]
+authentication = "bot token"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "slack"
+purpose = "messaging"
+required_permissions = ["message-read", "message-send"]
+authentication = "OAuth"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "obsidian"
+purpose = "local vault"
+required_permissions = ["file-read", "file-write"]
+authentication = "none"
+network = "offline"
+offline_capability = "possible"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "openstreetmap"
+purpose = "map data"
+required_permissions = ["network", "location"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "obscura"
+purpose = "browser candidate"
+required_permissions = ["browser", "network"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[connector]]
+id = "chrome-edge"
+purpose = "existing-browser integration"
+required_permissions = ["browser"]
+authentication = "user-session permission"
+network = "mixed"
+offline_capability = "possible"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"

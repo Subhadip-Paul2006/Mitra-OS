@@ -1,0 +1,11 @@
+[package]
+name = "mitra"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+mitra-core = { path = "../../crates/mitra-core" }
+
+[lints]
+workspace = true
