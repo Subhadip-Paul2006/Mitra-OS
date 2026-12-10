@@ -24,4 +24,3 @@
 | MITRA-RT-002 | Adapters depend on Core contracts | [IMPLEMENTATION_CONTRACT](../architecture/runtime/IMPLEMENTATION_CONTRACT.md) | Mitra Core | [View](../architecture/visuals/phase-02/core-runtime.html) | M1 | dependency audit | Documented; implementation pending |
 
 Acceptance for each row requires the documented behavior and named future test to pass on authorized implementation. Documentation verification means the specification and links exist; it does not imply design approval, code, benchmark or runtime test. [Phase 02 handover](../handovers/PHASE_02_HANDOVER.md) records actual validation.
-
