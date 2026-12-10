@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\event-routing.architecture.json",
+    "sha256": "74c40b94b4c3c4aea78f79ed64bae6e255266cf5e4a65d3a2f5250f98ec2ea45",
+    "bytes": 2468
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\event-routing.html",
+    "sha256": "6435c0ce7799a0281528d81e9516e5305c98451c1931560c305f71b1c65ca668",
+    "bytes": 936040
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\event-routing-final\\event-routing.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\event-routing-final\\event-routing.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\event-routing-final\\event-routing.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-09T15:07:00.981Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15917,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

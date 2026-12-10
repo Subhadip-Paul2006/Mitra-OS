@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-orchestration.architecture.json",
+    "sha256": "64c67a3cbd8c432364c21fb48fe5c4671f52733d9cfb05621db196611a63a5ed",
+    "bytes": 2625
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-orchestration.html",
+    "sha256": "f346485b2eea9e740eb9790eed9d67929f571681407de0b16a998d3571e42642",
+    "bytes": 937601
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\task-orchestration-final\\task-orchestration.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\task-orchestration-final\\task-orchestration.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\task-orchestration-final\\task-orchestration.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-09T15:07:00.981Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 10247,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

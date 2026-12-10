@@ -1,0 +1,103 @@
+[[provider]]
+id = "gemini"
+purpose = "general model"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "nvidia-nim"
+purpose = "hosted inference"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "openrouter"
+purpose = "model routing"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "groq"
+purpose = "inference"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "cerebras"
+purpose = "inference"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "hugging-face"
+purpose = "model hosting"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "medgemma-endpoint"
+purpose = "medical information model"
+required_permissions = ["model-request"]
+authentication = "UNVERIFIED"
+network = "online"
+offline_capability = "none verified"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"
+
+[[provider]]
+id = "local-inference"
+purpose = "optional CPU inference"
+required_permissions = ["local-model"]
+authentication = "none"
+network = "offline"
+offline_capability = "possible"
+resources = "UNVERIFIED; measure on 4 GB hardware"
+free_tier = "UNVERIFIED"
+privacy = "Local-first; review scopes before enabling"
+implementation = "PLANNED"
+blockers = "Terms, permissions, compatibility and resources unverified"

@@ -1,0 +1,3 @@
+# Development setup
+
+Windows PowerShell, Git and Rust are required for the existing minimal foundation. Run `scripts/bootstrap.ps1` for prerequisites, `scripts/doctor.ps1` for status and `scripts/validate.ps1` for checks. Python/uv and Graphify are development-only. Node.js, Archify and Mermaid tooling are optional development tools for architecture artifacts and syntax checks; setup is in [Archify workflow](ARCHIFY_WORKFLOW.md). No new crate, feature or runtime dependency is authorized during documentation-only phases. This host lacked C: space for an MSVC download; installed GNU Rust validated the foundation, while MSVC compatibility remains open.

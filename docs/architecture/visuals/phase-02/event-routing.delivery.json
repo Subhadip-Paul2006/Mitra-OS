@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bfd990aa-443c-4f72-999b-6d02f89f4d43",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\event-routing.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\event-routing.html",
+  "specification": {
+    "sha256": "74c40b94b4c3c4aea78f79ed64bae6e255266cf5e4a65d3a2f5250f98ec2ea45",
+    "bytes": 2468
+  },
+  "artifact": {
+    "sha256": "6435c0ce7799a0281528d81e9516e5305c98451c1931560c305f71b1c65ca668",
+    "bytes": 936040
+  }
+}

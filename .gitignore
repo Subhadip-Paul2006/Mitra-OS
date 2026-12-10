@@ -24,3 +24,5 @@
 *.pth
 /.venv/
 __pycache__/
+/docs/architecture/visuals/phase-02/evidence/*/
+!/docs/architecture/visuals/phase-02/evidence/*-final/

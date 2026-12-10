@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "SessionStart": [{"hooks":[{"type":"command","command":"true","commandWindows":"powershell -NoProfile -File .codex/hooks/foundation.ps1 SessionStart","timeout":5}]}],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-check"
+          }
+        ]
+      },
+      {"matcher":"Bash","hooks":[{"type":"command","command":"true","commandWindows":"powershell -NoProfile -File .codex/hooks/foundation.ps1 PreToolUse","timeout":5}]}
+    ],
+    "PostToolUse": [{"matcher":"^apply_patch$","hooks":[{"type":"command","command":"true","commandWindows":"powershell -NoProfile -File .codex/hooks/foundation.ps1 PostToolUse","timeout":5}]}],
+    "Stop": [{"hooks":[{"type":"command","command":"true","commandWindows":"powershell -NoProfile -File .codex/hooks/foundation.ps1 Stop","timeout":5}]}]
+  }
+}

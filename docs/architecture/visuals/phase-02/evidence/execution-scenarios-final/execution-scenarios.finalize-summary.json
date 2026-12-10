@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\execution-scenarios.explainer.json",
+    "sha256": "f335f366b652f409365cf9e10cbc062aa6a2aeccda1ba2735dec85da11cae863",
+    "bytes": 3379
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\execution-scenarios.html",
+    "sha256": "a749049d836f93e51ee839511f0191f17f8ee1632e229976885cdb8a0ae399f6",
+    "bytes": 190820
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\execution-scenarios-final\\execution-scenarios.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\execution-scenarios-final\\execution-scenarios.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\evidence\\execution-scenarios-final\\execution-scenarios.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-09T15:07:00.981Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15021,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

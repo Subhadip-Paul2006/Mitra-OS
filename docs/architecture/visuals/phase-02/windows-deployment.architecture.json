@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Windows process deployment",
+    "subtitle": "Phase 02 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-02/windows-deployment.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "CLI",
+      "sublabel": "Ordinary user command line"
+    },
+    {
+      "id": "n1",
+      "type": "external",
+      "label": "Desktop session",
+      "sublabel": "Audio, UI and notifications"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Core user process",
+      "sublabel": "User-token lifecycle owner"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Named pipe",
+      "sublabel": "Authenticated local channel"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "On-demand worker",
+      "sublabel": "Isolated capability execution"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Non-model action authorization"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Optional helper",
+      "sublabel": "Explicit UAC and allowlist"
+    },
+    {
+      "id": "n7",
+      "type": "database",
+      "label": "Local store",
+      "sublabel": "Per-user durable state"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n2",
+      "to": "n7",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/runtime/WINDOWS_PROCESS_MODEL.md"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Independent permission check before consequential effects",
+        "All queues and workers require bounded ownership"
+      ]
+    }
+  ]
+}
+

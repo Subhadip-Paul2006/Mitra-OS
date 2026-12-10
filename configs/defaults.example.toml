@@ -1,0 +1,3 @@
+profile = "ultra-lite"
+offline_first = true
+zero_cost_only = true

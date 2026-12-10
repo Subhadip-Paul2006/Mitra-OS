@@ -1,0 +1,3 @@
+# Capabilities require explicit authorization.
+[connectors]
+enabled = []

@@ -1,0 +1,5 @@
+# Codex hooks
+
+Project hooks live in ../../.codex/hooks.json and use the documented SessionStart, PreToolUse, PostToolUse and Stop events. Graphify's installer also registered its own no-op Bash PreToolUse check. The foundation script reads bounded JSON from stdin, reports a compact phase/graph status on session start, denies a small set of obvious destructive shell commands, marks a present graph stale after apply_patch, and warns at Stop when stale. Run ../../tests/foundation/test_hooks.ps1 for synthetic input checks.
+
+Limitations: project hooks load only in trusted project layers; the owner must review hook trust. Hook errors, timeouts or alternate tool paths may permit an action. Relative script commands assume the session starts at repository root. No hook provides OS privilege separation or proves validation occurred. PreToolUse cannot implement a complete command parser or reliably detect every secret index path; actual authorization belongs to the runtime permission gate. No unsupported event is registered.

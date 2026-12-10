@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e9eaa282-dc39-43b3-b6f7-5199b717af2d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\recovery-architecture.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\recovery-architecture.html",
+  "specification": {
+    "sha256": "a5d0d0d01cd9dec3e45e9309d1518cf72ff8673ed1c72eb69ec48e62d0ed3841",
+    "bytes": 2750
+  },
+  "artifact": {
+    "sha256": "8d6c5de0df88ad1b2bb99ea65bc189b296dce8812287ba1496b0889ab83e4a59",
+    "bytes": 938035
+  }
+}

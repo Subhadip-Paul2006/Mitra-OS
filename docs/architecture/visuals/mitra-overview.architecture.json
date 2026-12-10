@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS proposed system boundaries",
+    "subtitle": "Architecture design only; no runtime services are implemented",
+    "output": "docs/architecture/visuals/mitra-overview.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "user", "type": "external", "label": "Owner", "sublabel": "Consent and cancellation" },
+    { "id": "desktop", "type": "frontend", "label": "Mitra Desktop", "sublabel": "User-session interface" },
+    { "id": "core", "type": "backend", "label": "Mitra Core", "sublabel": "Events and task lifecycle" },
+    { "id": "policy", "type": "security", "label": "Permission gate", "sublabel": "Deterministic policy" },
+    { "id": "system", "type": "backend", "label": "Mitra System", "sublabel": "Windows operations" },
+    { "id": "tasks", "type": "backend", "label": "Mitra Tasks", "sublabel": "Durable jobs" },
+    { "id": "store", "type": "database", "label": "Local state", "sublabel": "Proposed SQLite" },
+    { "id": "brain", "type": "backend", "label": "Mitra Brain", "sublabel": "Optional model routing" },
+    { "id": "connect", "type": "backend", "label": "Mitra Connect", "sublabel": "Scoped adapters" },
+    { "id": "external", "type": "cloud", "label": "External services", "sublabel": "Optional and consented" }
+  ],
+  "connections": [
+    { "id": "request", "from": "user", "to": "desktop", "label": "request" },
+    { "id": "dispatch", "from": "desktop", "to": "core", "label": "submit intent" },
+    { "id": "authorize", "from": "core", "to": "policy", "label": "check action", "variant": "security" },
+    { "id": "execute", "from": "policy", "to": "system", "label": "authorized only", "variant": "security" },
+    { "id": "schedule", "from": "core", "to": "tasks", "label": "queue job" },
+    { "id": "persist", "from": "tasks", "to": "store", "label": "persist state" },
+    { "id": "route", "from": "core", "to": "brain", "label": "optional inference" },
+    { "id": "adapter", "from": "core", "to": "connect", "label": "scoped capability" },
+    { "id": "network", "from": "connect", "to": "external", "label": "consented access", "variant": "security" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Scope", "items": ["Design proposal, not a deployment diagram", "Mitra Voice, Code, Research and Health are detailed in Markdown views"] },
+    { "dot": "rose", "title": "Control", "items": ["The model never authorizes its own action", "Network and Windows effects require scoped policy"] }
+  ]
+}

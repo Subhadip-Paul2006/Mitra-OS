@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1c3985bf-78ed-4509-af88-0e903aaf3a62",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\windows-deployment.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\windows-deployment.html",
+  "specification": {
+    "sha256": "c43d4af7472065fcccaf92ff07f56acafaaa819c557c21824c041401eff10675",
+    "bytes": 2648
+  },
+  "artifact": {
+    "sha256": "798ac1bdb6ffaf6ec45d17aa8609f76b76c99f26e26613b0141fb88b3186770d",
+    "bytes": 938252
+  }
+}

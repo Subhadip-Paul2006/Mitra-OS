@@ -1,0 +1,7 @@
+[ultra_lite]
+max_worker_threads = 2
+load_general_llm_at_startup = false
+
+[standard]
+max_worker_threads = 4
+load_general_llm_at_startup = false
