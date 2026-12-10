@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Eight Mitra OS runtime execution paths",
+    "id": "mitra-phase-02-scenarios"
+  },
+  "answer": {
+    "summary": "Each proposed path enters Mitra Core, receives bounded admission and an independent permission decision before consequential work.",
+    "reasons": [
+      "Deterministic local commands and reminders can work without AI or internet when their local dependencies are healthy.",
+      "Research, coding and connector tasks receive scoped worker leases and cannot grant their own permissions.",
+      "Emergency stop and crash recovery prioritize durable state; an uncertain external effect is never blindly repeated."
+    ],
+    "scope": "Phase 02 design proposal only. Eight scenarios are documented in docs/architecture/runtime/EXECUTION_SCENARIOS.md; no execution path is implemented."
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Windows named pipe security reference for local IPC boundary",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights"
+    }
+  ],
+  "panels": [
+    {
+      "id": "local",
+      "title": "Local and foreground work",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "local-steps",
+          "items": [
+            {
+              "id": "offline",
+              "text": "A — Offline Notepad",
+              "detail": "Voice intent uses deterministic routing, target authorization and Mitra System."
+            },
+            {
+              "id": "reminder",
+              "text": "C — Cached reminder",
+              "detail": "Mitra Tasks uses durable local schedule and delivery records."
+            },
+            {
+              "id": "pressure",
+              "text": "G — Memory pressure",
+              "detail": "Resource admission favors short foreground voice and degrades research."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "title": "Optional and external work",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "online-steps",
+          "items": [
+            {
+              "id": "research",
+              "text": "B — Online research",
+              "detail": "Bounded retrieval, source evidence and optional quota-checked AI."
+            },
+            {
+              "id": "code",
+              "text": "D — Coding task",
+              "detail": "Scoped workspace, owned worker and test evidence."
+            },
+            {
+              "id": "revoked",
+              "text": "H — Revoked connector",
+              "detail": "Suspend mutation, notify owner and require fresh authorization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Stop and uncertainty",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "recovery-steps",
+          "items": [
+            {
+              "id": "stop",
+              "text": "E — Emergency stop",
+              "detail": "Close admission, propagate cancellation and reconcile effects."
+            },
+            {
+              "id": "crash",
+              "text": "F — Crash after submit",
+              "detail": "Hold uncertain outcome until reliable receipt or manual reconciliation."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra runtime security",
+    "subtitle": "Phase 02 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-02/runtime-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Untrusted input",
+      "sublabel": "Voice, web, model or MCP content"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Core validator",
+      "sublabel": "Validates typed provenance"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Independent scoped action check"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Scoped worker",
+      "sublabel": "Bounded capability execution"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Optional helper",
+      "sublabel": "Elevated allowlisted operation"
+    },
+    {
+      "id": "n5",
+      "type": "cloud",
+      "label": "External service",
+      "sublabel": "Consented remote effect"
+    },
+    {
+      "id": "n6",
+      "type": "database",
+      "label": "Protected store",
+      "sublabel": "ACL and sensitive data isolation"
+    },
+    {
+      "id": "n7",
+      "type": "database",
+      "label": "Audit",
+      "sublabel": "Records decisions and effects"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n3",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n1",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n2",
+      "to": "n7",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/runtime/RUNTIME_SECURITY.md"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Independent permission check before consequential effects",
+        "All queues and workers require bounded ownership"
+      ]
+    }
+  ]
+}
+

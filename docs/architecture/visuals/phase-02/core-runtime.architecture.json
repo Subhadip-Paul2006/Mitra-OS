@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Core proposed runtime",
+    "subtitle": "Phase 02 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-02/core-runtime.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Client",
+      "sublabel": "Submits bounded intent"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Admission",
+      "sublabel": "Checks schema and capacity"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Independent effect authorization"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Task journal",
+      "sublabel": "Persists state and effect intent"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Dispatcher",
+      "sublabel": "Assigns fair attempt leases"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Capability registry",
+      "sublabel": "Advertises typed capabilities"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Workers",
+      "sublabel": "Runs bounded owned work"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Supervisor",
+      "sublabel": "Monitors health and shutdown"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n7",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e7",
+      "from": "n7",
+      "to": "n6",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/runtime/CORE_RUNTIME.md"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Independent permission check before consequential effects",
+        "All queues and workers require bounded ownership"
+      ]
+    }
+  ]
+}
+

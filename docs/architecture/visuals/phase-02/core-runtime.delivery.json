@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e4af46c3-fd52-4891-989a-02fafe9b1d98",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\core-runtime.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\core-runtime.html",
+  "specification": {
+    "sha256": "39e63ce7e4289f337c9122e5642e6cdd467382b3be41406113701cb68aec843c",
+    "bytes": 2719
+  },
+  "artifact": {
+    "sha256": "f7fc45486d7716274420fb8c3525bb179ed34a38c99c8a239e7284e1744d4142",
+    "bytes": 938913
+  }
+}

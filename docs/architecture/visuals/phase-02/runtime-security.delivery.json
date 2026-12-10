@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9260397a-366b-4a0a-8a21-6939bf3820ce",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\runtime-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\runtime-security.html",
+  "specification": {
+    "sha256": "b1d5543a1ae7ad0d2aba2566f18c1a9abcf3e1ad02b269c6d89dc24345163970",
+    "bytes": 2653
+  },
+  "artifact": {
+    "sha256": "7d32fb71fcec21ee39a24974756e8a867ffd52290ec584776f6e3109840a1f16",
+    "bytes": 938418
+  }
+}

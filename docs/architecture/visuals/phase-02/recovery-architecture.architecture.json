@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra crash recovery",
+    "subtitle": "Phase 02 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-02/recovery-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "database",
+      "label": "Task journal",
+      "sublabel": "Durable tasks and transitions"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Pending action",
+      "sublabel": "Intent committed before submit"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "External connector",
+      "sublabel": "Scoped external effect"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Crash scan",
+      "sublabel": "Finds interrupted attempts"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Reconciler",
+      "sublabel": "Queries outcome before replay"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Proof of outcome",
+      "sublabel": "Reliable receipt or no-effect proof"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Recovery required",
+      "sublabel": "Blocks uncertain operation"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Final state",
+      "sublabel": "Commits proven result"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n0",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n4",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "n7",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e7",
+      "from": "n6",
+      "to": "n7",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/runtime/PERSISTENCE_AND_RECOVERY.md"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Independent permission check before consequential effects",
+        "All queues and workers require bounded ownership"
+      ]
+    }
+  ]
+}
+

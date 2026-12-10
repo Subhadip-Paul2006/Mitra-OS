@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6d73f4eb-c77f-4503-9148-c0fb678eff26",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-lifecycle.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-lifecycle.html",
+  "specification": {
+    "sha256": "7c04f1c2df7a8a320bd548aeed7e73abc879503b804276b8b26f730c57e9b2fc",
+    "bytes": 2897
+  },
+  "artifact": {
+    "sha256": "90e8af19ed476537506d181952134c1e93eb68762c779c9adb5fbd11fab61a8e",
+    "bytes": 939560
+  }
+}

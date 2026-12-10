@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra task orchestration",
+    "subtitle": "Phase 02 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-02/task-orchestration.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Intent",
+      "sublabel": "Voice, CLI or schedule request"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Validation",
+      "sublabel": "Checks input and deadline"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Planner",
+      "sublabel": "Chooses bounded deterministic plan"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Checks action and target scope"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Resource admission",
+      "sublabel": "Reserves memory and concurrency"
+    },
+    {
+      "id": "n5",
+      "type": "database",
+      "label": "Journal",
+      "sublabel": "Persists task and attempt"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Worker",
+      "sublabel": "Executes scoped capability"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Result",
+      "sublabel": "Commits outcome and feedback"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n6",
+      "to": "n7",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/runtime/TASK_ORCHESTRATION.md"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Independent permission check before consequential effects",
+        "All queues and workers require bounded ownership"
+      ]
+    }
+  ]
+}
+

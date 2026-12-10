@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8bed8064-f432-4a27-92b7-7af29ae344f4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-orchestration.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-02\\task-orchestration.html",
+  "specification": {
+    "sha256": "64c67a3cbd8c432364c21fb48fe5c4671f52733d9cfb05621db196611a63a5ed",
+    "bytes": 2625
+  },
+  "artifact": {
+    "sha256": "f346485b2eea9e740eb9790eed9d67929f571681407de0b16a998d3571e42642",
+    "bytes": 937601
+  }
+}
