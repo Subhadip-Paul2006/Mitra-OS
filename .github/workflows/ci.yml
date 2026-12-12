@@ -12,6 +12,15 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Install MinGW-w64
+        shell: pwsh
+        run: choco install mingw-w64 --no-progress -y
+      - name: Set CC for GNU target
+        shell: pwsh
+        run: |
+          $gcc = Get-Command gcc -ErrorAction SilentlyContinue
+          if (-not $gcc) { throw "gcc not found in PATH after mingw-w64 install" }
+          echo "CC_x86_64_pc_windows_gnu=$($gcc.Source)" >> $GITHUB_ENV
       - name: Validate foundation
         shell: pwsh
         run: ./scripts/validate.ps1
