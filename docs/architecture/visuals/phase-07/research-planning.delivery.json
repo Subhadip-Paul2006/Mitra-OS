@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "60dff327-75b0-41f5-a59d-3a8997362f44",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\research-planning.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\research-planning.html",
+  "specification": {
+    "sha256": "ad110e1476c1237e54d5b9a8058e456f72497452c7051eff7cdb8d3617c656df",
+    "bytes": 2495
+  },
+  "artifact": {
+    "sha256": "a2857215b711e56bf3af8cf79a942b9b328169b8ff38ae08351994cfe3d55ad0",
+    "bytes": 936376
+  }
+}

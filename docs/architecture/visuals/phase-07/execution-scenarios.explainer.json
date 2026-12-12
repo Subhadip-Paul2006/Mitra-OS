@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Execution Scenarios",
+    "id": "mitra-phase-07-execution-scenarios"
+  },
+  "answer": {
+    "summary": "Twenty-four end-to-end research scenarios are specified as proposed architecture descriptions: simple factual research, multi-source technical research, deep research with iterative searches, academic literature comparison, official API documentation research, GitHub repository research, static page HTTP retrieval, Obscura-assisted retrieval (UNVERIFIED), Chrome/Edge dynamic page retrieval, PDF extraction with page citations, contradictory source claims, outdated official documentation, inaccessible source, provider rate limit, browser process crash, malicious webpage prompt injection, SSRF attempt, user cancellation, interrupted research resume after restart, research report export, sensitive user documents, budget exhaustion, citation verification failure, and research source stored in memory with consent. All scenarios unimplemented; all provider/API claims UNVERIFIED.",
+    "reasons": [
+      "Each scenario has a Mermaid sequence diagram in EXECUTION_SCENARIOS.md.",
+      "Scenarios cover retrieval, browser, evidence, citation, security, memory, and recovery.",
+      "Every scenario documents preconditions, actions, and user-visible outcomes.",
+      "No scenario is executed; no live research or API calls occur."
+    ],
+    "scope": "Phase 07 documentation proposal only; see docs/architecture/research/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 07 Research Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/research/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "scenario-list",
+      "title": "The 24 required scenarios",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenarios",
+          "items": [
+            { "id": "s1", "text": "Simple factual research", "detail": "Quick lookup with citation" },
+            { "id": "s2", "text": "Multi-source technical research", "detail": "API compatibility across sources" },
+            { "id": "s3", "text": "Deep research with iterative searches", "detail": "Max depth 3, contradiction-driven refinement" },
+            { "id": "s4", "text": "Academic literature comparison", "detail": "Open-access full text, citations" },
+            { "id": "s5", "text": "Official API documentation research", "detail": "Vendor docs, validated API facts" },
+            { "id": "s6", "text": "GitHub repository research", "detail": "README + source, content hash" },
+            { "id": "s7", "text": "Static page HTTP retrieval", "detail": "Mode 1 retrieval, provenance" },
+            { "id": "s8", "text": "Obscura-assisted retrieval (UNVERIFIED)", "detail": "Ambiguous identity, provider-neutral fallback" },
+            { "id": "s9", "text": "Chrome/Edge dynamic page retrieval", "detail": "Isolated profile, explicit consent" },
+            { "id": "s10", "text": "PDF extraction with page citations", "detail": "Document parser, page locators" },
+            { "id": "s11", "text": "Contradictory source claims", "detail": "8-category contradiction analysis" },
+            { "id": "s12", "text": "Outdated official documentation", "detail": "Freshness check, warning" },
+            { "id": "s13", "text": "Source inaccessible", "detail": "Partial report, inaccessible noted" },
+            { "id": "s14", "text": "Provider rate limit", "detail": "429 backoff, next provider" },
+            { "id": "s15", "text": "Browser process crash", "detail": "Isolated error, partial results" },
+            { "id": "s16", "text": "Malicious webpage prompt injection", "detail": "Sanitized before AI prompt" },
+            { "id": "s17", "text": "SSRF attempt", "detail": "Private IP range blocked" },
+            { "id": "s18", "text": "User cancellation", "detail": "Abort fetches, partial preserved" },
+            { "id": "s19", "text": "Interrupted research resume after restart", "detail": "Checkpoint load, deduplication" },
+            { "id": "s20", "text": "Research report export", "detail": "Markdown with verified citations" },
+            { "id": "s21", "text": "Sensitive user documents", "detail": "Consent, sensitivity label, not logged" },
+            { "id": "s22", "text": "Budget exhaustion", "detail": "Partial report, reason noted" },
+            { "id": "s23", "text": "Citation verification failure", "detail": "Mismatch, remove or replace" },
+            { "id": "s24", "text": "Research source stored in memory", "detail": "Consent, semantic memory, provenance" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Scenario safety boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenario-safety",
+          "items": [
+            { "id": "ss-1", "text": "Documentation only", "detail": "No scenario executed; no live research." },
+            { "id": "ss-2", "text": "User approval", "detail": "Browser and high-impact actions require consent." },
+            { "id": "ss-3", "text": "UNVERIFIED claims", "detail": "All provider/API capabilities unverified." },
+            { "id": "ss-4", "text": "Phase boundaries", "detail": "Proactive automation deferred to Phase 08." }
+          ]
+        }
+      ]
+    }
+  ]
+}

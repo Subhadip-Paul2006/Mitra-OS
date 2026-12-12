@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.architecture.json",
+    "sha256": "aa2c884c9fe37ee2b795b54337285ae1a016005f640fd5c5d5ccfdc589cb49e0",
+    "bytes": 3306
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.html",
+    "sha256": "71ce6472699d0e19088d82b12d52a881db1bcbe6c9888baff26d9179f571dad0",
+    "bytes": 945344
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "fail"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/temp-cleanup-incomplete",
+      "severity": "error",
+      "message": "Browser cleanup could not safely finish; inspect the reported retained path.",
+      "subject": {
+        "artifact": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.html"
+      },
+      "evidence": {
+        "reason": "Chrome did not exit; retained temporary profile \"C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-j1YvJ2\".",
+        "retainedDirectory": "C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-j1YvJ2"
+      },
+      "supportedFixes": [
+        "resolve the reported process or filesystem failure; verify directory ownership before manual cleanup"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 49202,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Browser Session",
+    "subtitle": "Proposed design only; no browser automation implemented",
+    "output": "docs/architecture/visuals/phase-07/browser-session.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "grants explicit consent"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Browser Session Manager",
+      "sublabel": "session lifecycle, consent"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Browser Automation Adapter",
+      "sublabel": "CDP / WebDriver BiDi / Playwright"
+    },
+    {
+      "id": "n3",
+      "type": "external",
+      "label": "Chrome / Edge",
+      "sublabel": "isolated automation profile"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "read-only vs account-changing vs financial"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Content Sanitizer",
+      "sublabel": "prompt injection protection"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request browser session" },
+    { "id": "e1", "from": "n1", "to": "n0", "label": "explicit consent prompt" },
+    { "id": "e2", "from": "n0", "to": "n1", "label": "approve" },
+    { "id": "e3", "from": "n1", "to": "n3", "label": "launch isolated profile" },
+    { "id": "e4", "from": "n3", "to": "n1", "label": "session ready" },
+    { "id": "e5", "from": "n1", "to": "n2", "label": "navigate + extract" },
+    { "id": "e6", "from": "n2", "to": "n3", "label": "load page" },
+    { "id": "e7", "from": "n2", "to": "n5", "label": "sanitize content" },
+    { "id": "e8", "from": "n5", "to": "n2", "label": "blocked / clean" },
+    { "id": "e9", "from": "n2", "to": "n1", "label": "extracted content" },
+    { "id": "e10", "from": "n1", "to": "n3", "label": "terminate session" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/BROWSER_INTEGRATION.md",
+        "Session lifecycle state diagram",
+        "Authorization sequence diagram",
+        "Action type distinction table"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Isolated profile separate from personal profile",
+        "No credential reading or saving",
+        "Account-changing and financial actions blocked",
+        "Session cleaned up after each task"
+      ]
+    }
+  ]
+}

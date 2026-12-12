@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.architecture.json",
+    "sha256": "95141ed16b59605c1870fd5ac6c54b894444efeeacd372a23b654ab495536bfb",
+    "bytes": 2619
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.html",
+    "sha256": "9cc093955e1406798560979908dedc8c4678f857fb81d1bf142f081718bc4a35",
+    "bytes": 939485
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 7583,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

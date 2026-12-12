@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Speech Generation Architecture",
+    "subtitle": "Proposed design only; no speech generation implemented",
+    "output": "docs/architecture/visuals/phase-05/speech-generation.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Mitra Brain",
+      "sublabel": "Response text to synthesize"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "TTS router",
+      "sublabel": "Routes local vs cloud"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Local TTS engine",
+      "sublabel": "Windows SAPI / Piper / sherpa-onnx TTS (proposed)"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Cloud TTS service",
+      "sublabel": "ElevenLabs, Gemini speech (opt-in)"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "User consent",
+      "sublabel": "Required for cloud TTS transmission"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Audio buffer",
+      "sublabel": "Streaming, sentence-level generation"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Audio playback",
+      "sublabel": "Interruptible, cancellable"
+    },
+    {
+      "id": "n7",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Hears spoken output"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Interruption detection",
+      "sublabel": "Barge-in cancels synthesis"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "response text" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "local mode" },
+    { "id": "e2", "from": "n1", "to": "n4", "label": "request authorization" },
+    { "id": "e3", "from": "n4", "to": "n1", "label": "authorized" },
+    { "id": "e4", "from": "n1", "to": "n3", "label": "cloud mode / failover" },
+    { "id": "e5", "from": "n2", "to": "n5", "label": "audio chunks" },
+    { "id": "e6", "from": "n3", "to": "n5", "label": "audio chunks" },
+    { "id": "e7", "from": "n5", "to": "n6", "label": "streamed audio" },
+    { "id": "e8", "from": "n6", "to": "n7", "label": "spoken output" },
+    { "id": "e9", "from": "n8", "to": "n2", "label": "cancel synthesis" },
+    { "id": "e10", "from": "n8", "to": "n5", "label": "flush buffer" },
+    { "id": "e11", "from": "n8", "to": "n6", "label": "stop playback" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not implemented",
+        "Source: docs/architecture/voice/SPEECH_GENERATION.md",
+        "Immediate interruption supported"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Cloud TTS requires explicit user authorization",
+        "ElevenLabs not assumed to offer unlimited free TTS",
+        "TTS can be interrupted at any point"
+      ]
+    }
+  ]
+}

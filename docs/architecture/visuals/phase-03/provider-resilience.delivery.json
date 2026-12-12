@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "74f76171-f2f0-414d-b849-b87567dee7b8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\provider-resilience.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\provider-resilience.html",
+  "specification": {
+    "sha256": "cf0d218017f528ccc0b6eeefb86cff308330940773787b24b183e25310832132",
+    "bytes": 2226
+  },
+  "artifact": {
+    "sha256": "61029957f083f8546b292cb214095e5ec7b39c39dc96cce470fa1de9a2c7686e",
+    "bytes": 934695
+  }
+}

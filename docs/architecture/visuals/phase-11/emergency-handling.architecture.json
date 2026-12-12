@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Emergency Handling",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/emergency-handling.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Reports emergency symptom"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Emergency Guidance Policy",
+      "sublabel": "Guidance only; no autonomous contact"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Emergency Signal Detection",
+      "sublabel": "9 recognized symptom types"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records emergency request"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Guidance over action; encourage emergency contact"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "No autonomous emergency diagnosis or contact",
+        "Explicit user authorization required for any future notification"
+      ]
+    }
+  ]
+}

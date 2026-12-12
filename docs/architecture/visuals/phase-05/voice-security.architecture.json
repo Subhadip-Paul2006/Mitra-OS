@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Voice Privacy and Security Architecture",
+    "subtitle": "Proposed design only; no security controls implemented",
+    "output": "docs/architecture/visuals/phase-05/voice-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Grants or revokes microphone consent"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Microphone",
+      "sublabel": "Hardware and software mute"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Microphone consent gate",
+      "sublabel": "Explicit consent required"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Audio processing",
+      "sublabel": "Local, bounded buffers"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Cloud audio authorization",
+      "sublabel": "Per-transmission authorization"
+    },
+    {
+      "id": "n5",
+      "type": "database",
+      "label": "Voice profile store",
+      "sublabel": "Encrypted, restricted memory"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Data deletion",
+      "sublabel": "User-controlled voice data deletion"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Spoofing threat boundary",
+      "sublabel": "Replay / synthetic voice detection"
+    },
+    {
+      "id": "n8",
+      "type": "security",
+      "label": "Permission gateway",
+      "sublabel": "Voice never sole authorization factor"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n2", "label": "consent / revoke" },
+    { "id": "e1", "from": "n2", "to": "n1", "label": "enable / disable" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "audio captured" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "cloud transmission request" },
+    { "id": "e4", "from": "n4", "to": "n3", "label": "authorized" },
+    { "id": "e5", "from": "n0", "to": "n5", "label": "enrollment consent" },
+    { "id": "e6", "from": "n5", "to": "n8", "label": "profile authorization" },
+    { "id": "e7", "from": "n0", "to": "n6", "label": "delete voice data" },
+    { "id": "e8", "from": "n6", "to": "n5", "label": "purge profile" },
+    { "id": "e9", "from": "n7", "to": "n8", "label": "spoofing risk" },
+    { "id": "e10", "from": "n8", "to": "n3", "label": "gate all actions" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not implemented",
+        "Source: docs/architecture/voice/VOICE_SECURITY.md",
+        "Raw audio not retained by default"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Microphone consent required before capture",
+        "Voice profiles encrypted in restricted memory",
+        "No voice samples in Graphify or Archify artifacts",
+        "Speaker recognition never sole authorization"
+      ]
+    }
+  ]
+}

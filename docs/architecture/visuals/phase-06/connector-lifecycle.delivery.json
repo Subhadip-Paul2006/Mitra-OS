@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c7e04af7-ff6d-4ad9-9785-49385a3a3a4b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-lifecycle.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-lifecycle.html",
+  "specification": {
+    "sha256": "e1c9d2351385e5260f55adf75dc488400cd71eebda02ae9f876a945e4e2887f1",
+    "bytes": 2444
+  },
+  "artifact": {
+    "sha256": "7cde347fad59909ab135aa0181b8c84e0235ba847ad615a8e6f085ac5689fbd5",
+    "bytes": 936723
+  }
+}

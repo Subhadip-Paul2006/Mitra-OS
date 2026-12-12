@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7e58c591-0e53-4e74-bdf0-2ecd22c39301",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\retrieval-hierarchy.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\retrieval-hierarchy.html",
+  "specification": {
+    "sha256": "619dd328972e98212d2af2625715e3a600bf02baf3330f391d65a9c8826f0bc6",
+    "bytes": 2848
+  },
+  "artifact": {
+    "sha256": "5d9ad68c9f6ea52e447e5d6643d5d919281751e122c6c4222ebb8136c673ff34",
+    "bytes": 939871
+  }
+}

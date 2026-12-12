@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra System Tray",
+    "subtitle": "Phase 12 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-12/system-tray.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Interacts via tray menu"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "System Tray Controller",
+      "sublabel": "Status, quick chat, push-to-talk, pause/resume"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Main Window Manager",
+      "sublabel": "Minimize / close / exit semantics"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Background Process",
+      "sublabel": "Tray, notifications, scheduled tasks"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Windows Tray Area",
+      "sublabel": "Persistent tray icon"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed tray behavior, not implemented",
+        "Close window != exit background process"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "No silent background process exit",
+        "Tray remains visible until explicit exit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Proactive Agents",
+    "subtitle": "Bounded proactive agent lifecycle — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/proactive-agents.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "defines agents, approves recommendations"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Proactive Agent Supervisor",
+      "sublabel": "owns agent lifecycle and budgets"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Agent — Observation",
+      "sublabel": "reads authorized context only"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Agent — Interpretation",
+      "sublabel": "forms candidate based on goals"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Agent — Recommendation",
+      "sublabel": "presents suggestion with rationale"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Authorization gate",
+      "sublabel": "user approval or standing authorization"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Agent — Execution",
+      "sublabel": "runs approved action under budget"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Agent — Verification",
+      "sublabel": "checks outcome against intent"
+    },
+    {
+      "id": "n8",
+      "type": "security",
+      "label": "Emergency Stop Controller",
+      "sublabel": "halts all agents immediately"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "define agent" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "start observation cycle" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "authorized context read" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "candidate action formed" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "authorization required" },
+    { "id": "e5", "from": "n5", "to": "n0", "label": "present recommendation" },
+    { "id": "e6", "from": "n0", "to": "n5", "label": "approve / deny / defer" },
+    { "id": "e7", "from": "n5", "to": "n6", "label": "approved → execute" },
+    { "id": "e8", "from": "n6", "to": "n7", "label": "verify outcome" },
+    { "id": "e9", "from": "n7", "to": "n2", "label": "verified → next cycle" },
+    { "id": "e10", "from": "n7", "to": "n1", "label": "report anomaly" },
+    { "id": "e11", "from": "n8", "to": "n1", "label": "halt all agents" },
+    { "id": "e12", "from": "n1", "to": "n0", "label": "pause / revoke agent" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lifecycle phases",
+      "items": [
+        "Observation, Interpretation, Recommendation",
+        "Authorization, Execution, Verification",
+        "Model recommendation never auto-executes"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Supervision boundaries",
+      "items": [
+        "Every observation cycle bounded by polling interval and token budget",
+        "Silence is never approval; ignored recommendations expire",
+        "Emergency stop halts all agents immediately"
+      ]
+    }
+  ]
+}

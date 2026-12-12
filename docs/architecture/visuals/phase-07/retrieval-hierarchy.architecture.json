@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Retrieval Hierarchy",
+    "subtitle": "Proposed design only; no retrieval runtime implemented",
+    "output": "docs/architecture/visuals/phase-07/retrieval-hierarchy.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "URL / Source",
+      "sublabel": "target resource to retrieve"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Retrieval Router",
+      "sublabel": "preferred sequence + fallback"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Native HTTP Fetcher",
+      "sublabel": "mode 1: HTTP-first retrieval"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Structured API",
+      "sublabel": "mode 2: provider API access"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Obscura UNVERIFIED",
+      "sublabel": "mode 3: ambiguous project identity"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Authorized Browser",
+      "sublabel": "mode 4: explicit consent, isolated profile"
+    },
+    {
+      "id": "n6",
+      "type": "external",
+      "label": "Human Intervention",
+      "sublabel": "mode 5: user-assisted retrieval"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "SSRF, DNS rebinding, URL validation"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "retrieve URL" },
+    { "id": "e1", "from": "n1", "to": "n7", "label": "validate URL" },
+    { "id": "e2", "from": "n1", "to": "n2", "label": "HTTP GET (mode 1)" },
+    { "id": "e3", "from": "n1", "to": "n3", "label": "API query (mode 2)" },
+    { "id": "e4", "from": "n1", "to": "n4", "label": "Obscura (mode 3, UNVERIFIED)" },
+    { "id": "e5", "from": "n1", "to": "n5", "label": "Browser (mode 4, consent)" },
+    { "id": "e6", "from": "n1", "to": "n6", "label": "Human (mode 5)" },
+    { "id": "e7", "from": "n2", "to": "n7", "label": "SSRF / rebinding check" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/RETRIEVAL_ROUTING.md",
+        "5-mode retrieval hierarchy (HTTP-first → human)",
+        "Retrieval eligibility table, access restrictions",
+        "Fallback on each mode failure"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Obscura project identity ambiguous; UNVERIFIED",
+        "SSRF protection: block private IP ranges",
+        "DNS rebinding guards: re-validate after redirects",
+        "Browser mode requires explicit user consent"
+      ]
+    }
+  ]
+}

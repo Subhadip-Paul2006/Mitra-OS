@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f0473490-c67a-43fb-bac0-ae729d0b37f2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-to-memory-integration.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-to-memory-integration.html",
+  "specification": {
+    "sha256": "54d9eb4487d806367b8642aa2a6b04f829ace86b3b9bf5c766129d681a91fe65",
+    "bytes": 2302
+  },
+  "artifact": {
+    "sha256": "d0ea800e114b81cadfc0b0b00f0efb07e64b7e7b7495e4f99470ad2ea496c305",
+    "bytes": 934867
+  }
+}

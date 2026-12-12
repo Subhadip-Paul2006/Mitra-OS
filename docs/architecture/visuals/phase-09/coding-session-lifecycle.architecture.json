@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 09 — Coding Session Lifecycle",
+    "subtitle": "Session states and legal transitions — proposed design only",
+    "output": "docs/architecture/visuals/phase-09/coding-session-lifecycle.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "backend", "label": "CREATED", "sublabel": "initialized" },
+    { "id": "n1", "type": "backend", "label": "SCOPING", "sublabel": "defining scope" },
+    { "id": "n2", "type": "security", "label": "AWAITING_APPROVAL", "sublabel": "user approval" },
+    { "id": "n3", "type": "backend", "label": "PLANNING", "sublabel": "generating plan" },
+    { "id": "n4", "type": "backend", "label": "READY", "sublabel": "approved" },
+    { "id": "n5", "type": "backend", "label": "EXECUTING", "sublabel": "coding loop" },
+    { "id": "n6", "type": "backend", "label": "VALIDATING", "sublabel": "build/test" },
+    { "id": "n7", "type": "backend", "label": "REPAIRING", "sublabel": "fixing failures" },
+    { "id": "n8", "type": "backend", "label": "REVIEWING", "sublabel": "reviewing changes" },
+    { "id": "n9", "type": "backend", "label": "COMPLETED", "sublabel": "success" },
+    { "id": "n10", "type": "backend", "label": "PARTIAL", "sublabel": "partial" },
+    { "id": "n11", "type": "backend", "label": "FAILED", "sublabel": "failed" },
+    { "id": "n12", "type": "backend", "label": "CANCEL_REQUESTED", "sublabel": "cancel" },
+    { "id": "n13", "type": "backend", "label": "CANCELLED", "sublabel": "cancelled" },
+    { "id": "n14", "type": "backend", "label": "BLOCKED", "sublabel": "blocked" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "scope" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "approve" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "yes" },
+    { "id": "e3", "from": "n2", "to": "n13", "label": "no" },
+    { "id": "e4", "from": "n3", "to": "n2", "label": "revise" },
+    { "id": "e5", "from": "n3", "to": "n4", "label": "plan" },
+    { "id": "e6", "from": "n4", "to": "n5", "label": "start" },
+    { "id": "e7", "from": "n5", "to": "n6", "label": "validate" },
+    { "id": "e8", "from": "n6", "to": "n7", "label": "fix" },
+    { "id": "e9", "from": "n7", "to": "n5", "label": "retry" },
+    { "id": "e10", "from": "n6", "to": "n8", "label": "pass" },
+    { "id": "e11", "from": "n8", "to": "n9", "label": "accept" },
+    { "id": "e12", "from": "n8", "to": "n7", "label": "changes" },
+    { "id": "e13", "from": "n5", "to": "n12", "label": "cancel" },
+    { "id": "e14", "from": "n12", "to": "n13", "label": "done" },
+    { "id": "e15", "from": "n12", "to": "n5", "label": "resume" },
+    { "id": "e16", "from": "n5", "to": "n14", "label": "block" },
+    { "id": "e17", "from": "n14", "to": "n5", "label": "unblock" },
+    { "id": "e18", "from": "n5", "to": "n11", "label": "fail" },
+    { "id": "e19", "from": "n7", "to": "n11", "label": "unrecoverable" },
+    { "id": "e20", "from": "n5", "to": "n10", "label": "partial" },
+    { "id": "e21", "from": "n9", "to": "n10", "label": "partial" },
+    { "id": "e22", "from": "n10", "to": "n5", "label": "resume" },
+    { "id": "e23", "from": "n11", "to": "n13", "label": "cancel" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "States",
+      "items": [
+        "15 session states",
+        "Proposed design only",
+        "No runtime implemented"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Terminal states",
+      "items": [
+        "COMPLETED, PARTIAL, FAILED, CANCELLED",
+        "CANCEL_REQUESTED, BLOCKED transient"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "063b15ff-677e-4a4b-94b9-635e643a46e5",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.html",
+  "specification": {
+    "sha256": "a6bc1d4b5a9348ab1eb0e3117e99c35a2eb210367bfb0ab47bfcb6b01e5be958",
+    "bytes": 2698
+  },
+  "artifact": {
+    "sha256": "d7d83d3917e2c76b203580462b7b81bbe3d01912a3d2f214152222f3ab614e5e",
+    "bytes": 940480
+  }
+}

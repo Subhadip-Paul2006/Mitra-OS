@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e44c061c-beee-44c1-96d4-1b90051708cb",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\restricted-memory.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\restricted-memory.html",
+  "specification": {
+    "sha256": "96e352cafc461689259dbf7c311d51f4233d226914cd4b800fcbe2ad0bd4a9d1",
+    "bytes": 2393
+  },
+  "artifact": {
+    "sha256": "89366c559a9c36ded423720d23a295ce1180bba775c349e3792736d8c76fff6a",
+    "bytes": 933297
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Notification System",
+    "subtitle": "Mitra Notify routing, privacy, and channels — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/notification-system.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Notification Manager",
+      "sublabel": "routes notifications through authorized channels"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Privacy sensitivity check",
+      "sublabel": "classifies content sensitivity"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Quiet hours gate",
+      "sublabel": "holds non-urgent delivery"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Desktop / tray",
+      "sublabel": "Windows toast; needs active session"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "In-app notifications",
+      "sublabel": "shown inside Mitra surfaces"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Voice announcements",
+      "sublabel": "subject to spoken-privacy policy"
+    },
+    {
+      "id": "n6",
+      "type": "external",
+      "label": "Email / Telegram / Slack",
+      "sublabel": "authorized connector only"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Delivery status record",
+      "sublabel": "delivered, queued, failed, or expired"
+    },
+    {
+      "id": "n8",
+      "type": "external",
+      "label": "User",
+      "sublabel": "receives, acknowledges notifications"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "check privacy sensitivity" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "quiet hours check" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "pick available channel" },
+    { "id": "e3", "from": "n2", "to": "n4", "label": "pick available channel" },
+    { "id": "e4", "from": "n2", "to": "n5", "label": "pick available channel" },
+    { "id": "e5", "from": "n2", "to": "n6", "label": "authorized external channel" },
+    { "id": "e6", "from": "n3", "to": "n7", "label": "record delivery status" },
+    { "id": "e7", "from": "n4", "to": "n7", "label": "record delivery status" },
+    { "id": "e8", "from": "n5", "to": "n7", "label": "record delivery status" },
+    { "id": "e9", "from": "n6", "to": "n7", "label": "record delivery status" },
+    { "id": "e10", "from": "n7", "to": "n8", "label": "delivered" },
+    { "id": "e11", "from": "n2", "to": "n0", "label": "hold until quiet hours end" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Notification contract",
+      "items": [
+        "Priority: urgent, normal, or low",
+        "Quiet hours, privacy sensitivity, channel preferences",
+        "Deduplication and grouping of related notifications"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Privacy rules",
+      "items": [
+        "Sensitive content never announced aloud",
+        "Delivery failure never marks the underlying task failed",
+        "Guaranteed delivery is not claimed for any external channel"
+      ]
+    }
+  ]
+}

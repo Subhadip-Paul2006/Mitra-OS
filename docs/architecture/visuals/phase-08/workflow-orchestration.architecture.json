@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Workflow Orchestration",
+    "subtitle": "Multi-step workflows with checkpoints and compensation — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/workflow-orchestration.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "starts workflow, approves steps"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Workflow Orchestrator",
+      "sublabel": "executes workflows with checkpoints"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Sequential steps",
+      "sublabel": "execute in order"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Parallel steps",
+      "sublabel": "execute concurrently"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Conditional steps",
+      "sublabel": "execute based on condition"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Approval Manager",
+      "sublabel": "manages human-approval steps"
+    },
+    {
+      "id": "n6",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "gate for consequential steps"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Task Persistence Adapter",
+      "sublabel": "checkpoints workflow state to SQLite"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Compensation steps",
+      "sublabel": "reverse completed actions"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "start workflow" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "run step in order" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "fan out parallel steps" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "evaluate branch condition" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "request human approval" },
+    { "id": "e5", "from": "n5", "to": "n0", "label": "present approval request" },
+    { "id": "e6", "from": "n0", "to": "n5", "label": "approve / deny" },
+    { "id": "e7", "from": "n5", "to": "n1", "label": "proceed if approved" },
+    { "id": "e8", "from": "n1", "to": "n6", "label": "approve external action" },
+    { "id": "e9", "from": "n6", "to": "n1", "label": "approved" },
+    { "id": "e10", "from": "n1", "to": "n7", "label": "checkpoint workflow state" },
+    { "id": "e11", "from": "n1", "to": "n8", "label": "run compensation on failure" },
+    { "id": "e12", "from": "n1", "to": "n0", "label": "workflow complete with results" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Execution model",
+      "items": [
+        "DAG-based workflows for structured execution",
+        "State-machine workflows for approval-driven flows",
+        "Declarative workflow definitions (conceptual manifests)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Checkpoints persist step state for recovery",
+        "In-flight steps reconciled on resume; completed steps not re-executed",
+        "Compensation reverses completed external actions where supported",
+        "Cancellation aborts in-flight steps at safe points"
+      ]
+    }
+  ]
+}

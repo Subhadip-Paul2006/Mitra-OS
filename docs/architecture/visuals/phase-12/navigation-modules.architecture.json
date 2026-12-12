@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Navigation and Modules",
+    "subtitle": "Phase 12 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-12/navigation-modules.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Navigates desktop modules"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Home (Dashboard)",
+      "sublabel": "Status, tasks, notifications, quick actions"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Chat / Voice",
+      "sublabel": "Conversation and voice interaction"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Tasks / Automations",
+      "sublabel": "Task activity and automation dashboard"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Research / Code",
+      "sublabel": "Research workspace and coding workspace"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Memory / Connectors",
+      "sublabel": "Memory explorer and connector manager"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Models / Settings / Privacy",
+      "sublabel": "Model management, settings, permission center"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Health (feature-gated)",
+      "sublabel": "Disabled until separately authorized"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n1",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n1",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n6",
+      "to": "n7",
+      "label": "proposed flow (gated)"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed navigation hierarchy, not implemented",
+        "Health module disabled by default"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Health feature-gated; explicit authorization required",
+        "No silent health activation"
+      ]
+    }
+  ]
+}

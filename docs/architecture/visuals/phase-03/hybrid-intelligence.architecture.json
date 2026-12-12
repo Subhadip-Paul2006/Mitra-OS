@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Hybrid local and cloud intelligence — proposed architecture",
+    "subtitle": "Phase 03 design only; 4 GB: no permanently loaded LLM",
+    "output": "docs/architecture/visuals/phase-03/hybrid-intelligence.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "h0",
+      "type": "external",
+      "label": "Request",
+      "sublabel": "User inference request"
+    },
+    {
+      "id": "h1",
+      "type": "backend",
+      "label": "Resource admission",
+      "sublabel": "4 GB device: explicit admission for local models"
+    },
+    {
+      "id": "h2",
+      "type": "backend",
+      "label": "Local inference worker",
+      "sublabel": "Isolated worker; bounded memory; load/unload/cancel"
+    },
+    {
+      "id": "h3",
+      "type": "backend",
+      "label": "Cloud provider adapter",
+      "sublabel": "Free-tier eligible provider only"
+    },
+    {
+      "id": "h4",
+      "type": "backend",
+      "label": "Deterministic execution",
+      "sublabel": "Primary offline fallback; no AI"
+    },
+    {
+      "id": "h5",
+      "type": "backend",
+      "label": "Model cache",
+      "sublabel": "Quantized SLMs / embeddings; not permanently loaded"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "h0", "to": "h1", "label": "check resources" },
+    { "id": "e1", "from": "h1", "to": "h2", "label": "local model appropriate?" },
+    { "id": "e2", "from": "h1", "to": "h3", "label": "use cloud provider" },
+    { "id": "e3", "from": "h2", "to": "h5", "label": "load model (admission)" },
+    { "id": "e4", "from": "h2", "to": "h0", "label": "local result" },
+    { "id": "e5", "from": "h3", "to": "h0", "label": "cloud result" },
+    { "id": "e6", "from": "h1", "to": "h4", "label": "resources insufficient" },
+    { "id": "e7", "from": "h4", "to": "h0", "label": "deterministic result" },
+    { "id": "e8", "from": "h2", "to": "h5", "label": "unload on pressure" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed hybrid intelligence, not implemented",
+        "No model fits a hardware profile without measuring OS overhead + weights + context + buffers"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "4 GB profile",
+      "items": [
+        "No permanently loaded general-purpose LLM",
+        "No automatic large-model downloads",
+        "Deterministic execution is primary offline fallback"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — File System Integration",
+    "subtitle": "File System Adapter — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/file-system-integration.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Owner", "sublabel": "requests" },
+    { "id": "n1", "type": "backend", "label": "Permission Gateway", "sublabel": "authorizes" },
+    { "id": "n2", "type": "backend", "label": "File System Adapter", "sublabel": "read/write/delete" },
+    { "id": "n3", "type": "backend", "label": "Path Canonicalizer", "sublabel": "workspace boundary" },
+    { "id": "n4", "type": "backend", "label": "NTFS ACL", "sublabel": "permissions" },
+    { "id": "n5", "type": "backend", "label": "Windows API", "sublabel": "CreateFile/ReadFile" },
+    { "id": "n6", "type": "backend", "label": "Recycle Bin", "sublabel": "soft delete" },
+    { "id": "n7", "type": "backend", "label": "System Event Router", "sublabel": "events" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "permit" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "canonicalize" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "check ACL" },
+    { "id": "e4", "from": "n2", "to": "n5", "label": "access" },
+    { "id": "e5", "from": "n2", "to": "n6", "label": "delete" },
+    { "id": "e6", "from": "n2", "to": "n7", "label": "event" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "Workspace-authorized paths",
+        "Recycle Bin delete"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Boundaries",
+      "items": [
+        "No protected folders",
+        "No forced unlock",
+        "Reparse points resolved"
+      ]
+    }
+  ]
+}

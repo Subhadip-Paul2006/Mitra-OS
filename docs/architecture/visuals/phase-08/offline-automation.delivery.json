@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a39e9f57-1d2c-426f-85aa-22449fe235e8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\offline-automation.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\offline-automation.html",
+  "specification": {
+    "sha256": "91c3434cead7b55fd94ed7e2f9cda2f7f448eaf6f39e93afa97cf5d129d4b88e",
+    "bytes": 2599
+  },
+  "artifact": {
+    "sha256": "23d182a4b1477c54ae481a2affec9ec198856ff426466a9875d8c1b34f3d318b",
+    "bytes": 938018
+  }
+}

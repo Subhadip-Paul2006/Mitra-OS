@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "922aef59-ea24-465c-a639-b0d46839491e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\emergency-interruption.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\emergency-interruption.html",
+  "specification": {
+    "sha256": "37522a600067fb43c1fbad5b4317a27ae0458683eccac98dda4d1275917d9fca",
+    "bytes": 3084
+  },
+  "artifact": {
+    "sha256": "b31755113b4d23d4aac81f7b663417cad11e7578587f10bd94e01071603783f7",
+    "bytes": 944586
+  }
+}

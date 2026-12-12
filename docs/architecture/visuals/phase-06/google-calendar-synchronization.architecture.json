@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Google Calendar Synchronization",
+    "subtitle": "Proposed design only; no calendar connector implemented",
+    "output": "docs/architecture/visuals/phase-06/google-calendar-synchronization.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "creates / edits events"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Calendar UI",
+      "sublabel": "view and manage events"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Calendar Manager",
+      "sublabel": "local-first event handling"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Local Calendar Store",
+      "sublabel": "offline working store"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Sync Engine",
+      "sublabel": "incremental sync, mutation queue"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "OAuth Client",
+      "sublabel": "Calendar API tokens"
+    },
+    {
+      "id": "n6",
+      "type": "external",
+      "label": "Google Calendar API",
+      "sublabel": "remote source of truth"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "create event (offline)" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "create request" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "write locally (pending)" },
+    { "id": "e3", "from": "n2", "to": "n4", "label": "queue mutation" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "access token" },
+    { "id": "e5", "from": "n4", "to": "n6", "label": "events.insert (online)" },
+    { "id": "e6", "from": "n6", "to": "n4", "label": "created event" },
+    { "id": "e7", "from": "n4", "to": "n3", "label": "mark synced" },
+    { "id": "e8", "from": "n4", "to": "n1", "label": "sync complete" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/GOOGLE_CALENDAR.md",
+        "Local-first calendar with incremental sync"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Local calendar works offline",
+        "Events not in Google Calendar until sync succeeds",
+        "Write operations require explicit approval",
+        "Conflict resolution on sync"
+      ]
+    }
+  ]
+}

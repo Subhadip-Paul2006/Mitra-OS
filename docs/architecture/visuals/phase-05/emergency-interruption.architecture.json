@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Emergency Interruption Architecture",
+    "subtitle": "Proposed design only; no interruption handling implemented",
+    "output": "docs/architecture/visuals/phase-05/emergency-interruption.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Speaks emergency stop phrase"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Microphone",
+      "sublabel": "Captures interruption phrase"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Speech recognition",
+      "sublabel": "Detects emergency phrases"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Voice supervisor",
+      "sublabel": "Coordinates emergency stop"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Speech generation",
+      "sublabel": "TTS synthesis cancelled"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Audio playback",
+      "sublabel": "Buffer flushed, playback stopped"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Task manager",
+      "sublabel": "Cancels eligible tasks"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Automation engine",
+      "sublabel": "Pauses background automation"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Mitra Runtime",
+      "sublabel": "Cancellation propagation"
+    },
+    {
+      "id": "n9",
+      "type": "security",
+      "label": "Non-voice controls",
+      "sublabel": "CLI, desktop, keyboard shortcuts"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "emergency phrase" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "audio" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "emergency stop" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "cancel synthesis" },
+    { "id": "e4", "from": "n3", "to": "n5", "label": "flush buffer" },
+    { "id": "e5", "from": "n3", "to": "n6", "label": "cancel tasks" },
+    { "id": "e6", "from": "n3", "to": "n7", "label": "pause automation" },
+    { "id": "e7", "from": "n3", "to": "n8", "label": "propagate cancellation" },
+    { "id": "e8", "from": "n9", "to": "n8", "label": "alternative stop" },
+    { "id": "e9", "from": "n3", "to": "n0", "label": "confirmation" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not implemented",
+        "Source: docs/architecture/voice/BARGE_IN_AND_CANCELLATION.md",
+        "Emergency stop works without cloud inference"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Completed external actions are not reversed",
+        "Non-voice emergency controls available",
+        "Self-trigger prevention via output-aware recognition"
+      ]
+    }
+  ]
+}

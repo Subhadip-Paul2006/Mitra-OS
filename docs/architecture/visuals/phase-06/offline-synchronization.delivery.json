@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "585128ec-5e06-478e-a4bc-ce970e7b037e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\offline-synchronization.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\offline-synchronization.html",
+  "specification": {
+    "sha256": "f26737fc2ff5ca156514d1da5af7f3406b82b40d1a678aa6458698f501b6f695",
+    "bytes": 2514
+  },
+  "artifact": {
+    "sha256": "b82b349681973197b0f241a1c671898cd837d26deba0a8bd900ded56352d2a61",
+    "bytes": 939651
+  }
+}

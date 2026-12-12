@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b52cf098-e5ab-4003-b97f-b8dc932bb77d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\content-extraction.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\content-extraction.html",
+  "specification": {
+    "sha256": "d3c83dcc8ce91f632967eddf6eeb54c6b61b26665ad6f50f7b97e1fabe9967c8",
+    "bytes": 2352
+  },
+  "artifact": {
+    "sha256": "d84886139c21c6d2a06fd50e76230728a8278b6231373c896f3403689de7f78f",
+    "bytes": 935613
+  }
+}

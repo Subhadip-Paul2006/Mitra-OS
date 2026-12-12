@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e8a98168-a524-4850-9f2c-2336a613af73",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\notification-system.html",
+  "specification": {
+    "sha256": "aa2c884c9fe37ee2b795b54337285ae1a016005f640fd5c5d5ccfdc589cb49e0",
+    "bytes": 3306
+  },
+  "artifact": {
+    "sha256": "71ce6472699d0e19088d82b12d52a881db1bcbe6c9888baff26d9179f571dad0",
+    "bytes": 945344
+  }
+}

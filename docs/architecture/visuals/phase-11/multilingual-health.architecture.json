@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Multilingual Health",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/multilingual-health.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Speaks EN/HI/BN"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Speech Recognition (STT)",
+      "sublabel": "Low-confidence transcription flagged"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Health Request Classifier",
+      "sublabel": "Classifies multilingual health request"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Translation (EN/HI/BN)",
+      "sublabel": "Code-switching support"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records interaction"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "English, Hindi, Bengali; code-switching"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Human confirmation before medication changes",
+        "Fluency is not clinical reliability"
+      ]
+    }
+  ]
+}

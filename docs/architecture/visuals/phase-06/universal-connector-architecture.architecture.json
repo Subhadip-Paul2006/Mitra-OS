@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Universal Connector Architecture",
+    "subtitle": "Proposed design only; no connector subsystem implemented",
+    "output": "docs/architecture/visuals/phase-06/universal-connector-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "configures, authorizes connectors"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Management UX",
+      "sublabel": "browse, enable, revoke connectors"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Connector Manager",
+      "sublabel": "orchestrates connector lifecycle"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Connector Registry",
+      "sublabel": "manifests, discovery, trust"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "read/write separation, approval"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "OAuth Manager",
+      "sublabel": "authorization code + PKCE"
+    },
+    {
+      "id": "n6",
+      "type": "security",
+      "label": "Credential Broker",
+      "sublabel": "secure token storage"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Adapter Layer",
+      "sublabel": "native, REST, MCP, browser"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Sync Engine",
+      "sublabel": "incremental sync, mutation queue"
+    },
+    {
+      "id": "n9",
+      "type": "database",
+      "label": "Offline Cache",
+      "sublabel": "TTL freshness, retention"
+    },
+    {
+      "id": "n10",
+      "type": "backend",
+      "label": "Mitra Core",
+      "sublabel": "event bus, subsystem registry"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "manage connectors" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "enable / revoke" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "register manifest" },
+    { "id": "e3", "from": "n2", "to": "n4", "label": "authorize action" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "OAuth required" },
+    { "id": "e5", "from": "n5", "to": "n6", "label": "store tokens" },
+    { "id": "e6", "from": "n2", "to": "n7", "label": "drive adapters" },
+    { "id": "e7", "from": "n7", "to": "n8", "label": "sync data" },
+    { "id": "e8", "from": "n8", "to": "n9", "label": "cache results" },
+    { "id": "e9", "from": "n2", "to": "n10", "label": "register subsystem" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/CONNECTOR_ARCHITECTURE.md",
+        "Universal connector framework + subsystem boundaries"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Permission gateway authorizes all external actions",
+        "Credentials never in logs or AI prompts",
+        "Revocation stops future authorized access",
+        "Connector failures cannot crash Mitra Core"
+      ]
+    }
+  ]
+}

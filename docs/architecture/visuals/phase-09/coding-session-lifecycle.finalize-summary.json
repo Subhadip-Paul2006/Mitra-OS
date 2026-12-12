@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\coding-session-lifecycle.architecture.json",
+    "sha256": "f4047b506e186fa27fb85817e10e7838ec8643224fc30e8d7ce34f3b5b9340be",
+    "bytes": 3729
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\coding-session-lifecycle.html",
+    "sha256": "c99aa4c7b95a718f6afdb4a800370be2d65a9652cdcf0c22a0caa591cc8eda28",
+    "bytes": 963339
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\coding-session-lifecycle.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\coding-session-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\coding-session-lifecycle.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 90266,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 5,
+      "routesOverSuggestedBends": 3
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "e3",
+            "from": "n2",
+            "to": "n13",
+            "label": "no",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "e16",
+            "from": "n5",
+            "to": "n14",
+            "label": "block",
+            "collectionIndex": 16,
+            "artifactIndex": 17
+          },
+          "point": [
+            419,
+            696
+          ]
+        },
+        {
+          "left": {
+            "id": "e3",
+            "from": "n2",
+            "to": "n13",
+            "label": "no",
+            "collectionIndex": 3,
+            "artifactIndex": 4
+          },
+          "right": {
+            "id": "e17",
+            "from": "n14",
+            "to": "n5",
+            "label": "unblock",
+            "collectionIndex": 17,
+            "artifactIndex": 18
+          },
+          "point": [
+            419,
+            664
+          ]
+        },
+        {
+          "left": {
+            "id": "e9",
+            "from": "n7",
+            "to": "n5",
+            "label": "retry",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "right": {
+            "id": "e11",
+            "from": "n8",
+            "to": "n9",
+            "label": "accept",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "point": [
+            201.5,
+            966
+          ]
+        },
+        {
+          "left": {
+            "id": "e11",
+            "from": "n8",
+            "to": "n9",
+            "label": "accept",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "id": "e20",
+            "from": "n5",
+            "to": "n10",
+            "label": "partial",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "point": [
+            229.5,
+            966
+          ]
+        },
+        {
+          "left": {
+            "id": "e11",
+            "from": "n8",
+            "to": "n9",
+            "label": "accept",
+            "collectionIndex": 11,
+            "artifactIndex": 12
+          },
+          "right": {
+            "id": "e22",
+            "from": "n10",
+            "to": "n5",
+            "label": "resume",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "point": [
+            213.5,
+            966
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "e9",
+            "from": "n7",
+            "to": "n5",
+            "label": "retry",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 4,
+          "stretch": 1.342,
+          "directCorridorBlockers": [
+            {
+              "id": "n6",
+              "label": "VALIDATING",
+              "box": [
+                65.5,
+                808,
+                120,
+                60
+              ]
+            },
+            {
+              "id": "n8",
+              "label": "REVIEWING",
+              "box": [
+                65.5,
+                936,
+                120,
+                60
+              ]
+            }
+          ]
+        },
+        {
+          "relationship": {
+            "id": "e20",
+            "from": "n5",
+            "to": "n10",
+            "label": "partial",
+            "collectionIndex": 20,
+            "artifactIndex": 21
+          },
+          "bends": 3,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "e22",
+            "from": "n10",
+            "to": "n5",
+            "label": "resume",
+            "collectionIndex": 22,
+            "artifactIndex": 23
+          },
+          "bends": 3,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "n5 has 4 relationships facing its right side, which fits 3 ports: make that side at least 74px, or move some of those neighbours so they face another side of n5.",
+      "n2 → n13 crosses n5 → n14: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n2 → n13 crosses n14 → n5: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n7 → n5 crosses n8 → n9: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n8 → n9 crosses n5 → n10: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n8 → n9 crosses n10 → n5: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n5 → n10 needs 3 bends: move node n5 or n10 so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "n10 → n5 needs 3 bends: move node n10 or n5 so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

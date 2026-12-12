@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Automation Management UX",
+    "subtitle": "Future management interfaces and user journey — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/automation-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "manages automations across lifecycle"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Create automation",
+      "sublabel": "define task, trigger, schedule, permissions"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Edit automation",
+      "sublabel": "modify schedule, scope, or budget"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Pause / resume",
+      "sublabel": "suspend without deleting; resume paused automation"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Delete automation",
+      "sublabel": "remove definition and future instances"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "View execution history",
+      "sublabel": "next execution time, previous outcomes"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "View permissions",
+      "sublabel": "inspect granted scopes and standing authorization"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "View pending approvals",
+      "sublabel": "see approval requests awaiting decision"
+    },
+    {
+      "id": "n8",
+      "type": "security",
+      "label": "Stop all agents",
+      "sublabel": "emergency stop across all agents"
+    },
+    {
+      "id": "n9",
+      "type": "backend",
+      "label": "Export automation history",
+      "sublabel": "export audit and execution records"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "create automation" },
+    { "id": "e1", "from": "n0", "to": "n2", "label": "edit automation" },
+    { "id": "e2", "from": "n0", "to": "n3", "label": "pause / resume" },
+    { "id": "e3", "from": "n0", "to": "n4", "label": "delete automation" },
+    { "id": "e4", "from": "n0", "to": "n5", "label": "review executions" },
+    { "id": "e5", "from": "n0", "to": "n6", "label": "inspect permissions" },
+    { "id": "e6", "from": "n0", "to": "n7", "label": "review pending approvals" },
+    { "id": "e7", "from": "n0", "to": "n8", "label": "emergency stop" },
+    { "id": "e8", "from": "n0", "to": "n9", "label": "export history" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "User journey sections",
+      "items": [
+        "Setup — create automation, approve permissions",
+        "Operation — execute within budget, notify result",
+        "Review — inspect history, pause or edit",
+        "Teardown — revoke or delete automation"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Constraints",
+      "items": [
+        "Every automation has a clear owner and understandable purpose",
+        "Proposed interfaces only; not implemented",
+        "No implementation without owner authorization"
+      ]
+    }
+  ]
+}

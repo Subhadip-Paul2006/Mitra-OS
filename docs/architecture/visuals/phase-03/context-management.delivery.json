@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3536492a-d3ba-4b6f-9f9a-6335c08ee016",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\context-management.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\context-management.html",
+  "specification": {
+    "sha256": "8b11d0c4e372dccc4d02cb499ca435a699ad8d40ece3b4238aee16e0e87d627c",
+    "bytes": 2920
+  },
+  "artifact": {
+    "sha256": "6c41dbf3c8af5a94848dd9b3799a175a0ed84ce18aabd376daacbf25e7e97b9f",
+    "bytes": 940665
+  }
+}

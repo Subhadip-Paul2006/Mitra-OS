@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3fe9103f-170e-4bbc-bc8c-14c5cd2b7e34",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\speaker-recognition.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\speaker-recognition.html",
+  "specification": {
+    "sha256": "c49e7c82ade1f4a7102053524bb7beecc1334a6d1513469801e973ab5212dc06",
+    "bytes": 3289
+  },
+  "artifact": {
+    "sha256": "f37d89d8721fcc0cb5210f2189308a5aaa171eb3c6d5d425d25096cb73a465d0",
+    "bytes": 946185
+  }
+}

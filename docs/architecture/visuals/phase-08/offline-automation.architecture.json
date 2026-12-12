@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Offline Automation",
+    "subtitle": "Offline task categories, queued actions, network restoration — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/offline-automation.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Network state",
+      "sublabel": "online vs offline detected"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Task Queue",
+      "sublabel": "holds admitted tasks"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Offline queue",
+      "sublabel": "queued external actions"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Local execution path",
+      "sublabel": "local reminders and workflows"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "External action path",
+      "sublabel": "waits for reconnection"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Revalidation gate",
+      "sublabel": "revalidates authorization on reconnect"
+    },
+    {
+      "id": "n6",
+      "type": "external",
+      "label": "User",
+      "sublabel": "approves fresh authorization if needed"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "online / offline detected" },
+    { "id": "e1", "from": "n1", "to": "n3", "label": "local task runs offline" },
+    { "id": "e2", "from": "n1", "to": "n2", "label": "external task queued offline" },
+    { "id": "e3", "from": "n2", "to": "n5", "label": "re-evaluate on reconnection" },
+    { "id": "e4", "from": "n5", "to": "n6", "label": "request fresh approval if expired" },
+    { "id": "e5", "from": "n6", "to": "n5", "label": "approve / deny" },
+    { "id": "e6", "from": "n5", "to": "n1", "label": "execute if still authorized" },
+    { "id": "e7", "from": "n5", "to": "n2", "label": "drop stale or expired queued items" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Offline-executable categories",
+      "items": [
+        "Local reminders, local file workflows, local notifications",
+        "Cached task context from local cache"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Network-required",
+      "items": [
+        "Connector-triggered actions, scheduled research, email send",
+        "No blind replay; each action revalidated against current authorization"
+      ]
+    }
+  ]
+}

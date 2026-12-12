@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Execution Scenarios",
+    "id": "mitra-phase-08-execution-scenarios"
+  },
+  "answer": {
+    "summary": "Twenty-eight end-to-end execution scenarios are specified as proposed architecture descriptions with Mermaid sequence diagrams: one-time reminder creation, recurring reminders, calendar-driven tasks, DST transition handling, missed-run recovery after sleep, Windows restart recovery, pause recurring automation, delete automation, cancel active workflow, multi-step workflow execution, approval before email send, reject unauthorized external action, calendar-event trigger, GitHub-event trigger, scheduled research, source change detection, disconnected connector handling, API quota exhaustion, offline action queueing, safe resume after network restoration, duplicate event suppression, uncertain remote action result, emergency stop, privacy-sensitive notification, automation under 4 GB RAM pressure, revoked standing permission, partially completed workflow recovery. All scenarios unimplemented; all provider/API claims UNVERIFIED.",
+    "reasons": [
+      "Each scenario has a Mermaid sequence diagram in EXECUTION_SCENARIOS.md.",
+      "Scenarios cover scheduling, triggers, workflows, approvals, notifications, recovery, security, offline behavior, resource management, and emergency stop.",
+      "Every scenario documents preconditions, actions, and user-visible outcomes.",
+      "No scenario is executed; no live automation or API calls occur."
+    ],
+    "scope": "Phase 08 documentation proposal only; see docs/architecture/automation/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 08 Automation Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/automation/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "scenario-list",
+      "title": "The 28 required scenarios",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenarios",
+          "items": [
+            { "id": "s1", "text": "Create a one-time reminder", "detail": "Voice intent, confirmation, schedule at confirmed time" },
+            { "id": "s2", "text": "Create a recurring reminder", "detail": "Persist recurring task definition, register recurrence series" },
+            { "id": "s3", "text": "Schedule a calendar-driven task", "detail": "Subscribe to calendar trigger via authorized subscription" },
+            { "id": "s4", "text": "Handle a daylight saving time transition", "detail": "Recompute ambiguous local times, apply DST policy" },
+            { "id": "s5", "text": "Recover a missed reminder after sleep", "detail": "Reconcile missed schedules, apply missed-run policy" },
+            { "id": "s6", "text": "Recover tasks after Windows restart", "detail": "Load durable state, recompute schedules, re-admit QUEUED tasks" },
+            { "id": "s7", "text": "Pause a recurring automation", "detail": "Transition task to PAUSED, suppress future instances" },
+            { "id": "s8", "text": "Delete an automation", "detail": "Cancel future instances, mark deleted, retain audit history" },
+            { "id": "s9", "text": "Cancel an active workflow", "detail": "Abort in-flight steps at safe points, retain completed steps" },
+            { "id": "s10", "text": "Execute a multi-step workflow", "detail": "Sequential steps with checkpointing, complete with report" },
+            { "id": "s11", "text": "Request approval before sending email", "detail": "Submit approval request, user approves within expiry, record token" },
+            { "id": "s12", "text": "Reject an unauthorized external action", "detail": "Permission Gateway denies action, blocked and recorded" },
+            { "id": "s13", "text": "Trigger a task from a calendar event", "detail": "Event starting soon, admit trigger, queue notification task" },
+            { "id": "s14", "text": "Trigger a task from a GitHub event", "detail": "Issue created, admit trigger, validate authorization and rate budget" },
+            { "id": "s15", "text": "Run scheduled research", "detail": "Scheduled research trigger, retrieve sources, validate evidence, notify on change" },
+            { "id": "s16", "text": "Detect a research source change", "detail": "Compare retrieved content to baseline, notify with evidence summary" },
+            { "id": "s17", "text": "Handle a disconnected connector", "detail": "Connection lost, queue dependent tasks, resume or report unavailable" },
+            { "id": "s18", "text": "Handle API quota exhaustion", "detail": "Quota exhausted, mark source inaccessible, report with partial results" },
+            { "id": "s19", "text": "Queue an offline action", "detail": "Queue action for reconnection, revalidate authorization when online" },
+            { "id": "s20", "text": "Safely resume after network restoration", "detail": "Re-evaluate queued external actions, revalidate authorization at execution time" },
+            { "id": "s21", "text": "Suppress duplicate events", "detail": "Suppress duplicate within window, no second task queued" },
+            { "id": "s22", "text": "Handle an uncertain remote action result", "detail": "Checkpoint intent, reconcile by idempotency key, surface uncertainty to user" },
+            { "id": "s23", "text": "Stop a runaway agent", "detail": "Emergency stop, halt all agents, stop observation cycle" },
+            { "id": "s24", "text": "Execute emergency stop", "detail": "Prevent new work, cancel eligible active work, report complete" },
+            { "id": "s25", "text": "Deliver a privacy-sensitive notification", "detail": "Check privacy sensitivity, deliver via private channel only if sensitive" },
+            { "id": "s26", "text": "Run automation under 4 GB RAM pressure", "detail": "Deny admission when RAM headroom insufficient, defer until memory available" },
+            { "id": "s27", "text": "Handle a revoked standing permission", "detail": "Permission downgraded, pending actions blocked, await fresh approval" },
+            { "id": "s28", "text": "Recover a partially completed workflow", "detail": "Load checkpoint, resume from last checkpoint, completed steps retained" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Scenario safety boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenario-safety",
+          "items": [
+            { "id": "ss-1", "text": "Documentation only", "detail": "No scenario executed; no live automation." },
+            { "id": "ss-2", "text": "User approval", "detail": "Consequential and high-impact actions require approval." },
+            { "id": "ss-3", "text": "UNVERIFIED claims", "detail": "All provider and API capabilities unverified." },
+            { "id": "ss-4", "text": "Phase boundaries", "detail": "Implementation deferred until owner authorization." }
+          ]
+        }
+      ]
+    }
+  ]
+}

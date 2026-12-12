@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Clinical Safety Engine",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/clinical-safety-engine.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Submits health request"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Clinical Safety Engine",
+      "sublabel": "Deterministic safety gateway"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "High-Risk Intent Recognizer",
+      "sublabel": "Rule-based intent detection"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Emergency Signal Detector",
+      "sublabel": "9 emergency symptom types"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Model Output Inspector",
+      "sublabel": "Unsupported-claim detection"
+    },
+    {
+      "id": "n5",
+      "type": "database",
+      "label": "Safety Incident Recorder",
+      "sublabel": "Records refusals, escalations, incidents"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n1",
+      "to": "n5",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Rule-based, not LLM-only; fail-closed when unavailable"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Refusal and escalation; no autonomous execution",
+        "All safety events audited and recorded"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Unified Voice Architecture",
+    "subtitle": "Proposed design only; no voice subsystem implemented",
+    "output": "docs/architecture/visuals/phase-05/voice-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Speaks, configures voice"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Desktop / CLI UI",
+      "sublabel": "Mic UI, mute, emergency stop"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Voice Subsystem",
+      "sublabel": "Capture, preprocess, wake, VAD, STT, TTS"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Permission gateway",
+      "sublabel": "Authorizes consequential voice actions"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Mitra Core",
+      "sublabel": "Event routing, task admission"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Mitra Brain",
+      "sublabel": "Intent reasoning, response"
+    },
+    {
+      "id": "n6",
+      "type": "database",
+      "label": "Mitra Memory",
+      "sublabel": "Voice preferences, restricted profiles"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Mitra Tasks",
+      "sublabel": "Reminders, scheduling"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Mitra System",
+      "sublabel": "Windows operations"
+    },
+    {
+      "id": "n9",
+      "type": "backend",
+      "label": "Mitra Connect",
+      "sublabel": "Calendar, notes, maps, apps"
+    },
+    {
+      "id": "n10",
+      "type": "backend",
+      "label": "Mitra Health",
+      "sublabel": "Restricted medical information"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "voice in / out" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "audio / commands" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "intent event" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "authorized action" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "reasoning request" },
+    { "id": "e5", "from": "n5", "to": "n6", "label": "preferences + context" },
+    { "id": "e6", "from": "n6", "to": "n5", "label": "voice preferences" },
+    { "id": "e7", "from": "n5", "to": "n2", "label": "response + action" },
+    { "id": "e8", "from": "n4", "to": "n7", "label": "task requests" },
+    { "id": "e9", "from": "n4", "to": "n8", "label": "system commands" },
+    { "id": "e10", "from": "n4", "to": "n9", "label": "connector requests" },
+    { "id": "e11", "from": "n6", "to": "n10", "label": "restricted medical" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/voice/VOICE_ARCHITECTURE.md",
+        "Voice subsystem + 6 Mitra subsystem boundaries"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Permission gateway authorizes all consequential voice actions",
+        "Speaker recognition is advisory, not authentication",
+        "Emergency stop does not depend exclusively on cloud inference",
+        "Raw audio not retained by default"
+      ]
+    }
+  ]
+}

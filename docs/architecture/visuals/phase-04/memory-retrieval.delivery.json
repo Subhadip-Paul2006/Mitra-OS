@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cc726a4d-c7fd-41ca-8a47-396fc36a0b5f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-retrieval.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-retrieval.html",
+  "specification": {
+    "sha256": "48c07bd1e76ed53b37ecfad4053617d0468a3d073bbc729d0f24ea2c6f93497c",
+    "bytes": 2837
+  },
+  "artifact": {
+    "sha256": "d4b93b9bcd650f97e95ca277e1d8be51afb571ec6308872756c950aa89c15fb3",
+    "bytes": 939282
+  }
+}

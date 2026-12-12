@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Personal Health Vault",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/health-data-vault.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Owns health data"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Personal Health Vault",
+      "sublabel": "Encrypted at rest; per-user isolation"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Consent and Authorization Manager",
+      "sublabel": "Consent-gated access; revocable"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records all vault access"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Encryption at rest (DPAPI candidate, UNVERIFIED)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Per-user isolation; no cross-user access",
+        "Excluded from Graphify indexing"
+      ]
+    }
+  ]
+}

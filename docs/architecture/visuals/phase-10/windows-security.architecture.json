@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Windows Security",
+    "subtitle": "Security Broker and threat controls — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/windows-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Threat", "sublabel": "mitigated" },
+    { "id": "n1", "type": "security", "label": "Security Broker", "sublabel": "controls" },
+    { "id": "n2", "type": "backend", "label": "Permission Gateway", "sublabel": "authorizes" },
+    { "id": "n3", "type": "backend", "label": "Audit Manager", "sublabel": "auditable" },
+    { "id": "n4", "type": "backend", "label": "UAC Boundary", "sublabel": "no bypass" },
+    { "id": "n5", "type": "backend", "label": "Credential Isolation", "sublabel": "no default storage" },
+    { "id": "n6", "type": "backend", "label": "Mitra System", "sublabel": "protected" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "controlled" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "consult" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "log" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "respect" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "isolate" },
+    { "id": "e5", "from": "n1", "to": "n6", "label": "protect" },
+    { "id": "e6", "from": "n6", "to": "n2", "label": "check" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "17 threat-to-control mappings",
+        "Security invariants"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Boundaries",
+      "items": [
+        "No silent escalation",
+        "No credential storage",
+        "Every privileged op auditable"
+      ]
+    }
+  ]
+}

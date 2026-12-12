@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d4655327-01e8-4d89-a4ee-b978b174a3f0",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\evidence-provenance.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\evidence-provenance.html",
+  "specification": {
+    "sha256": "dad93210495406afb768eadfe6ae3bc422898d0ccc2377f515f03d1e719057df",
+    "bytes": 2480
+  },
+  "artifact": {
+    "sha256": "8d963de70f6d256fe569aba6bad09c1a34ed15982387d17dbd779c35c0375073",
+    "bytes": 935702
+  }
+}

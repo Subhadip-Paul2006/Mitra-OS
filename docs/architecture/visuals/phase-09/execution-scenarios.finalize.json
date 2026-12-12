@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "startedAt": "2026-12-10T19:40:17.873Z",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+    "sha256": "11df21c8803cd2f9c55edf688e00dd562b4b3b9d3f5507dfc580ea46ee92aaa5",
+    "bytes": 6460
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+    "sha256": "2dcad20da98fbf2d2b127dc3ae9b63e26e2d2b9c005b3cd495b0af7e17a31450",
+    "bytes": 210167
+  },
+  "stages": {
+    "browser-check": {
+      "status": "not-run",
+      "execution": "not-requested"
+    },
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "11df21c8803cd2f9c55edf688e00dd562b4b3b9d3f5507dfc580ea46ee92aaa5",
+          "bytes": 6460
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2073,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "deliver",
+        "explainer",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "e2a0ac55-73df-44f3-8e56-f0876d2c0b84",
+        "ok": true,
+        "command": "deliver",
+        "type": "explainer",
+        "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+        "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+        "explainer": {
+          "preparedSha256": "32e2dd823e803ac00bd3ef990e2e1e0ff9fafc761649af8ac7c6ab2147a951d8",
+          "dependencies": []
+        },
+        "specification": {
+          "sha256": "11df21c8803cd2f9c55edf688e00dd562b4b3b9d3f5507dfc580ea46ee92aaa5",
+          "bytes": 6460
+        },
+        "artifact": {
+          "sha256": "2dcad20da98fbf2d2b127dc3ae9b63e26e2d2b9c005b3cd495b0af7e17a31450",
+          "bytes": 210167
+        },
+        "validation": {
+          "checksPassed": 5,
+          "checkCount": 5,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "diagnostics": [
+          {
+            "code": "explainer/writing-sentence-length",
+            "severity": "warning",
+            "message": "Sentence has 40 reading units, above the configured en limit of 28.",
+            "subject": {
+              "line": 9,
+              "component": "answer",
+              "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json"
+            },
+            "evidence": {
+              "rule": "sentence-length",
+              "reason": "Sentence has 40 reading units, above the configured en limit of 28.",
+              "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+              "units": 40,
+              "limit": 28
+            },
+            "supportedFixes": [
+              "Split at a logical action or condition boundary while preserving qualifications and causal links."
+            ]
+          }
+        ],
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "stderr": "archify: Sentence has 40 reading units, above the configured en limit of 28."
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 748,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+        "family": "explainer",
+        "artifact": {
+          "sha256": "2dcad20da98fbf2d2b127dc3ae9b63e26e2d2b9c005b3cd495b0af7e17a31450",
+          "bytes": 210167
+        },
+        "checks": [
+          {
+            "name": "explainer_structure",
+            "ok": true,
+            "details": [
+              "52 unique DOM IDs"
+            ]
+          },
+          {
+            "name": "explainer_payload_identity",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_dependencies",
+            "ok": true,
+            "details": [
+              "0 frozen dependencies"
+            ]
+          },
+          {
+            "name": "explainer_native_diagrams",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "explainer_caption_targets",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "diagnostics": [],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "issues": [],
+          "nativeDiagrams": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "e2a0ac55-73df-44f3-8e56-f0876d2c0b84"
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 40 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+        "line": 9,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 40 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 40,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "finishedAt": "2026-12-10T19:40:22.459Z",
+  "durationMs": 4586,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

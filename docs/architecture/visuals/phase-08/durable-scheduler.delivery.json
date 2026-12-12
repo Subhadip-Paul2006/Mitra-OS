@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "084bea99-68f6-423a-b851-60112bd2568d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\durable-scheduler.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\durable-scheduler.html",
+  "specification": {
+    "sha256": "8f0f08b9274f80f0e334aa0dc20f6ebfb8d6a82c8c3307e946b39529e9c63452",
+    "bytes": 2549
+  },
+  "artifact": {
+    "sha256": "7e48e443fcc41fc87875d5a07e241bfe3b872934bc4e7a3a4092c8dd05402acb",
+    "bytes": 937788
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Conceptual Data Model",
+    "subtitle": "Proposed design only; no schema implemented",
+    "output": "docs/architecture/visuals/phase-04/data-model.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "database",
+      "label": "user_profile",
+      "sublabel": "Identity and display preferences"
+    },
+    {
+      "id": "n1",
+      "type": "database",
+      "label": "preference",
+      "sublabel": "Explicit, inferred, temporary"
+    },
+    {
+      "id": "n2",
+      "type": "database",
+      "label": "conversation",
+      "sublabel": "Session and message containers"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "message",
+      "sublabel": "Individual conversation turns"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "memory_record",
+      "sublabel": "Core memory with temporal fields"
+    },
+    {
+      "id": "n5",
+      "type": "database",
+      "label": "memory_evidence",
+      "sublabel": "Supporting evidence per record"
+    },
+    {
+      "id": "n6",
+      "type": "database",
+      "label": "memory_revision",
+      "sublabel": "Supersession and conflict history"
+    },
+    {
+      "id": "n7",
+      "type": "database",
+      "label": "knowledge_source",
+      "sublabel": "Connector and document provenance"
+    },
+    {
+      "id": "n8",
+      "type": "database",
+      "label": "document_chunk",
+      "sublabel": "Indexed document content"
+    },
+    {
+      "id": "n9",
+      "type": "database",
+      "label": "project_context",
+      "sublabel": "Project-scoped memory"
+    },
+    {
+      "id": "n10",
+      "type": "database",
+      "label": "task_checkpoint",
+      "sublabel": "Resumable task state"
+    },
+    {
+      "id": "n11",
+      "type": "database",
+      "label": "retention_policy",
+      "sublabel": "Rules for retention and expiry"
+    },
+    {
+      "id": "n12",
+      "type": "database",
+      "label": "deletion_record",
+      "sublabel": "Audit trail for deletions"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "owns preferences"
+    },
+    {
+      "id": "e1",
+      "from": "n2",
+      "to": "n3",
+      "label": "contains messages"
+    },
+    {
+      "id": "e2",
+      "from": "n4",
+      "to": "n5",
+      "label": "has evidence"
+    },
+    {
+      "id": "e3",
+      "from": "n4",
+      "to": "n6",
+      "label": "has revisions"
+    },
+    {
+      "id": "e4",
+      "from": "n7",
+      "to": "n8",
+      "label": "source of chunks"
+    },
+    {
+      "id": "e5",
+      "from": "n9",
+      "to": "n4",
+      "label": "scoped memory records"
+    },
+    {
+      "id": "e6",
+      "from": "n10",
+      "to": "n9",
+      "label": "checkpoint for project"
+    },
+    {
+      "id": "e7",
+      "from": "n4",
+      "to": "n12",
+      "label": "deletion audit"
+    },
+    {
+      "id": "e8",
+      "from": "n11",
+      "to": "n4",
+      "label": "governs retention"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/DATA_MODEL.md",
+        "16 conceptual schemas proposed"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Temporal fields on every memory record",
+        "Deletion records preserve audit trail",
+        "Restricted records isolated in separate domain"
+      ]
+    }
+  ]
+}

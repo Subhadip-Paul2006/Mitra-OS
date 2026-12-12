@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8b36302b-47ac-4e91-8d65-d601df22a86e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\model-routing.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\model-routing.html",
+  "specification": {
+    "sha256": "3755bb03aec4ab7a929fd93c7193637a3ec7e299251408fdd0b22dc4caae0b7d",
+    "bytes": 2612
+  },
+  "artifact": {
+    "sha256": "1f0fdd24cbe79f9070310eb3ca30bd977dc5d3e99f0d76f1e124b0a4755c6f4b",
+    "bytes": 936153
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "65b6a744-8460-4015-9f81-d6f6d34509f9",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.explainer.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.html",
+  "specification": {
+    "sha256": "54ed91ea185aedfc496a6e6d48161a1300c8286d9605b3f88d9106e84c1f98e8",
+    "bytes": 6439
+  },
+  "artifact": {
+    "sha256": "7a7aeab1139d958e8e9444a800522927ac656031e695b3cd944b76876d1e2b79",
+    "bytes": 204355
+  },
+  "explainer": {
+    "preparedSha256": "4255eee158a15f9f1777983391553b579534e67c31acb3e450fd1ec039be0c3c",
+    "dependencies": []
+  }
+}

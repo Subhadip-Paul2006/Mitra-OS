@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "139749f1-8c9b-4711-941e-39a47650e7a3",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\google-calendar-synchronization.html",
+  "specification": {
+    "sha256": "95141ed16b59605c1870fd5ac6c54b894444efeeacd372a23b654ab495536bfb",
+    "bytes": 2619
+  },
+  "artifact": {
+    "sha256": "9cc093955e1406798560979908dedc8c4678f857fb81d1bf142f081718bc4a35",
+    "bytes": 939485
+  }
+}

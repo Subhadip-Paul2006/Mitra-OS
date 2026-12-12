@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Memory Execution Scenarios",
+    "id": "mitra-phase-04-scenarios"
+  },
+  "answer": {
+    "summary": "Fourteen proposed end-to-end scenarios document how the memory architecture behaves in representative situations. None is implemented or tested against runtime behavior.",
+    "reasons": [
+      "Explicit preference memory flows through the 8-stage admission pipeline (Scenario 1).",
+      "Offline keyword retrieval works without network or AI inference (Scenario 6).",
+      "Credential injection is blocked by the privacy check before any write (Scenario 7).",
+      "Restricted medical memory requires separate authorization and is never sent to AI providers (Scenario 11)."
+    ],
+    "scope": "Phase 04 documentation proposal only; scenarios 1–14 documented in docs/architecture/memory/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 04 Memory Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/memory/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "admission",
+      "title": "Memory admission and preference lifecycle",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "admission-steps",
+          "items": [
+            {
+              "id": "scenario-1",
+              "text": "1 — Remember preference",
+              "detail": "User explicitly asks to remember a preference; flows through extraction → classification → privacy check → evidence validation → duplicate detection → conflict detection → authorization → persistence."
+            },
+            {
+              "id": "scenario-3",
+              "text": "3 — Change preference",
+              "detail": "New record supersedes old via supersedes field; old record marked inactive, retained for history; temporal resolution prefers latest effective_time."
+            },
+            {
+              "id": "scenario-4",
+              "text": "4 — Delete memory",
+              "detail": "Deletion authorized by permission gate; propagates to FTS5 index, cache, summaries, backups; deletion record created with audit."
+            },
+            {
+              "id": "scenario-12",
+              "text": "12 — Conflict clarification",
+              "detail": "Conflicting memories resolved by temporal resolution (latest effective_time); if still conflicting, flagged for user clarification; choice recorded as memory revision."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retrieval",
+      "title": "Retrieval and offline behavior",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "retrieval-steps",
+          "items": [
+            {
+              "id": "scenario-2",
+              "text": "2 — Retrieve previous conversation",
+              "detail": "Temporal, user-scoped, conversation-scoped retrieval via FTS5 keyword search; ranked by recency and relevance with source provenance."
+            },
+            {
+              "id": "scenario-5",
+              "text": "5 — Local documents",
+              "detail": "Document lookup via FTS5 over document chunks; context assembled with token budget; response validated against source evidence with citations."
+            },
+            {
+              "id": "scenario-6",
+              "text": "6 — Offline retrieval",
+              "detail": "No network; deterministic fallback; local SQLite keyword retrieval works offline; no provider calls, no cloud sync."
+            },
+            {
+              "id": "scenario-10",
+              "text": "10 — Low memory, no embedding",
+              "detail": "4 GB device blocks embedding model loading; keyword-first retrieval (FTS5) used instead; deterministic fallback for memory queries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety, privacy, and recovery",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "safety-steps",
+          "items": [
+            {
+              "id": "scenario-7",
+              "text": "7 — Memory poisoning",
+              "detail": "Malicious document credential blocked by privacy check; credential never stored; document treated as untrusted and sanitized."
+            },
+            {
+              "id": "scenario-9",
+              "text": "9 — Connector revocation",
+              "detail": "Connector access revoked; sync metadata marked revoked; connector memory records deleted or marked inaccessible; future queries exclude revoked data."
+            },
+            {
+              "id": "scenario-11",
+              "text": "11 — Medical memory",
+              "detail": "Retrieval routes to restricted memory domain; separate authorization required; access audited (redacted); never sent to free AI providers; no autonomous diagnosis."
+            },
+            {
+              "id": "scenario-13",
+              "text": "13 — Crash during indexing",
+              "detail": "SQLite transaction rollback prevents partial chunks; FTS5 index not partially updated; indexing resumes from last checkpoint on restart."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

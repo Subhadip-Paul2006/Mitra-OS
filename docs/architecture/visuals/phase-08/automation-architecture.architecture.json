@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Automation Architecture",
+    "subtitle": "Mitra Automate subsystem — proposed design only; no automation runtime implemented",
+    "output": "docs/architecture/visuals/phase-08/automation-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "submits requests"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Automation Gateway",
+      "sublabel": "validates and routes"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Task Registry",
+      "sublabel": "task definitions"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Workflow Registry",
+      "sublabel": "workflow definitions"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Trigger Engine",
+      "sublabel": "admits triggers"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Durable Scheduler",
+      "sublabel": "schedules tasks"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Task Queue",
+      "sublabel": "bounded queue"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Workflow Orchestrator",
+      "sublabel": "executes workflows"
+    },
+    {
+      "id": "n8",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "approves actions"
+    },
+    {
+      "id": "n9",
+      "type": "backend",
+      "label": "Approval Manager",
+      "sublabel": "approval requests"
+    },
+    {
+      "id": "n10",
+      "type": "backend",
+      "label": "Notification Manager",
+      "sublabel": "routes notifications"
+    },
+    {
+      "id": "n11",
+      "type": "backend",
+      "label": "Resource Admission Controller",
+      "sublabel": "admits within budgets"
+    },
+    {
+      "id": "n12",
+      "type": "backend",
+      "label": "Execution Coordinator",
+      "sublabel": "coordinates execution"
+    },
+    {
+      "id": "n13",
+      "type": "security",
+      "label": "Emergency Stop Controller",
+      "sublabel": "halts all work"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "persist task" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "persist workflow" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "route trigger" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "schedule" },
+    { "id": "e5", "from": "n5", "to": "n6", "label": "emit task" },
+    { "id": "e6", "from": "n11", "to": "n6", "label": "admit budget" },
+    { "id": "e7", "from": "n6", "to": "n12", "label": "dispatch" },
+    { "id": "e8", "from": "n12", "to": "n7", "label": "execute workflow" },
+    { "id": "e9", "from": "n7", "to": "n8", "label": "approve action" },
+    { "id": "e10", "from": "n8", "to": "n9", "label": "record token" },
+    { "id": "e11", "from": "n7", "to": "n10", "label": "notify" },
+    { "id": "e12", "from": "n12", "to": "n13", "label": "cancel work" },
+    { "id": "e13", "from": "n13", "to": "n6", "label": "block new work" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: AUTOMATION_ARCHITECTURE.md",
+        "14 components across subsystem boundaries"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trust boundaries",
+      "items": [
+        "Permission Gateway final authority",
+        "Approval Manager enforces levels 0-4",
+        "Emergency Stop Controller halts all work"
+      ]
+    }
+  ]
+}

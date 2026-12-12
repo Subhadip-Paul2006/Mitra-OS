@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Provider resilience and failover — proposed architecture",
+    "subtitle": "Phase 03 design only; circuit breaker and bounded retries",
+    "output": "docs/architecture/visuals/phase-03/provider-resilience.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "h0",
+      "type": "external",
+      "label": "Provider call",
+      "sublabel": "Inference or health check"
+    },
+    {
+      "id": "h1",
+      "type": "backend",
+      "label": "Health monitor",
+      "sublabel": "Observes success, 429, auth failure, timeout"
+    },
+    {
+      "id": "h2",
+      "type": "backend",
+      "label": "Circuit breaker",
+      "sublabel": "Closed / open / half-open"
+    },
+    {
+      "id": "h3",
+      "type": "backend",
+      "label": "Retry engine",
+      "sublabel": "Bounded retries, backoff + jitter"
+    },
+    {
+      "id": "h4",
+      "type": "backend",
+      "label": "Failover selector",
+      "sublabel": "Next eligible candidate"
+    },
+    {
+      "id": "h5",
+      "type": "backend",
+      "label": "Cancellation propagator",
+      "sublabel": "Hierarchical cancellation"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "h0", "to": "h1", "label": "observe" },
+    { "id": "e1", "from": "h1", "to": "h2", "label": "failure threshold" },
+    { "id": "e2", "from": "h2", "to": "h3", "label": "bounded retry" },
+    { "id": "e3", "from": "h3", "to": "h4", "label": "failover" },
+    { "id": "e4", "from": "h4", "to": "h0", "label": "next provider" },
+    { "id": "e5", "from": "h2", "to": "h5", "label": "circuit open" },
+    { "id": "e6", "from": "h5", "to": "h0", "label": "cancel in-flight" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed resilience logic, not implemented",
+        "Partial streamed output discarded on failure"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Health states",
+      "items": [
+        "Available, degraded, rate limited, auth failed, temporarily unavailable, circuit open, half-open, disabled, deprecated"
+      ]
+    }
+  ]
+}

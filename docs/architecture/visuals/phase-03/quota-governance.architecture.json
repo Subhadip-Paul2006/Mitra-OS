@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Free-tier quota governance — proposed architecture",
+    "subtitle": "Phase 03 design only; fail closed; no paid fallback",
+    "output": "docs/architecture/visuals/phase-03/quota-governance.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "q0",
+      "type": "external",
+      "label": "Inference request",
+      "sublabel": "With quota estimate"
+    },
+    {
+      "id": "q1",
+      "type": "backend",
+      "label": "QuotaManager",
+      "sublabel": "Reserve, release, account quota"
+    },
+    {
+      "id": "q2",
+      "type": "backend",
+      "label": "CredentialStore",
+      "sublabel": "Per-credential quota scopes"
+    },
+    {
+      "id": "q3",
+      "type": "backend",
+      "label": "Quota lease",
+      "sublabel": "Bounded by reset window"
+    },
+    {
+      "id": "q4",
+      "type": "backend",
+      "label": "Cooldown / backoff",
+      "sublabel": "Exponential backoff with jitter"
+    },
+    {
+      "id": "q5",
+      "type": "backend",
+      "label": "Degradation path",
+      "sublabel": "Deterministic / local / reduced / defer / unavailable"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "q0", "to": "q1", "label": "reserve quota" },
+    { "id": "e1", "from": "q1", "to": "q2", "label": "per-credential scope" },
+    { "id": "e2", "from": "q1", "to": "q3", "label": "issue lease" },
+    { "id": "e3", "from": "q3", "to": "q1", "label": "release on completion" },
+    { "id": "e4", "from": "q1", "to": "q4", "label": "rate-limit event" },
+    { "id": "e5", "from": "q1", "to": "q5", "label": "quota exhausted" },
+    { "id": "e6", "from": "q5", "to": "q0", "label": "fallback path" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed quota governance, not implemented",
+        "Local estimates not authoritative; provider-reported usage reconciles"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Quota dimensions",
+      "items": [
+        "RPM, TPM, requests/day, tokens/day, concurrent",
+        "Model, provider, project, account-specific quotas"
+      ]
+    }
+  ]
+}

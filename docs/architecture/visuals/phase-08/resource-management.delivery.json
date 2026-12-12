@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ed9ba57e-5f2b-47ca-b827-6cdaff5bc568",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\resource-management.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\resource-management.html",
+  "specification": {
+    "sha256": "15811f299bb013b98d40092fc119bd6c27d90b2e509f508c8fdf0a37f967935c",
+    "bytes": 2696
+  },
+  "artifact": {
+    "sha256": "55d1265c58df22f61bc2b535a4501e07913b6be4ae76dd2f795d7d66172ce059",
+    "bytes": 937535
+  }
+}

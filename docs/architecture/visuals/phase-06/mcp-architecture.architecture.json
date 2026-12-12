@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — MCP Architecture",
+    "subtitle": "Proposed design only; no MCP client implemented",
+    "output": "docs/architecture/visuals/phase-06/mcp-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "approves MCP server connection"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Management UX",
+      "sublabel": "add / remove MCP servers"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "MCP Client",
+      "sublabel": "lifecycle, discovery, invocation"
+    },
+    {
+      "id": "n3",
+      "type": "external",
+      "label": "MCP Server",
+      "sublabel": "third-party, potentially untrusted"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "tool allowlist, invocation check"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Credential Broker",
+      "sublabel": "server tokens on demand"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Audit Log",
+      "sublabel": "connect, invoke, error events"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Connector Manager",
+      "sublabel": "server lifecycle, removal"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "add MCP server" },
+    { "id": "e1", "from": "n1", "to": "n7", "label": "connect server" },
+    { "id": "e2", "from": "n7", "to": "n2", "label": "initialize" },
+    { "id": "e3", "from": "n2", "to": "n3", "label": "list tools / invoke" },
+    { "id": "e4", "from": "n3", "to": "n2", "label": "tool results (untrusted)" },
+    { "id": "e5", "from": "n2", "to": "n4", "label": "check tool permission" },
+    { "id": "e6", "from": "n4", "to": "n2", "label": "allow / deny" },
+    { "id": "e7", "from": "n2", "to": "n5", "label": "token request" },
+    { "id": "e8", "from": "n2", "to": "n6", "label": "audit event" },
+    { "id": "e9", "from": "n7", "to": "n3", "label": "disconnect / remove" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/MCP_ARCHITECTURE.md",
+        "MCP client lifecycle + trust boundaries"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Third-party MCP servers treated as untrusted",
+        "Permission gateway mediates every tool invocation",
+        "Tool results validated against schema and size",
+        "Credentials never logged"
+      ]
+    }
+  ]
+}

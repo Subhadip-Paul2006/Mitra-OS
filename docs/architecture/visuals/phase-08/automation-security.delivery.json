@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cd9005ed-2d8d-4b36-890c-e98ea94460f9",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\automation-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\automation-security.html",
+  "specification": {
+    "sha256": "9692153a19b3a8b76256be0756d7031cfa929db963066b5cd61851d09cbf743a",
+    "bytes": 2731
+  },
+  "artifact": {
+    "sha256": "a5e8d2fd9d8644715e3d8c5fc7ec643d291752d153fadd04e946be0cb1ec81bd",
+    "bytes": 937116
+  }
+}

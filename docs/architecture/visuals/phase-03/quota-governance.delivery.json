@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "69191a3f-b634-42d9-bcc2-ac9a2532649d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\quota-governance.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\quota-governance.html",
+  "specification": {
+    "sha256": "b320231dbb2cc89108909b3ecae499b8a8e5ee2a59b53a403b142e96d589ba46",
+    "bytes": 2255
+  },
+  "artifact": {
+    "sha256": "c266f2241972e5ddb6cbd8b457ec02f4ad827f9423f03d56ab7d760427d7a083",
+    "bytes": 935010
+  }
+}

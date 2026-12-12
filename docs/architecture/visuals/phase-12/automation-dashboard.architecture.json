@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Automation Dashboard",
+    "subtitle": "Phase 12 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-12/automation-dashboard.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Approves, cancels, monitors tasks"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Task Activity Center",
+      "sublabel": "Active, queued, scheduled, paused, failed"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Approval Requests",
+      "sublabel": "Consequential actions require explicit approval"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Mitra Core Scheduler (Phase 08)",
+      "sublabel": "Owns task execution and cancellation"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Execution Logs",
+      "sublabel": "Start/end times, steps, results, errors"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n1",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed automation dashboard, not implemented",
+        "Cancellation requested != confirmed cancellation"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "No completion without verified execution evidence",
+        "Approval required for consequential actions"
+      ]
+    }
+  ]
+}

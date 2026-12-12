@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ebd32020-c4ef-4a88-9dae-9ef46696c015",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-security.html",
+  "specification": {
+    "sha256": "dba5a63aee453f54cff5a20c78993bb94752e55475a21bfa3016e162714f5b38",
+    "bytes": 2804
+  },
+  "artifact": {
+    "sha256": "7a6254930da92c3e740391425bd48bcb7289c29cb10243b5e5c61be8a019c340",
+    "bytes": 941140
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Execution Scenarios Explainer",
+    "id": "mitra-phase-06-execution-scenarios"
+  },
+  "answer": {
+    "summary": "Twenty end-to-end connector scenarios are specified as proposed architecture descriptions: connect Google Calendar, offline event creation and sync, recurring event editing, conflict resolution, open Google Maps via voice, find YouTube tutorial, convert Notepad note to reminder, read authorized Gmail, draft and approve email, search Google Drive, connect third-party MCP server, reject malicious MCP instruction, disable connector during task, revoke Google account, recover from quota exhaustion, resume sync after network restoration, handle crashed MCP server, prevent cross-account leakage, process GitHub notification, and trigger user-approved cross-application workflow. All scenarios unimplemented; all provider claims UNVERIFIED.",
+    "reasons": [
+      "Each scenario has a Mermaid sequence diagram in EXECUTION_SCENARIOS.md.",
+      "Scenarios cover connect, sync, conflict, voice, media, notes, email, drive, MCP, security, and recovery.",
+      "Every scenario documents preconditions, actions, and user-visible outcomes.",
+      "No scenario is executed; no live API calls or account access occur."
+    ],
+    "scope": "Phase 06 documentation proposal only; see docs/architecture/connectors/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 06 Connector Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/connectors/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "scenario-list",
+      "title": "The 20 required scenarios",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenarios",
+          "items": [
+            {
+              "id": "s1",
+              "text": "Connect Google Calendar",
+              "detail": "OAuth authorization and registry registration."
+            },
+            {
+              "id": "s2",
+              "text": "Offline calendar event + sync later",
+              "detail": "Local write, queued mutation, online sync."
+            },
+            {
+              "id": "s3",
+              "text": "Edit recurring calendar event",
+              "detail": "Series + instance update through sync."
+            },
+            {
+              "id": "s4",
+              "text": "Resolve conflicting calendar changes",
+              "detail": "User-visible conflict resolution decision tree."
+            },
+            {
+              "id": "s5",
+              "text": "Open Google Maps via voice request",
+              "detail": "Location consent, map URL launch."
+            },
+            {
+              "id": "s6",
+              "text": "Find relevant YouTube tutorial",
+              "detail": "Search, metadata, citation."
+            },
+            {
+              "id": "s7",
+              "text": "Convert Notepad note to reminder",
+              "detail": "Candidate extraction, explicit confirmation."
+            },
+            {
+              "id": "s8",
+              "text": "Read authorized Gmail message",
+              "detail": "OAuth read scope, message metadata."
+            },
+            {
+              "id": "s9",
+              "text": "Draft and approve outgoing email",
+              "detail": "Draft, explicit approval, send."
+            },
+            {
+              "id": "s10",
+              "text": "Search Google Drive documents",
+              "detail": "File search, metadata retrieval."
+            },
+            {
+              "id": "s11",
+              "text": "Connect third-party MCP server",
+              "detail": "Initialize, trust classification, tool allowlist."
+            },
+            {
+              "id": "s12",
+              "text": "Reject malicious MCP tool instruction",
+              "detail": "Prompt injection detection, result blocked."
+            },
+            {
+              "id": "s13",
+              "text": "Disable connector while task active",
+              "detail": "Cancel in-flight operations, stop connector."
+            },
+            {
+              "id": "s14",
+              "text": "Revoke Google account access",
+              "detail": "Revoke at provider, clear tokens and cache."
+            },
+            {
+              "id": "s15",
+              "text": "Recover from API quota exhaustion",
+              "detail": "Rate-limited state, backoff, resume."
+            },
+            {
+              "id": "s16",
+              "text": "Resume sync after network restoration",
+              "detail": "Checkpoint resume, pending mutations replay."
+            },
+            {
+              "id": "s17",
+              "text": "Handle crashed MCP server",
+              "detail": "Isolated error, restart, pending invocations failed."
+            },
+            {
+              "id": "s18",
+              "text": "Prevent cross-account data leakage",
+              "detail": "Per-account token isolation on account switch."
+            },
+            {
+              "id": "s19",
+              "text": "Process a GitHub notification",
+              "detail": "Webhook, queue, user-approved reminder."
+            },
+            {
+              "id": "s20",
+              "text": "Trigger user-approved cross-application workflow",
+              "detail": "Slack match, rule approval, task creation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Scenario safety boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenario-safety",
+          "items": [
+            {
+              "id": "ss-1",
+              "text": "Documentation only",
+              "detail": "No scenario executed; no live API calls."
+            },
+            {
+              "id": "ss-2",
+              "text": "User approval",
+              "detail": "High-impact actions require explicit consent."
+            },
+            {
+              "id": "ss-3",
+              "text": "UNVERIFIED claims",
+              "detail": "All provider/API capabilities unverified."
+            },
+            {
+              "id": "ss-4",
+              "text": "Phase boundaries",
+              "detail": "Proactive automation deferred to Phase 08."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

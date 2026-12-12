@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.architecture.json",
+    "sha256": "6a659d7a2ddc412fc7b4e66ae91faa4c72570124765efc31c33466aba90657ee",
+    "bytes": 3368
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.html",
+    "sha256": "6053f4487853679dd11636fb4dd5dbb0885c498d583cb2813ed80a64a143d6ec",
+    "bytes": 946447
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 131822,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 2,
+      "routesOverSuggestedBends": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "e5",
+            "from": "n5",
+            "to": "n0",
+            "label": "present recommendation",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "e10",
+            "from": "n7",
+            "to": "n1",
+            "label": "report anomaly",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            307,
+            839
+          ]
+        },
+        {
+          "left": {
+            "id": "e6",
+            "from": "n0",
+            "to": "n5",
+            "label": "approve / deny / defer",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "e10",
+            "from": "n7",
+            "to": "n1",
+            "label": "report anomaly",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "point": [
+            307,
+            704
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "e10",
+            "from": "n7",
+            "to": "n1",
+            "label": "report anomaly",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 4,
+          "stretch": 1.187,
+          "directCorridorBlockers": [
+            {
+              "id": "n2",
+              "label": "Agent — Observation",
+              "box": [
+                368,
+                304,
+                216,
+                60
+              ]
+            },
+            {
+              "id": "n3",
+              "label": "Agent — Interpretation",
+              "box": [
+                368,
+                432,
+                216,
+                60
+              ]
+            },
+            {
+              "id": "n4",
+              "label": "Agent — Recommendation",
+              "box": [
+                364.5,
+                560,
+                223,
+                60
+              ]
+            },
+            {
+              "id": "n5",
+              "label": "Authorization gate",
+              "box": [
+                349,
+                688,
+                254,
+                60
+              ]
+            },
+            {
+              "id": "n6",
+              "label": "Agent — Execution",
+              "box": [
+                368,
+                816,
+                216,
+                60
+              ]
+            }
+          ]
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "n5 → n0 crosses n7 → n1: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "n0 → n5 crosses n7 → n1: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Storage Architecture",
+    "subtitle": "Proposed design only; no database implemented",
+    "output": "docs/architecture/visuals/phase-04/storage-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Reads, writes, deletes memory"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Independent write authorization"
+    },
+    {
+      "id": "n2",
+      "type": "database",
+      "label": "General memory domain",
+      "sublabel": "SQLite, WAL mode, FTS5 index"
+    },
+    {
+      "id": "n3",
+      "type": "database",
+      "label": "Restricted memory domain",
+      "sublabel": "Encrypted SQLite (DPAPI candidate)"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "FTS5 keyword index",
+      "sublabel": "Baseline retrieval, no embeddings"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "WAL journal",
+      "sublabel": "Concurrent reads, atomic writes"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Deletion record",
+      "sublabel": "Audit trail for every deletion"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "authorize write"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "write general record"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "write restricted record"
+    },
+    {
+      "id": "e3",
+      "from": "n2",
+      "to": "n4",
+      "label": "index for search"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n5",
+      "label": "WAL write-ahead log"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n5",
+      "label": "WAL write-ahead log"
+    },
+    {
+      "id": "e6",
+      "from": "n1",
+      "to": "n6",
+      "label": "log deletion"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/STORAGE_ARCHITECTURE.md",
+        "SQLite primary engine (ADR-0005), FTS5 (ADR-0044)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Restricted domain isolated from general memory",
+        "WAL mode for crash recovery",
+        "Deletion records for audit"
+      ]
+    }
+  ]
+}

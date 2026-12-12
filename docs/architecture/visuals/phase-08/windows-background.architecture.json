@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Windows Background Execution",
+    "subtitle": "Hybrid architecture evaluation — proposed design only; UNVERIFIED",
+    "output": "docs/architecture/visuals/phase-08/windows-background.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Tray process",
+      "sublabel": "user-session only"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "User-session worker",
+      "sublabel": "runs while user logged in"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Windows Task Scheduler",
+      "sublabel": "wakes the session worker"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Windows service",
+      "sublabel": "session 0; no direct UI access"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Hybrid architecture",
+      "sublabel": "Task Scheduler wakes worker; tray executes"
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "Windows user session",
+      "sublabel": "login, logout, lock, sleep, resume, restart"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n2", "to": "n4", "label": "wake worker" },
+    { "id": "e1", "from": "n4", "to": "n0", "label": "execute in tray process" },
+    { "id": "e2", "from": "n4", "to": "n1", "label": "delegate to session worker" },
+    { "id": "e3", "from": "n5", "to": "n4", "label": "user login starts session" },
+    { "id": "e4", "from": "n5", "to": "n4", "label": "resume applies missed-run policy" },
+    { "id": "e5", "from": "n5", "to": "n0", "label": "logout pauses session tasks" },
+    { "id": "e6", "from": "n3", "to": "n5", "label": "service runs in session 0" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Recommendation",
+      "items": [
+        "Hybrid architecture recommended",
+        "Task Scheduler wakes worker; tray process executes",
+        "No execution while powered off — explicit caveat"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Constraints",
+      "items": [
+        "Desktop notifications, tray, voice, browser, and approvals need active session",
+        "Sleep and hibernate: no local execution",
+        "Service cannot provide UI-facing functions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — RAG Architecture",
+    "subtitle": "Proposed design only; no RAG pipeline implemented",
+    "output": "docs/architecture/visuals/phase-04/rag-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Source documents",
+      "sublabel": "Markdown, TXT, PDF, DOCX, notes"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Extraction",
+      "sublabel": "Extract text from documents"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Normalization",
+      "sublabel": "Clean and normalize content"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Chunking",
+      "sublabel": "Split into indexable chunks"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Indexing (FTS5)",
+      "sublabel": "Keyword index for chunks"
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "User query",
+      "sublabel": "Natural language question"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Query understanding",
+      "sublabel": "Parse query intent"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Retrieval",
+      "sublabel": "FTS5 keyword retrieval"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Ranking",
+      "sublabel": "Relevance + freshness + reliability"
+    },
+    {
+      "id": "n9",
+      "type": "backend",
+      "label": "Context assembly",
+      "sublabel": "Token-budgeted context"
+    },
+    {
+      "id": "n10",
+      "type": "backend",
+      "label": "Generation",
+      "sublabel": "Draft response"
+    },
+    {
+      "id": "n11",
+      "type": "backend",
+      "label": "Evidence validation",
+      "sublabel": "Validate claims against sources"
+    },
+    {
+      "id": "n12",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Receives answer with citations"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "ingest document"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "extracted text"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "normalized content"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "chunks"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n7",
+      "label": "indexed chunks"
+    },
+    {
+      "id": "e5",
+      "from": "n5",
+      "to": "n6",
+      "label": "user query"
+    },
+    {
+      "id": "e6",
+      "from": "n6",
+      "to": "n7",
+      "label": "parsed query"
+    },
+    {
+      "id": "e7",
+      "from": "n7",
+      "to": "n8",
+      "label": "retrieved chunks"
+    },
+    {
+      "id": "e8",
+      "from": "n8",
+      "to": "n9",
+      "label": "ranked results"
+    },
+    {
+      "id": "e9",
+      "from": "n9",
+      "to": "n10",
+      "label": "assembled context"
+    },
+    {
+      "id": "e10",
+      "from": "n10",
+      "to": "n11",
+      "label": "draft response"
+    },
+    {
+      "id": "e11",
+      "from": "n11",
+      "to": "n12",
+      "label": "validated answer with citations"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/RAG_ARCHITECTURE.md",
+        "FTS5 keyword-first; embeddings optional (ADR-0046)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Evidence validation before user response",
+        "Citations preserve source provenance",
+        "Hallucinated claims flagged or removed"
+      ]
+    }
+  ]
+}

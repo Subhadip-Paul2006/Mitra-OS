@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Voice Execution Scenarios Explainer",
+    "id": "mitra-phase-05-scenarios"
+  },
+  "answer": {
+    "summary": "Twenty end-to-end voice scenarios document how the Mitra Voice subsystem behaves in representative situations, from wake-word detection to emergency stop, offline operation, and speaker impersonation. All scenarios are proposed contracts, not implemented behavior.",
+    "reasons": [
+      "Wake-word detection opens Notepad offline (Scenario 1).",
+      "Bengali, Hindi, and code-switching commands supported (Scenarios 2-3).",
+      "Custom voice commands registered through permission gateway (Scenario 4).",
+      "Multi-turn conversations retain context across turns (Scenario 5)."
+    ],
+    "scope": "Phase 05 documentation proposal only; scenarios 1-20 documented in docs/architecture/voice/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 05 Voice Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/voice/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "core-interactions",
+      "title": "Core voice interactions",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "core-steps",
+          "items": [
+            {
+              "id": "scenario-1",
+              "text": "1 — Wake word + open Notepad offline",
+              "detail": "Wake-word detector fires locally, offline STT transcribes, permission gateway authorizes app launch."
+            },
+            {
+              "id": "scenario-2",
+              "text": "2 — Bengali command",
+              "detail": "Language detection identifies Bengali, STT transcribes, reminder created, confirmation in Bengali."
+            },
+            {
+              "id": "scenario-3",
+              "text": "3 — Mixed Bengali-English command",
+              "detail": "Code-switching detection, mixed-language normalization, intent classification routes to capability."
+            },
+            {
+              "id": "scenario-4",
+              "text": "4 — Custom voice command creation",
+              "detail": "Trigger phrase registered, permissions checked, stored in voice preference store."
+            },
+            {
+              "id": "scenario-5",
+              "text": "5 — Multi-turn conversation",
+              "detail": "Session created, context retained across turns, language continuity maintained."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interruption-and-emergency",
+      "title": "Interruption and emergency stop",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "interrupt-steps",
+          "items": [
+            {
+              "id": "scenario-6",
+              "text": "6 — User interrupts Mitra speaking",
+              "detail": "Barge-in detection cancels TTS, flushes audio buffer."
+            },
+            {
+              "id": "scenario-7",
+              "text": "7 — Cancel research task by voice",
+              "detail": "Intent classification, permission gateway authorizes cancellation, research task stopped."
+            },
+            {
+              "id": "scenario-20",
+              "text": "20 — Emergency stop with multiple tasks",
+              "detail": "Voice supervisor cancels all eligible tasks, pauses automation, TTS stopped."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "failure-and-recovery",
+      "title": "Failure modes and recovery",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "failure-steps",
+          "items": [
+            {
+              "id": "scenario-8",
+              "text": "8 — Microphone disconnected during recognition",
+              "detail": "Capture stream ends, recognition aborted, text input fallback."
+            },
+            {
+              "id": "scenario-9",
+              "text": "9 — Internet fails during cloud recognition",
+              "detail": "Fallback to offline STT or text input."
+            },
+            {
+              "id": "scenario-10",
+              "text": "10 — Cloud voice quotas exhausted",
+              "detail": "Quota exceeded, fallback to local/offline path, user notified."
+            },
+            {
+              "id": "scenario-13",
+              "text": "13 — 4 GB device cannot admit large model",
+              "detail": "Resource admission denied, lightweight fallback used."
+            },
+            {
+              "id": "scenario-14",
+              "text": "14 — Mitra receives own TTS through microphone",
+              "detail": "Output-aware recognition / echo cancellation prevents self-trigger loop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security-and-privacy",
+      "title": "Security and privacy scenarios",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "security-steps",
+          "items": [
+            {
+              "id": "scenario-11",
+              "text": "11 — Unknown speaker requests sensitive operation",
+              "detail": "Speaker verification returns unknown, additional authentication required."
+            },
+            {
+              "id": "scenario-12",
+              "text": "12 — Recorded voice impersonation attempt",
+              "detail": "Liveness check flags replay, request rejected."
+            },
+            {
+              "id": "scenario-15",
+              "text": "15 — User disables microphone access",
+              "detail": "Capture stream closed, wake-word and VAD disabled, text input only."
+            },
+            {
+              "id": "scenario-16",
+              "text": "16 — User deletes enrolled speaker profile",
+              "detail": "Encrypted voice profile purged from restricted memory."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

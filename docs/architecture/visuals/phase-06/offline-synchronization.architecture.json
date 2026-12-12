@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Offline Synchronization Architecture",
+    "subtitle": "Proposed design only; no sync engine implemented",
+    "output": "docs/architecture/visuals/phase-06/offline-synchronization.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "creates records offline"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Sync Engine",
+      "sublabel": "read-through cache, mutation queue"
+    },
+    {
+      "id": "n2",
+      "type": "database",
+      "label": "Offline Cache",
+      "sublabel": "TTL freshness, retention"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Mutation Queue",
+      "sublabel": "operation IDs, idempotency"
+    },
+    {
+      "id": "n4",
+      "type": "external",
+      "label": "Remote Service",
+      "sublabel": "provider API"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Conflict Resolver",
+      "sublabel": "local vs remote resolution"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "submit mutation (offline)" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "write optimistically" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "enqueue (operation ID)" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "replay mutation (online)" },
+    { "id": "e4", "from": "n4", "to": "n1", "label": "acknowledgment" },
+    { "id": "e5", "from": "n1", "to": "n5", "label": "detect conflict" },
+    { "id": "e6", "from": "n5", "to": "n1", "label": "resolution" },
+    { "id": "e7", "from": "n1", "to": "n2", "label": "apply confirmed version" },
+    { "id": "e8", "from": "n1", "to": "n3", "label": "dequeue synced mutation" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/OFFLINE_SYNCHRONIZATION.md",
+        "Sync states + mutation queue + conflict resolution"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Idempotent replays via operation IDs",
+        "Tombstones for deletions",
+        "Sync checkpoints for resumption",
+        "Conflicts surfaced to user, not last-write-wins"
+      ]
+    }
+  ]
+}

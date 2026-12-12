@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Durable Scheduler",
+    "subtitle": "Schedule computation, trigger time determination, missed-run handling — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/durable-scheduler.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "sets schedule and missed-run policy"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Durable Scheduler",
+      "sublabel": "computes schedules and trigger times"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Task Queue",
+      "sublabel": "bounded queue of admitted tasks"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "SQLite persistence",
+      "sublabel": "durable schedule state"
+    },
+    {
+      "id": "n4",
+      "type": "external",
+      "label": "System clock",
+      "sublabel": "DST transitions, sleep, resume"
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "User",
+      "sublabel": "approves missed-run confirmation"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "register schedule" },
+    { "id": "e1", "from": "n1", "to": "n3", "label": "persist schedule" },
+    { "id": "e2", "from": "n4", "to": "n1", "label": "clock changed / resume" },
+    { "id": "e3", "from": "n1", "to": "n3", "label": "recompute schedules against clock" },
+    { "id": "e4", "from": "n1", "to": "n2", "label": "emit at trigger time" },
+    { "id": "e5", "from": "n1", "to": "n5", "label": "request confirmation" },
+    { "id": "e6", "from": "n5", "to": "n1", "label": "approve / deny" },
+    { "id": "e7", "from": "n1", "to": "n2", "label": "queue missed instance if approved" },
+    { "id": "e8", "from": "n1", "to": "n3", "label": "mark EXPIRED on skip" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Missed-run policies",
+      "items": [
+        "Skip — missed instance marked EXPIRED",
+        "Run once on resume — queue once when system resumes",
+        "Require user confirmation — prompt before queueing"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Guarantees",
+      "items": [
+        "At most one catch-up run per missed instance",
+        "No execution while powered off",
+        "Durable state recovered on restart"
+      ]
+    }
+  ]
+}
