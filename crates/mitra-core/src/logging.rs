@@ -193,8 +193,11 @@ mod tests {
         // the one that displaced the eviction boundary.
         assert_eq!(events[0].message, format!("msg-{}", 100));
         assert_eq!(
-            events.last().unwrap().message,
-            format!("msg-{}", MAX_EVENTS + 99)
+            match events.last() {
+                Some(e) => &e.message,
+                None => panic!("expected at least one event"),
+            },
+            &format!("msg-{}", MAX_EVENTS + 99)
         );
     }
 

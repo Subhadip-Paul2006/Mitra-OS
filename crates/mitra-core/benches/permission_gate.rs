@@ -35,7 +35,10 @@ fn bench_deny_all_decisions() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
+        match gateway.decide(&action(), &scope(), &ctx) {
+            Ok(_) => {}
+            Err(e) => panic!("unexpected error: {e}"),
+        }
     }
     let elapsed = start.elapsed();
 
@@ -58,7 +61,10 @@ fn bench_restricted_allowed_decisions() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
+        match gateway.decide(&action(), &scope(), &ctx) {
+            Ok(_) => {}
+            Err(e) => panic!("unexpected error: {e}"),
+        }
     }
     let elapsed = start.elapsed();
 
@@ -82,7 +88,10 @@ fn bench_revocation_check() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.is_consent_revoked(&ReceiptId(1)).unwrap();
+        match gateway.is_consent_revoked(&ReceiptId(1)) {
+            Ok(_) => {}
+            Err(e) => panic!("unexpected error: {e}"),
+        }
     }
     let elapsed = start.elapsed();
 
