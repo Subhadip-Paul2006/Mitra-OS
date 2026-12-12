@@ -33,11 +33,11 @@ This directory documents the proposed voice and audio interaction architecture f
 
 ## Companion documents
 
-- [ADRs](../../../decisions/) — Phase 05 ADRs (ADR-0054 onward, PROPOSED).
+- [ADRs](../../decisions/INDEX.md) — Phase 05 ADRs (ADR-0054 onward, PROPOSED).
 - [Visual index](../visuals/phase-05/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Phase 04 handover](../../handovers/PHASE_04_HANDOVER.md) — memory architecture baseline that voice builds on.
-- [Phase 03 intelligence architecture](../../intelligence/INDEX.md) — context layers and intent routing voice feeds.
-- [Voice pipeline overview](../../VOICE_PIPELINE.md) — earlier Phase 01/02 voice pipeline sketch.
+- [Phase 03 intelligence architecture](../intelligence/INDEX.md) — context layers and intent routing voice feeds.
+- [Voice pipeline overview](../VOICE_PIPELINE.md) — earlier Phase 01/02 voice pipeline sketch.
 
 ## Boundaries
 

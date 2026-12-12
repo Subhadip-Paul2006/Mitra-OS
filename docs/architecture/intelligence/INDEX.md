@@ -19,7 +19,7 @@ This directory documents the proposed AI intelligence architecture for Mitra OS:
 ## Companion documents
 
 - [Provider registry](../../../registry/providers.toml) — machine-readable provider candidates (all PLANNED; free-tier UNVERIFIED).
-- [ADRs](../../../decisions/) — architecture decision records; Phase 03 ADRs are PROPOSED.
+- [ADRs](../../decisions/INDEX.md) — architecture decision records; Phase 03 ADRs are PROPOSED.
 - [Visual index](../visuals/phase-03/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Requirements matrix](../../requirements/) — requirement traceability.
 - [Phase 03 handover](../../handovers/PHASE_03_HANDOVER.md) — final status and outstanding decisions.

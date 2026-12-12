@@ -19,4 +19,4 @@
 | Multilingual Health | [JSON](multilingual-health.architecture.json) | [MULTILINGUAL_HEALTH.md](../../health/MULTILINGUAL_HEALTH.md) |
 | Health Model Routing | [JSON](health-model-routing.architecture.json) | [HEALTH_MODEL_ROUTING.md](../../health/HEALTH_MODEL_ROUTING.md) |
 
-No private data or credentials are intended in these static artifacts. All 12 artifacts are proposed architecture documentation; none are implemented. See the [Archify workflow](../../../development/ARCHIFY_WORKFLOWS.md).
+No private data or credentials are intended in these static artifacts. All 12 artifacts are proposed architecture documentation; none are implemented. See the [Archify workflow](../../../development/ARCHIFY_WORKFLOW.md).

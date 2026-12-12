@@ -151,10 +151,10 @@ No next phase defined. Phase 11 remains documentation-only pending owner authori
 
 ## Cross-references
 
-- [Phase 11 Health Architecture Index](architecture/health/INDEX.md)
-- [Phase 11 ADRs](decisions/INDEX.md) — ADR-0124 through ADR-0137
-- [Phase 11 Visual Index](architecture/visuals/phase-11/INDEX.md)
-- [Phase 11 Handover](handovers/PHASE_11_HANDOVER.md)
-- [Phase 10 Handover](handovers/PHASE_10_HANDOVER.md) — PARTIAL, inherited blockers
-- [Phase 10 Validation Report](handovers/PHASE_10_VALIDATION_REPORT.md)
+- [Phase 11 Health Architecture Index](../architecture/health/INDEX.md)
+- [Phase 11 ADRs](../decisions/INDEX.md) — ADR-0124 through ADR-0137
+- [Phase 11 Visual Index](../architecture/visuals/phase-11/INDEX.md)
+- [Phase 11 Handover](../handovers/PHASE_11_HANDOVER.md)
+- [Phase 10 Handover](../handovers/PHASE_10_HANDOVER.md) — PARTIAL, inherited blockers
+- [Phase 10 Validation Report](../handovers/PHASE_10_VALIDATION_REPORT.md)
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

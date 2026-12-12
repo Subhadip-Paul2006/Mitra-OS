@@ -39,11 +39,11 @@ This directory documents the proposed Mitra Research subsystem: autonomous resea
 
 ## Companion documents
 
-- [ADRs](../../../decisions/) — Phase 07 ADRs (ADR-0080 onward, PROPOSED).
+- [ADRs](../../decisions/INDEX.md) — Phase 07 ADRs (ADR-0080 onward, PROPOSED).
 - [Visual index](../visuals/phase-07/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Phase 06 handover](../../handovers/PHASE_06_HANDOVER.md) — connector architecture baseline that research builds on.
-- [Phase 03 intelligence architecture](../../intelligence/INDEX.md) — model gateway and quota management research builds on.
-- [Phase 04 memory architecture](../../memory/INDEX.md) — research memory and source catalogs build on.
+- [Phase 03 intelligence architecture](../intelligence/INDEX.md) — model gateway and quota management research builds on.
+- [Phase 04 memory architecture](../memory/INDEX.md) — research memory and source catalogs build on.
 
 ## Boundaries
 

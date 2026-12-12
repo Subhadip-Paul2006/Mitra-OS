@@ -123,9 +123,9 @@ See [PHASE_10_VALIDATION_REPORT.md](PHASE_10_VALIDATION_REPORT.md) for the full 
 
 ## Cross-references
 
-- [Phase 10 Windows Architecture Index](architecture/windows/INDEX.md)
-- [Phase 10 ADRs](decisions/INDEX.md) — ADR-0110 through ADR-0123
-- [Phase 10 Visual Index](architecture/visuals/phase-10/INDEX.md)
-- [Phase 10 Roadmap](roadmap/PHASE_10.md)
+- [Phase 10 Windows Architecture Index](../architecture/windows/INDEX.md)
+- [Phase 10 ADRs](../decisions/INDEX.md) — ADR-0110 through ADR-0123
+- [Phase 10 Visual Index](../architecture/visuals/phase-10/INDEX.md)
+- [Phase 10 Roadmap](../roadmap/PHASE_10.md)
 - [Phase 09 Handover](PHASE_09_HANDOVER.md) — coding agent architecture baseline
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

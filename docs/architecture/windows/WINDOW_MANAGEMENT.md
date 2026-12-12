@@ -98,7 +98,7 @@ Do not claim unrestricted control of all windows.
 - [WINDOWS_PERMISSIONS.md](WINDOWS_PERMISSIONS.md) — Windows permissions.
 - [SYSTEM_ACTION_POLICIES.md](SYSTEM_ACTION_POLICIES.md) — action risk levels.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — window metadata privacy.
-- [AGENTS.md](../../../../AGENTS.md) — cancellation invariants.
+- [AGENTS.md](../../../AGENTS.md) — cancellation invariants.
 
 ## Documentation-only boundary
 

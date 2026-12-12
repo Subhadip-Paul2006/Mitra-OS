@@ -79,7 +79,7 @@ All budgets UNBENCHMARKED pending target-device validation.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — resource admission.
 - [BACKGROUND_LIFECYCLE.md](BACKGROUND_LIFECYCLE.md) — background component budgets.
 - [WINDOWS_API_STRATEGY.md](WINDOWS_API_STRATEGY.md) — memory-related Windows APIs.
-- [AGENTS.md](../../../../AGENTS.md) — 4 GB RAM invariant.
+- [AGENTS.md](../../../AGENTS.md) — 4 GB RAM invariant.
 
 ## Documentation-only boundary
 

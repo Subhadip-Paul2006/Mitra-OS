@@ -73,4 +73,4 @@ flowchart TD
 - [STORAGE_ARCHITECTURE.md](STORAGE_ARCHITECTURE.md) — backup and recovery, encryption.
 - [DATA_MODEL.md](DATA_MODEL.md) — deletion_record schema.
 - [MEMORY_CONSOLIDATION.md](MEMORY_CONSOLIDATION.md) — deletion propagation.
-- [ADR-0053](../../../decisions/ADR-0053.md) — backup and portability decision.
+- [ADR-0053](../../decisions/ADR-0053.md) — backup and portability decision.

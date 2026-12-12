@@ -113,7 +113,7 @@ Address NTFS permissions, reparse points, symlinks, UNC paths, long paths, locke
 - [SYSTEM_ACTION_POLICIES.md](SYSTEM_ACTION_POLICIES.md) — action risk levels.
 - [SYSTEM_EVENTS.md](SYSTEM_EVENTS.md) — file change events.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — file path privacy.
-- [AGENTS.md](../../../../AGENTS.md) — cancellation invariants.
+- [AGENTS.md](../../../AGENTS.md) — cancellation invariants.
 
 ## Documentation-only boundary
 

@@ -37,7 +37,7 @@ Define the proposed model management panel integrated with Phase 03 AI intellige
 - [Desktop Architecture](DESKTOP_ARCHITECTURE.md)
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
-- [Phase 03 AI Intelligence Architecture](../../intelligence/INDEX.md) — baseline (reference only)
+- [Phase 03 AI Intelligence Architecture](../intelligence/INDEX.md) — baseline (reference only)
 - [Performance Profiles](PERFORMANCE_PROFILES.md)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)

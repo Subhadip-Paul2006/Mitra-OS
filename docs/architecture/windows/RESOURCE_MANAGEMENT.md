@@ -113,7 +113,7 @@ The Resource Admission Controller evaluates each operation against resource budg
 - [BACKGROUND_LIFECYCLE.md](BACKGROUND_LIFECYCLE.md) — background component budgets.
 - [POWER_AND_BATTERY.md](POWER_AND_BATTERY.md) — battery-aware execution.
 - [NETWORK_AND_CONNECTIVITY.md](NETWORK_AND_CONNECTIVITY.md) — network budgets.
-- [AGENTS.md](../../../../AGENTS.md) — resource invariant.
+- [AGENTS.md](../../../AGENTS.md) — resource invariant.
 
 ## Documentation-only boundary
 

@@ -100,9 +100,9 @@ All under `docs/architecture/visuals/phase-09/`:
 
 ## Cross-references
 
-- [Phase 09 Coding Architecture Index](architecture/coding/INDEX.md)
-- [Phase 09 ADRs](decisions/INDEX.md) — ADR-0109
-- [Phase 09 Visual Index](architecture/visuals/phase-09/INDEX.md)
-- [Phase 09 Roadmap](roadmap/PHASE_09.md)
+- [Phase 09 Coding Architecture Index](../architecture/coding/INDEX.md)
+- [Phase 09 ADRs](../decisions/INDEX.md) — ADR-0109
+- [Phase 09 Visual Index](../architecture/visuals/phase-09/INDEX.md)
+- [Phase 09 Roadmap](../roadmap/PHASE_09.md)
 - [Phase 08 Handover](PHASE_08_HANDOVER.md) — automation architecture baseline
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

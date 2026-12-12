@@ -9,32 +9,32 @@ Phase 06 specifies the proposed Mitra Connect subsystem: a universal connector f
 
 **Documentation inventory (26 files under docs/architecture/connectors/):**
 
-1. [INDEX.md](INDEX.md) — directory index and navigation
-2. [CONNECTOR_ARCHITECTURE.md](CONNECTOR_ARCHITECTURE.md) — universal connector framework, 14 components, subsystem boundaries, lifecycle states
-3. [CONNECTOR_TYPES.md](CONNECTOR_TYPES.md) — six connector categories with feasibility per category
-4. [CONNECTOR_MANIFESTS.md](CONNECTOR_MANIFESTS.md) — JSON/TOML manifest schema, validation, integrity, trust classification
-5. [CONNECTOR_REGISTRY.md](CONNECTOR_REGISTRY.md) — registry state machine, capability discovery, trust levels, disable/disconnect/revoke/delete distinctions
-6. [MCP_ARCHITECTURE.md](MCP_ARCHITECTURE.md) — MCP client lifecycle, connection/invocation sequences, transport compatibility, trust boundary
-7. [OAUTH_AND_CREDENTIALS.md](OAUTH_AND_CREDENTIALS.md) — auth code + PKCE, refresh, revocation, account isolation, secure storage evaluation
-8. [GOOGLE_CALENDAR.md](GOOGLE_CALENDAR.md) — offline-first calendar, sync token workflow, conflict decision tree, recurring events
-9. [NOTEPAD_AND_LOCAL_NOTES.md](NOTEPAD_AND_LOCAL_NOTES.md) — Notepad as editor vs files as storage vs SQLite scheduler, notes-to-reminder flow
-10. [GOOGLE_MAPS.md](GOOGLE_MAPS.md) — URL/API/offline/alternative separation, route sequence, location consent
-11. [YOUTUBE.md](YOUTUBE.md) — discovery, authorized transcript, quota, no DRM circumvention
-12. [GMAIL_AND_DRIVE.md](GMAIL_AND_DRIVE.md) — read/write separation, explicit approval for send/upload, attachment safety
-13. [GITHUB_SLACK_TELEGRAM.md](GITHUB_SLACK_TELEGRAM.md) — per-connector auth/rate-limit/webhook/offline comparison, notification sequences
-14. [BROWSER_CONNECTORS.md](BROWSER_CONNECTORS.md) — browser adapter boundaries, prompt injection/SSRF/download safety, no CAPTCHA/MFA bypass
-15. [OFFLINE_SYNCHRONIZATION.md](OFFLINE_SYNCHRONIZATION.md) — sync state machine, mutation queue, conflict workflow, multi-device scenario, idempotency
-16. [CONFLICT_RESOLUTION.md](CONFLICT_RESOLUTION.md) — conflict categories, authoritative system per data type, version identifiers, last-write-wins prohibition
-17. [CONNECTOR_EVENTS.md](CONNECTOR_EVENTS.md) — event contract, examples, delivery guarantees, quiet hours, audit records
-18. [CONNECTOR_MANAGEMENT_UX.md](CONNECTOR_MANAGEMENT_UX.md) — onboarding and removal journeys, disable/disconnect/revoke/delete table
-19. [CONNECTOR_SECURITY.md](CONNECTOR_SECURITY.md) — threat-to-control matrix (15 threats), trust boundary diagram, deterministic controls
-20. [CONNECTOR_PRIVACY.md](CONNECTOR_PRIVACY.md) — connector-to-memory lifecycle, data classifications, retention, revocation/deletion propagation
-21. [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — resource profile table (4/8/16 GB), admission flow, degradation under pressure
-22. [FAILURE_AND_RECOVERY.md](FAILURE_AND_RECOVERY.md) — 12 failure scenarios, detection/recovery, user-visible status, error classifications
-23. [TECHNOLOGY_FEASIBILITY.md](TECHNOLOGY_FEASIBILITY.md) — comparison matrix for 17 technologies, all UNVERIFIED
-24. [EXECUTION_SCENARIOS.md](EXECUTION_SCENARIOS.md) — 20 end-to-end scenarios with Mermaid sequence diagrams
-25. [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) — 54 requirements (MITRA-CONN* through MITRA-CONNPERF*) mapped to docs/subsystems/tests/acceptance
-26. [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative Rust traits, manifest contract, MCP transport abstraction, invariants, M1–M16 ordering
+1. [INDEX.md](../architecture/connectors/INDEX.md) — directory index and navigation
+2. [CONNECTOR_ARCHITECTURE.md](../architecture/connectors/CONNECTOR_ARCHITECTURE.md) — universal connector framework, 14 components, subsystem boundaries, lifecycle states
+3. [CONNECTOR_TYPES.md](../architecture/connectors/CONNECTOR_TYPES.md) — six connector categories with feasibility per category
+4. [CONNECTOR_MANIFESTS.md](../architecture/connectors/CONNECTOR_MANIFESTS.md) — JSON/TOML manifest schema, validation, integrity, trust classification
+5. [CONNECTOR_REGISTRY.md](../architecture/connectors/CONNECTOR_REGISTRY.md) — registry state machine, capability discovery, trust levels, disable/disconnect/revoke/delete distinctions
+6. [MCP_ARCHITECTURE.md](../architecture/connectors/MCP_ARCHITECTURE.md) — MCP client lifecycle, connection/invocation sequences, transport compatibility, trust boundary
+7. [OAUTH_AND_CREDENTIALS.md](../architecture/connectors/OAUTH_AND_CREDENTIALS.md) — auth code + PKCE, refresh, revocation, account isolation, secure storage evaluation
+8. [GOOGLE_CALENDAR.md](../architecture/connectors/GOOGLE_CALENDAR.md) — offline-first calendar, sync token workflow, conflict decision tree, recurring events
+9. [NOTEPAD_AND_LOCAL_NOTES.md](../architecture/connectors/NOTEPAD_AND_LOCAL_NOTES.md) — Notepad as editor vs files as storage vs SQLite scheduler, notes-to-reminder flow
+10. [GOOGLE_MAPS.md](../architecture/connectors/GOOGLE_MAPS.md) — URL/API/offline/alternative separation, route sequence, location consent
+11. [YOUTUBE.md](../architecture/connectors/YOUTUBE.md) — discovery, authorized transcript, quota, no DRM circumvention
+12. [GMAIL_AND_DRIVE.md](../architecture/connectors/GMAIL_AND_DRIVE.md) — read/write separation, explicit approval for send/upload, attachment safety
+13. [GITHUB_SLACK_TELEGRAM.md](../architecture/connectors/GITHUB_SLACK_TELEGRAM.md) — per-connector auth/rate-limit/webhook/offline comparison, notification sequences
+14. [BROWSER_CONNECTORS.md](../architecture/connectors/BROWSER_CONNECTORS.md) — browser adapter boundaries, prompt injection/SSRF/download safety, no CAPTCHA/MFA bypass
+15. [OFFLINE_SYNCHRONIZATION.md](../architecture/connectors/OFFLINE_SYNCHRONIZATION.md) — sync state machine, mutation queue, conflict workflow, multi-device scenario, idempotency
+16. [CONFLICT_RESOLUTION.md](../architecture/connectors/CONFLICT_RESOLUTION.md) — conflict categories, authoritative system per data type, version identifiers, last-write-wins prohibition
+17. [CONNECTOR_EVENTS.md](../architecture/connectors/CONNECTOR_EVENTS.md) — event contract, examples, delivery guarantees, quiet hours, audit records
+18. [CONNECTOR_MANAGEMENT_UX.md](../architecture/connectors/CONNECTOR_MANAGEMENT_UX.md) — onboarding and removal journeys, disable/disconnect/revoke/delete table
+19. [CONNECTOR_SECURITY.md](../architecture/connectors/CONNECTOR_SECURITY.md) — threat-to-control matrix (15 threats), trust boundary diagram, deterministic controls
+20. [CONNECTOR_PRIVACY.md](../architecture/connectors/CONNECTOR_PRIVACY.md) — connector-to-memory lifecycle, data classifications, retention, revocation/deletion propagation
+21. [RESOURCE_MANAGEMENT.md](../architecture/connectors/RESOURCE_MANAGEMENT.md) — resource profile table (4/8/16 GB), admission flow, degradation under pressure
+22. [FAILURE_AND_RECOVERY.md](../architecture/connectors/FAILURE_AND_RECOVERY.md) — 12 failure scenarios, detection/recovery, user-visible status, error classifications
+23. [TECHNOLOGY_FEASIBILITY.md](../architecture/connectors/TECHNOLOGY_FEASIBILITY.md) — comparison matrix for 17 technologies, all UNVERIFIED
+24. [EXECUTION_SCENARIOS.md](../architecture/connectors/EXECUTION_SCENARIOS.md) — 20 end-to-end scenarios with Mermaid sequence diagrams
+25. [REQUIREMENTS_TRACEABILITY.md](../architecture/connectors/REQUIREMENTS_TRACEABILITY.md) — 54 requirements (MITRA-CONN* through MITRA-CONNPERF*) mapped to docs/subsystems/tests/acceptance
+26. [IMPLEMENTATION_CONTRACT.md](../architecture/connectors/IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative Rust traits, manifest contract, MCP transport abstraction, invariants, M1–M16 ordering
 
 ## Design decisions
 
@@ -67,7 +67,7 @@ No Rust source, Cargo dependency, crate, or application feature is part of this 
 
 ## Review, security and resources
 
-Threats reviewed: OAuth token theft, malicious MCP servers, prompt injection through connector data, unauthorized external writes, cross-account data leakage, scope escalation, connector supply-chain compromise, SSRF, local file traversal, Windows reparse points, browser session compromise, webhook spoofing, replay attacks, rate-limit abuse, sensitive cache exposure, connector revocation failures. Proposed controls documented in [CONNECTOR_SECURITY.md](CONNECTOR_SECURITY.md).
+Threats reviewed: OAuth token theft, malicious MCP servers, prompt injection through connector data, unauthorized external writes, cross-account data leakage, scope escalation, connector supply-chain compromise, SSRF, local file traversal, Windows reparse points, browser session compromise, webhook spoofing, replay attacks, rate-limit abuse, sensitive cache exposure, connector revocation failures. Proposed controls documented in [CONNECTOR_SECURITY.md](../architecture/connectors/CONNECTOR_SECURITY.md).
 
 Open risks: all provider/API/language claims are UNVERIFIED; no executable prototype exists; 4 GB benchmarks are unbenchmarked; all numerical targets are unbenchmarked; Archify `.html` perceptual review not performed. Architecture readiness is GO for Phase 06 documentation handover; implementation remains NOT AUTHORIZED.
 

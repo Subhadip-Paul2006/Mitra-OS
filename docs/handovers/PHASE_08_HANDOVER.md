@@ -123,9 +123,9 @@ Autonomous coding agents, developer CLI, repository intelligence, code editing, 
 
 ## Cross-references
 
-- [Phase 08 Automation Index](architecture/automation/INDEX.md)
-- [Phase 08 ADRs](decisions/INDEX.md) — ADR-0095 through ADR-0108
-- [Phase 08 Visual Index](architecture/visuals/phase-08/INDEX.md)
-- [Phase 08 Roadmap](roadmap/PHASE_08.md)
+- [Phase 08 Automation Index](../architecture/automation/INDEX.md)
+- [Phase 08 ADRs](../decisions/INDEX.md) — ADR-0095 through ADR-0108
+- [Phase 08 Visual Index](../architecture/visuals/phase-08/INDEX.md)
+- [Phase 08 Roadmap](../roadmap/PHASE_08.md)
 - [Phase 07 Handover](PHASE_07_HANDOVER.md) — research architecture baseline
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

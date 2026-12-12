@@ -116,7 +116,7 @@ Target platform: Windows 10/11 x64, 4 GB RAM, no dedicated GPU.
 - [WINDOWS_API_STRATEGY.md](WINDOWS_API_STRATEGY.md) — detailed API evaluation.
 - [RUST_FFI_INTEGRATION.md](RUST_FFI_INTEGRATION.md) — FFI boundaries.
 - [ADR-0109.md](../../decisions/ADR-0109.md) — technology adoption policy.
-- [AGENTS.md](../../../../AGENTS.md) — dependency review criteria.
+- [AGENTS.md](../../../AGENTS.md) — dependency review criteria.
 
 ## Documentation-only boundary
 

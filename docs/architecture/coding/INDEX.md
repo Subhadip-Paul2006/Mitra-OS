@@ -51,7 +51,7 @@ All documents in this directory are proposed architecture contracts only. No Rus
 ## Cross-references
 
 - [Phase 09 Roadmap](../../roadmap/PHASE_09.md)
-- [Phase 09 Handover](../../../handovers/PHASE_09_HANDOVER.md)
-- [Phase 09 Visual Index](../../visuals/phase-09/INDEX.md)
-- [ADR-0109](../../../decisions/ADR-0109.md)
-- [Engineering constitution](../../../../AGENTS.md)
+- [Phase 09 Handover](../../handovers/PHASE_09_HANDOVER.md)
+- [Phase 09 Visual Index](../visuals/phase-09/INDEX.md)
+- [ADR-0109](../../decisions/ADR-0109.md)
+- [Engineering constitution](../../../AGENTS.md)

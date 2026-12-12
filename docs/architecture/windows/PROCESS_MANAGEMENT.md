@@ -104,7 +104,7 @@ No assumption that Mitra can terminate arbitrary processes.
 - [SYSTEM_ACTION_POLICIES.md](SYSTEM_ACTION_POLICIES.md) — action risk levels.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — resource admission.
 - [SYSTEM_EVENTS.md](SYSTEM_EVENTS.md) — process events.
-- [AGENTS.md](../../../../AGENTS.md) — cancellation and recovery invariants.
+- [AGENTS.md](../../../AGENTS.md) — cancellation and recovery invariants.
 
 ## Documentation-only boundary
 

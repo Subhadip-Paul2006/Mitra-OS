@@ -39,7 +39,7 @@ Define the proposed backup, restore, and uninstall architecture for the Mitra OS
 - [Installation and Packaging](INSTALLATION_PACKAGING.md)
 - [Update Architecture](UPDATE_ARCHITECTURE.md)
 - [Application Lifecycle](APPLICATION_LIFECYCLE.md)
-- [Health Data Vault](../../health/HEALTH_DATA_VAULT.md) — encryption (reference only)
+- [Health Data Vault](../health/HEALTH_DATA_VAULT.md) — encryption (reference only)
 - [Memory Explorer](MEMORY_EXPLORER.md)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)

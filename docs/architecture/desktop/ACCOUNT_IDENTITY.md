@@ -38,7 +38,7 @@ Define the proposed account and identity architecture for the Mitra OS desktop a
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
 - [Settings](SETTINGS.md)
 - [Application Lifecycle](APPLICATION_LIFECYCLE.md)
-- [Phase 10 Windows Security Model](../../security/INDEX.md) — account boundaries (reference only)
+- [Phase 10 Windows Security Model](../../security/PERMISSION_MODEL.md) — account boundaries (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

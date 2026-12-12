@@ -9,35 +9,35 @@ Phase 03 specifies the proposed AI intelligence architecture for Mitra OS: a pro
 
 **Documentation inventory (22 files under docs/architecture/intelligence/):**
 
-1. [INDEX.md](INDEX.md) — directory index and navigation
-2. [INTELLIGENCE_GATEWAY.md](INTELLIGENCE_GATEWAY.md) — unified gateway responsibilities and contracts
-3. [DETERMINISTIC_EXECUTION.md](DETERMINISTIC_EXECUTION.md) — intent classification pipeline, AI necessity decision tree
-4. [PROVIDER_ARCHITECTURE.md](PROVIDER_ARCHITECTURE.md) — provider abstraction hierarchy, candidate provider research (all UNVERIFIED)
-5. [MODEL_CAPABILITY_REGISTRY.md](MODEL_CAPABILITY_REGISTRY.md) — capability taxonomy, registration lifecycle
-6. [MODEL_ROUTING.md](MODEL_ROUTING.md) — routing pipeline, hard-eligibility filters, scoring workflow
-7. [SPECIALIZED_ROUTING.md](SPECIALIZED_ROUTING.md) — eight routing profiles, medical routing
-8. [CREDENTIAL_MANAGEMENT.md](CREDENTIAL_MANAGEMENT.md) — credential lifecycle, DPAPI candidate storage, opaque references
-9. [QUOTA_MANAGEMENT.md](QUOTA_MANAGEMENT.md) — free-tier quota eligibility, exhaustion, rate-limit recovery
-10. [PROVIDER_RESILIENCE.md](PROVIDER_RESILIENCE.md) — circuit breaker, failover, bounded retries
-11. [CONTEXT_MANAGEMENT.md](CONTEXT_MANAGEMENT.md) — six context layers, assembly pipeline
-12. [TOKEN_OPTIMIZATION.md](TOKEN_OPTIMIZATION.md) — optimization mechanism matrix, token accounting model
-13. [INTELLIGENCE_CACHING.md](INTELLIGENCE_CACHING.md) — cache lookup, invalidation, eligibility, deduplication
-14. [STRUCTURED_OUTPUTS.md](STRUCTURED_OUTPUTS.md) — response validation pipeline, tool-call sequence
-15. [MULTI_AGENT_INTELLIGENCE.md](MULTI_AGENT_INTELLIGENCE.md) — orchestration, delegation, budgets
-16. [LOCAL_INFERENCE.md](LOCAL_INFERENCE.md) — llama.cpp/Candle/ONNX evaluation, hardware profiles, load/unload
-17. [RESEARCH_INTELLIGENCE.md](RESEARCH_INTELLIGENCE.md) — research pipeline, evidence synthesis
-18. [MEDICAL_INTELLIGENCE.md](MEDICAL_INTELLIGENCE.md) — medical classification, routing, safety validation
-19. [AI_SECURITY.md](AI_SECURITY.md) — trust boundaries, injection containment, sensitive-data routing
-20. [INTELLIGENCE_OBSERVABILITY.md](INTELLIGENCE_OBSERVABILITY.md) — observability pipeline, usage accounting
-21. [EXECUTION_SCENARIOS.md](EXECUTION_SCENARIOS.md) — 12 scenario sequence diagrams (A–L)
-22. [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) — 24 MITRA-* requirement IDs
-23. [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, schemas, ordering M1–M10
+1. [INDEX.md](../architecture/intelligence/INDEX.md) — directory index and navigation
+2. [INTELLIGENCE_GATEWAY.md](../architecture/intelligence/INTELLIGENCE_GATEWAY.md) — unified gateway responsibilities and contracts
+3. [DETERMINISTIC_EXECUTION.md](../architecture/intelligence/DETERMINISTIC_EXECUTION.md) — intent classification pipeline, AI necessity decision tree
+4. [PROVIDER_ARCHITECTURE.md](../architecture/intelligence/PROVIDER_ARCHITECTURE.md) — provider abstraction hierarchy, candidate provider research (all UNVERIFIED)
+5. [MODEL_CAPABILITY_REGISTRY.md](../architecture/intelligence/MODEL_CAPABILITY_REGISTRY.md) — capability taxonomy, registration lifecycle
+6. [MODEL_ROUTING.md](../architecture/intelligence/MODEL_ROUTING.md) — routing pipeline, hard-eligibility filters, scoring workflow
+7. [SPECIALIZED_ROUTING.md](../architecture/intelligence/SPECIALIZED_ROUTING.md) — eight routing profiles, medical routing
+8. [CREDENTIAL_MANAGEMENT.md](../architecture/intelligence/CREDENTIAL_MANAGEMENT.md) — credential lifecycle, DPAPI candidate storage, opaque references
+9. [QUOTA_MANAGEMENT.md](../architecture/intelligence/QUOTA_MANAGEMENT.md) — free-tier quota eligibility, exhaustion, rate-limit recovery
+10. [PROVIDER_RESILIENCE.md](../architecture/intelligence/PROVIDER_RESILIENCE.md) — circuit breaker, failover, bounded retries
+11. [CONTEXT_MANAGEMENT.md](../architecture/intelligence/CONTEXT_MANAGEMENT.md) — six context layers, assembly pipeline
+12. [TOKEN_OPTIMIZATION.md](../architecture/intelligence/TOKEN_OPTIMIZATION.md) — optimization mechanism matrix, token accounting model
+13. [INTELLIGENCE_CACHING.md](../architecture/intelligence/INTELLIGENCE_CACHING.md) — cache lookup, invalidation, eligibility, deduplication
+14. [STRUCTURED_OUTPUTS.md](../architecture/intelligence/STRUCTURED_OUTPUTS.md) — response validation pipeline, tool-call sequence
+15. [MULTI_AGENT_INTELLIGENCE.md](../architecture/intelligence/MULTI_AGENT_INTELLIGENCE.md) — orchestration, delegation, budgets
+16. [LOCAL_INFERENCE.md](../architecture/intelligence/LOCAL_INFERENCE.md) — llama.cpp/Candle/ONNX evaluation, hardware profiles, load/unload
+17. [RESEARCH_INTELLIGENCE.md](../architecture/intelligence/RESEARCH_INTELLIGENCE.md) — research pipeline, evidence synthesis
+18. [MEDICAL_INTELLIGENCE.md](../architecture/intelligence/MEDICAL_INTELLIGENCE.md) — medical classification, routing, safety validation
+19. [AI_SECURITY.md](../architecture/intelligence/AI_SECURITY.md) — trust boundaries, injection containment, sensitive-data routing
+20. [INTELLIGENCE_OBSERVABILITY.md](../architecture/intelligence/INTELLIGENCE_OBSERVABILITY.md) — observability pipeline, usage accounting
+21. [EXECUTION_SCENARIOS.md](../architecture/intelligence/EXECUTION_SCENARIOS.md) — 12 scenario sequence diagrams (A–L)
+22. [REQUIREMENTS_TRACEABILITY.md](../architecture/intelligence/REQUIREMENTS_TRACEABILITY.md) — 24 MITRA-* requirement IDs
+23. [IMPLEMENTATION_CONTRACT.md](../architecture/intelligence/IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, schemas, ordering M1–M10
 
 ## Design decisions
 
 **ADRs (14, all PROPOSED):** [ADR-0028](../decisions/ADR-0028.md) unified AI provider gateway; [ADR-0029](../decisions/ADR-0029.md) deterministic-first execution; [ADR-0030](../decisions/ADR-0030.md) capability-based model selection; [ADR-0031](../decisions/ADR-0031.md) strict free-tier enforcement; [ADR-0032](../decisions/ADR-0032.md) credential scope management; [ADR-0033](../decisions/ADR-0033.md) quota reservation and accounting; [ADR-0034](../decisions/ADR-0034.md) provider circuit breakers; [ADR-0035](../decisions/ADR-0035.md) context hierarchy; [ADR-0036](../decisions/ADR-0036.md) response caching; [ADR-0037](../decisions/ADR-0037.md) structured response validation; [ADR-0038](../decisions/ADR-0038.md) optional local inference; [ADR-0039](../decisions/ADR-0039.md) multi-agent execution budgets; [ADR-0040](../decisions/ADR-0040.md) medical intelligence isolation; [ADR-0041](../decisions/ADR-0041.md) sensitive-data provider eligibility. All remain PROPOSED pending owner authorization for implementation.
 
-**Provider research findings:** Candidate providers (Gemini, OpenRouter, Cerebras, Groq, NVIDIA NIM, Hugging Face inference) were researched; all free-tier eligibility, pricing, and capability claims are explicitly marked UNVERIFIED in [PROVIDER_ARCHITECTURE.md](PROVIDER_ARCHITECTURE.md). No provider was selected or committed to. Model capability claims (MedGemma 2 E4B / 26B MoE on-device candidates) are unverified; clinical reliability is not assumed.
+**Provider research findings:** Candidate providers (Gemini, OpenRouter, Cerebras, Groq, NVIDIA NIM, Hugging Face inference) were researched; all free-tier eligibility, pricing, and capability claims are explicitly marked UNVERIFIED in [PROVIDER_ARCHITECTURE.md](../architecture/intelligence/PROVIDER_ARCHITECTURE.md). No provider was selected or committed to. Model capability claims (MedGemma 2 E4B / 26B MoE on-device candidates) are unverified; clinical reliability is not assumed.
 
 **Routing architecture:** Hard eligibility filters (capability, privacy, free-tier, quota, provider health, context compatibility, authorization) gate all routing before scoring. Scoring weights (quality, latency, efficiency, reliability, quota, resources) are illustrative placeholders. Deterministic tie-break uses health, remaining quota, provider ID, model ID. Automatic fallback uses next eligible candidate; no paid fallback.
 
@@ -67,7 +67,7 @@ Initial SHA-256 values captured before drafting: `apps/mitra/src/main.rs` `b4e81
 
 ## Review, security and resources
 
-Threats reviewed: API credential theft, prompt injection (direct and indirect), malicious model-generated tool requests, context leakage, sensitive information transmission, cross-user cache leakage, malicious provider responses, untrusted model downloads, dependency compromise, denial of service, token exhaustion, unauthorized paid inference, quota circumvention, model impersonation, provider configuration tampering. Proposed controls are documented in [AI_SECURITY.md](AI_SECURITY.md).
+Threats reviewed: API credential theft, prompt injection (direct and indirect), malicious model-generated tool requests, context leakage, sensitive information transmission, cross-user cache leakage, malicious provider responses, untrusted model downloads, dependency compromise, denial of service, token exhaustion, unauthorized paid inference, quota circumvention, model impersonation, provider configuration tampering. Proposed controls are documented in [AI_SECURITY.md](../architecture/intelligence/AI_SECURITY.md).
 
 Open risks: all provider/model claims are UNVERIFIED; no executable prototype exists; 4 GB benchmarks are unbenchmarked; Windows security tests (DPAPI backup, pipe identity, helper isolation) are pending; remote-effect reconciliation depends on provider support; all numerical targets are unbenchmarked. Architecture readiness is GO for Phase 04 documentation; implementation remains NOT AUTHORIZED.
 

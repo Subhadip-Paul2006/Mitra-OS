@@ -79,7 +79,7 @@ Document actual Windows constraints. Do not promise execution while the machine 
 - [SYSTEM_EVENTS.md](SYSTEM_EVENTS.md) — session events.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — background resource budgets.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — session data protection.
-- [AGENTS.md](../../../../AGENTS.md) — cancellation invariants.
+- [AGENTS.md](../../../AGENTS.md) — cancellation invariants.
 
 ## Documentation-only boundary
 

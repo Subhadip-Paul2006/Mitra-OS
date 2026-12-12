@@ -114,7 +114,7 @@ Long-running FFI operations must:
 - [POWER_AND_BATTERY.md](POWER_AND_BATTERY.md) — power FFI usage.
 - [NETWORK_AND_CONNECTIVITY.md](NETWORK_AND_CONNECTIVITY.md) — network FFI usage.
 - [ADR-0109.md](../../decisions/ADR-0109.md) — technology adoption policy.
-- [AGENTS.md](../../../../AGENTS.md) — Rust safety invariants.
+- [AGENTS.md](../../../AGENTS.md) — Rust safety invariants.
 
 ## Documentation-only boundary
 

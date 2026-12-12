@@ -81,4 +81,4 @@ flowchart TB
 - [DATA_MODEL.md](DATA_MODEL.md) — document, document_chunk, embedding_reference schemas.
 - [CONTEXT_INTEGRATION.md](CONTEXT_INTEGRATION.md) — RAG feeds context Layer 3.
 - [CONNECTOR_KNOWLEDGE.md](CONNECTOR_KNOWLEDGE.md) — connector sources.
-- [INTELLIGENCE_CACHING.md](../../intelligence/INTELLIGENCE_CACHING.md) — caching for RAG results.
+- [INTELLIGENCE_CACHING.md](../intelligence/INTELLIGENCE_CACHING.md) — caching for RAG results.

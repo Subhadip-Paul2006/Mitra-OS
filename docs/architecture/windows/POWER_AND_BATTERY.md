@@ -87,7 +87,7 @@ Do not assume unrestricted access to thermal sensors or firmware controls.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — power-aware resource budgets.
 - [SYSTEM_EVENTS.md](SYSTEM_EVENTS.md) — power events.
 - [HARDWARE_CAPABILITIES.md](HARDWARE_CAPABILITIES.md) — battery as hardware capability.
-- [AGENTS.md](../../../../AGENTS.md) — cancellation and recovery invariants.
+- [AGENTS.md](../../../AGENTS.md) — cancellation and recovery invariants.
 
 ## Documentation-only boundary
 

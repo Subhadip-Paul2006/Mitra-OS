@@ -252,7 +252,7 @@ pub trait SystemEventRouter {
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — privacy.
 - [FAILURE_AND_RECOVERY.md](FAILURE_AND_RECOVERY.md) — failure and recovery.
 - [ADR-0109.md](../../decisions/ADR-0109.md) — technology adoption policy.
-- [AGENTS.md](../../../../AGENTS.md) — engineering invariants.
+- [AGENTS.md](../../../AGENTS.md) — engineering invariants.
 
 ## Documentation-only boundary
 

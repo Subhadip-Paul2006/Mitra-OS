@@ -86,5 +86,5 @@ Do not delete orphaned test files — they contain valid test coverage that shou
 
 ## Cross-References
 
-- [ADVERSARIAL_TEST_RESULTS.md](./ADVERSARY_TEST_RESULTS.md) — All 9 adversarial tests
+- ADVERSARIAL_TEST_RESULTS.md — All 9 adversarial tests
 - [SECURITY_FINDINGS_REGISTER.md](./SECURITY_FINDINGS_REGISTER.md) — Finding F-02 (orphaned tests)

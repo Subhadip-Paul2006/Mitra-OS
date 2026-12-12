@@ -46,6 +46,6 @@ All Archify artifacts are proposed visualizations, not deployed runtime componen
 
 ## Cross-references
 
-- [Phase 08 Automation Index](../automation/INDEX.md)
-- [Phase 08 ADRs](../../../decisions/) — ADR-0095 through ADR-0108
+- [Phase 08 Automation Index](../../automation/INDEX.md)
+- [Phase 08 ADRs](../../../decisions/INDEX.md) — ADR-0095 through ADR-0108
 - [Phase 07 Visual Index](../phase-07/INDEX.md) — research visual baseline

@@ -126,9 +126,9 @@ Proactive automation is deferred pending owner authorization. Research subsystem
 
 ## Cross-references
 
-- [Phase 07 Research Index](architecture/research/INDEX.md)
-- [Phase 07 ADRs](decisions/INDEX.md) — ADR-0080 through ADR-0094
-- [Phase 07 Visual Index](architecture/visuals/phase-07/INDEX.md)
-- [Phase 07 Roadmap](roadmap/PHASE_07.md)
+- [Phase 07 Research Index](../architecture/research/INDEX.md)
+- [Phase 07 ADRs](../decisions/INDEX.md) — ADR-0080 through ADR-0094
+- [Phase 07 Visual Index](../architecture/visuals/phase-07/INDEX.md)
+- [Phase 07 Roadmap](../roadmap/PHASE_07.md)
 - [Phase 06 Handover](PHASE_06_HANDOVER.md) — connector architecture baseline
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

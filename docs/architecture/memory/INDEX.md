@@ -31,11 +31,11 @@ This directory documents the proposed memory and knowledge architecture for Mitr
 
 ## Companion documents
 
-- [ADRs](../../../decisions/) — Phase 04 ADRs (ADR-0042 through ADR-0053, PROPOSED).
+- [ADRs](../../decisions/INDEX.md) — Phase 04 ADRs (ADR-0042 through ADR-0053, PROPOSED).
 - [Visual index](../visuals/phase-04/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Requirements matrix](../../requirements/) — requirement traceability.
 - [Phase 04 handover](../../handovers/PHASE_04_HANDOVER.md) — final status and outstanding decisions.
-- [Phase 03 intelligence architecture](../../intelligence/INDEX.md) — context layers L0–L5 that memory feeds.
+- [Phase 03 intelligence architecture](../intelligence/INDEX.md) — context layers L0–L5 that memory feeds.
 
 ## Boundaries
 

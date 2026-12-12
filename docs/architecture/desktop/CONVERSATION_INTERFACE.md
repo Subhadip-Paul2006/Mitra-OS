@@ -45,7 +45,7 @@ Define the proposed AI conversation interface for the Mitra OS desktop applicati
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [Model Management](MODEL_MANAGEMENT.md)
 - [UI Security](UI_SECURITY.md)
-- [Health Information Retrieval](../../health/HEALTH_INFORMATION_RETRIEVAL.md)
+- [Health Information Retrieval](../health/HEALTH_INFORMATION_RETRIEVAL.md)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

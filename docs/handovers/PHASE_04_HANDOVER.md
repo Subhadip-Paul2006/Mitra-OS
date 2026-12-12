@@ -9,28 +9,28 @@ Phase 04 specifies the proposed memory and knowledge architecture for Mitra OS: 
 
 **Documentation inventory (22 files under docs/architecture/memory/):**
 
-1. [INDEX.md](INDEX.md) — directory index and navigation
-2. [MEMORY_TAXONOMY.md](MEMORY_TAXONOMY.md) — 13 memory categories + hierarchy and lifecycle diagrams
-3. [STORAGE_ARCHITECTURE.md](STORAGE_ARCHITECTURE.md) — SQLite design, storage domains, ER diagram
-4. [DATA_MODEL.md](DATA_MODEL.md) — 16 conceptual schemas
-5. [MEMORY_INGESTION.md](MEMORY_INGESTION.md) — 8-stage admission pipeline + sequence diagram
-6. [MEMORY_RETRIEVAL.md](MEMORY_RETRIEVAL.md) — retrieval mechanisms + flowchart
-7. [RAG_ARCHITECTURE.md](RAG_ARCHITECTURE.md) — RAG pipeline + flowchart
-8. [EMBEDDING_ARCHITECTURE.md](EMBEDDING_ARCHITECTURE.md) — embedding candidate evaluation (all UNVERIFIED)
-9. [PERSONALIZATION.md](PERSONALIZATION.md) — preference types, precedence, user controls + lifecycle diagram
-10. [MEMORY_CONSOLIDATION.md](MEMORY_CONSOLIDATION.md) — 8 consolidation operations + sequences
-11. [TEMPORAL_MEMORY.md](TEMPORAL_MEMORY.md) — temporal fields, conflict resolution + flowchart
-12. [CONNECTOR_KNOWLEDGE.md](CONNECTOR_KNOWLEDGE.md) — connector boundaries + diagram
-13. [PROJECT_MEMORY.md](PROJECT_MEMORY.md) — project context + sequence diagram
-14. [CONTEXT_INTEGRATION.md](CONTEXT_INTEGRATION.md) — Phase 03 context Layer 3 integration + flowchart
-15. [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — 13 threats + trust boundaries diagram
-16. [RESTRICTED_MEMORY.md](RESTRICTED_MEMORY.md) — medical memory boundary + diagram
-17. [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — 3 resource profiles + diagram
-18. [OFFLINE_AND_RECOVERY.md](OFFLINE_AND_RECOVERY.md) — offline scenarios + workflows
-19. [BACKUP_AND_PORTABILITY.md](BACKUP_AND_PORTABILITY.md) — export/backup/restore + workflow
-20. [EXECUTION_SCENARIOS.md](EXECUTION_SCENARIOS.md) — 14 scenario sequence diagrams
-21. [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) — 40+ MITRA-* requirement IDs
-22. [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, M1–M8 ordering
+1. [INDEX.md](../architecture/memory/INDEX.md) — directory index and navigation
+2. [MEMORY_TAXONOMY.md](../architecture/memory/MEMORY_TAXONOMY.md) — 13 memory categories + hierarchy and lifecycle diagrams
+3. [STORAGE_ARCHITECTURE.md](../architecture/memory/STORAGE_ARCHITECTURE.md) — SQLite design, storage domains, ER diagram
+4. [DATA_MODEL.md](../architecture/memory/DATA_MODEL.md) — 16 conceptual schemas
+5. [MEMORY_INGESTION.md](../architecture/memory/MEMORY_INGESTION.md) — 8-stage admission pipeline + sequence diagram
+6. [MEMORY_RETRIEVAL.md](../architecture/memory/MEMORY_RETRIEVAL.md) — retrieval mechanisms + flowchart
+7. [RAG_ARCHITECTURE.md](../architecture/memory/RAG_ARCHITECTURE.md) — RAG pipeline + flowchart
+8. [EMBEDDING_ARCHITECTURE.md](../architecture/memory/EMBEDDING_ARCHITECTURE.md) — embedding candidate evaluation (all UNVERIFIED)
+9. [PERSONALIZATION.md](../architecture/memory/PERSONALIZATION.md) — preference types, precedence, user controls + lifecycle diagram
+10. [MEMORY_CONSOLIDATION.md](../architecture/memory/MEMORY_CONSOLIDATION.md) — 8 consolidation operations + sequences
+11. [TEMPORAL_MEMORY.md](../architecture/memory/TEMPORAL_MEMORY.md) — temporal fields, conflict resolution + flowchart
+12. [CONNECTOR_KNOWLEDGE.md](../architecture/memory/CONNECTOR_KNOWLEDGE.md) — connector boundaries + diagram
+13. [PROJECT_MEMORY.md](../architecture/memory/PROJECT_MEMORY.md) — project context + sequence diagram
+14. [CONTEXT_INTEGRATION.md](../architecture/memory/CONTEXT_INTEGRATION.md) — Phase 03 context Layer 3 integration + flowchart
+15. [MEMORY_SECURITY.md](../architecture/memory/MEMORY_SECURITY.md) — 13 threats + trust boundaries diagram
+16. [RESTRICTED_MEMORY.md](../architecture/memory/RESTRICTED_MEMORY.md) — medical memory boundary + diagram
+17. [RESOURCE_MANAGEMENT.md](../architecture/memory/RESOURCE_MANAGEMENT.md) — 3 resource profiles + diagram
+18. [OFFLINE_AND_RECOVERY.md](../architecture/memory/OFFLINE_AND_RECOVERY.md) — offline scenarios + workflows
+19. [BACKUP_AND_PORTABILITY.md](../architecture/memory/BACKUP_AND_PORTABILITY.md) — export/backup/restore + workflow
+20. [EXECUTION_SCENARIOS.md](../architecture/memory/EXECUTION_SCENARIOS.md) — 14 scenario sequence diagrams
+21. [REQUIREMENTS_TRACEABILITY.md](../architecture/memory/REQUIREMENTS_TRACEABILITY.md) — 40+ MITRA-* requirement IDs
+22. [IMPLEMENTATION_CONTRACT.md](../architecture/memory/IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, M1–M8 ordering
 
 ## Design decisions
 
@@ -66,7 +66,7 @@ No Rust source, Cargo, crate, dependency, or runtime changes were made. No live 
 
 ## Review, security and resources
 
-Threats reviewed: memory poisoning, credential injection, context leakage, sensitive information transmission, cross-user data leakage, malicious model-generated memory writes, untrusted document processing, provider impersonation, denial of service, token exhaustion, quota circumvention, model impersonation, unauthorized memory retention. Proposed controls are documented in [MEMORY_SECURITY.md](MEMORY_SECURITY.md).
+Threats reviewed: memory poisoning, credential injection, context leakage, sensitive information transmission, cross-user data leakage, malicious model-generated memory writes, untrusted document processing, provider impersonation, denial of service, token exhaustion, quota circumvention, model impersonation, unauthorized memory retention. Proposed controls are documented in [MEMORY_SECURITY.md](../architecture/memory/MEMORY_SECURITY.md).
 
 Open risks: all embedding/model claims are UNVERIFIED; no executable prototype exists; 4 GB benchmarks are unbenchmarked; Windows security tests (DPAPI backup, encrypted restricted domain) are pending; all numerical targets are unbenchmarked. Architecture readiness is GO for Phase 04 documentation handover; implementation remains NOT AUTHORIZED.
 

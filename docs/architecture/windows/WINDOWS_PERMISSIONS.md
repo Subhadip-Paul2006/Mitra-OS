@@ -125,7 +125,7 @@ Evaluate Windows security architecture using official documentation. Do not desi
 - [FILE_SYSTEM_INTEGRATION.md](FILE_SYSTEM_INTEGRATION.md) — file permissions.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — sensitive data.
 - [SECURITY_THREAT_MODEL.md](SECURITY_THREAT_MODEL.md) — threat-to-control mappings.
-- [AGENTS.md](../../../../AGENTS.md) — permission gate invariants.
+- [AGENTS.md](../../../AGENTS.md) — permission gate invariants.
 
 ## Documentation-only boundary
 

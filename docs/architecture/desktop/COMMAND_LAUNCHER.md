@@ -41,7 +41,7 @@ Define the proposed lightweight global command palette for the Mitra OS desktop 
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [System Tray](SYSTEM_TRAY.md)
 - [Automation Dashboard](AUTOMATION_DASHBOARD.md)
-- [Phase 10 Windows Security Model](../../security/INDEX.md) — hotkey permissions (reference only)
+- [Phase 10 Windows Security Model](../../security/PERMISSION_MODEL.md) — hotkey permissions (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

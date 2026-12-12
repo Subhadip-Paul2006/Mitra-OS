@@ -75,4 +75,4 @@ flowchart TD
 - [DATA_MODEL.md](DATA_MODEL.md) — connector_sync_meta schema.
 - [MEMORY_CONSOLIDATION.md](MEMORY_CONSOLIDATION.md) — deletion propagation on revocation.
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — connector data as untrusted.
-- [ADR-0007](../../../decisions/ADR-0007.md) — native connectors and MCP (Phase 02).
+- [ADR-0007](../../decisions/ADR-0007.md) — native connectors and MCP (Phase 02).

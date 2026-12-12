@@ -51,8 +51,8 @@ Phase 11 remains documentation-only and cannot proceed to implementation without
 ## Cross-references
 
 - [Phase 11 Handover](PHASE_11_HANDOVER.md)
-- [Phase 11 Roadmap](roadmap/PHASE_11.md)
-- [Phase 11 Visual Index](architecture/visuals/phase-11/INDEX.md)
-- [Phase 11 Health Architecture Index](architecture/health/INDEX.md)
+- [Phase 11 Roadmap](../roadmap/PHASE_11.md)
+- [Phase 11 Visual Index](../architecture/visuals/phase-11/INDEX.md)
+- [Phase 11 Health Architecture Index](../architecture/health/INDEX.md)
 - [Phase 10 Validation Report](PHASE_10_VALIDATION_REPORT.md)
 - [Engineering constitution](../../AGENTS.md)

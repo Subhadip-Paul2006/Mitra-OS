@@ -79,8 +79,8 @@ For the 4 GB RAM profile: keyword-first retrieval with optional embeddings rathe
 
 ## Related
 
-- [ADR-0046](../../../decisions/ADR-0046.md) — optional embeddings decision.
-- [ADR-0044](../../../decisions/ADR-0044.md) — FTS5 keyword-first retrieval.
-- [ADR-0045](../../../decisions/ADR-0045.md) — optional hybrid retrieval.
+- [ADR-0046](../../decisions/ADR-0046.md) — optional embeddings decision.
+- [ADR-0044](../../decisions/ADR-0044.md) — FTS5 keyword-first retrieval.
+- [ADR-0045](../../decisions/ADR-0045.md) — optional hybrid retrieval.
 - [DATA_MODEL.md](DATA_MODEL.md) — embedding_reference schema.
 - [RAG_ARCHITECTURE.md](RAG_ARCHITECTURE.md) — RAG pipeline.

@@ -27,7 +27,7 @@ This directory holds the Archify-generated visual artifacts for Phase 06 (Univer
 | 4 | [google-calendar-synchronization.architecture.json](google-calendar-synchronization.architecture.json) | PASS all 4 gates |
 | 5 | [offline-synchronization.architecture.json](offline-synchronization.architecture.json) | PASS all 4 gates |
 | 6 | [connector-security.architecture.json](connector-security.architecture.json) | PASS all 4 gates |
-| 7 | [connector-lifecycle.architecture.json](connector-lifecycle.json) | PASS all 4 gates |
+| 7 | [connector-lifecycle.architecture.json](connector-lifecycle.architecture.json) | PASS all 4 gates |
 | 8 | [connector-to-memory-integration.architecture.json](connector-to-memory-integration.architecture.json) | PASS all 4 gates |
 | 9 | [cross-application-automation.explainer.json](cross-application-automation.explainer.json) | PASS all 4 gates (fixed duplicate ID) |
 | 10 | [execution-scenarios.explainer.json](execution-scenarios.explainer.json) | PASS all 4 gates |

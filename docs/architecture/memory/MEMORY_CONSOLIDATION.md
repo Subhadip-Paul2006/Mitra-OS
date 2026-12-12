@@ -88,5 +88,5 @@ flowchart TD
 - [DATA_MODEL.md](DATA_MODEL.md) — memory_record, deletion_record schemas.
 - [STORAGE_ARCHITECTURE.md](STORAGE_ARCHITECTURE.md) — retention, index maintenance, backup.
 - [TEMPORAL_MEMORY.md](TEMPORAL_MEMORY.md) — contradiction resolution.
-- [ADR-0048](../../../decisions/ADR-0048.md) — memory consolidation decision.
-- [ADR-0051](../../../decisions/ADR-0051.md) — user-controlled forgetting.
+- [ADR-0048](../../decisions/ADR-0048.md) — memory consolidation decision.
+- [ADR-0051](../../decisions/ADR-0051.md) — user-controlled forgetting.

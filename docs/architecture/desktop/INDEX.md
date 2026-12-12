@@ -69,7 +69,7 @@ Beginning at ADR-0138 (Phase 11 created ADR-0124 through ADR-0137). All PROPOSED
 
 - [Phase 12 Roadmap](../../roadmap/PHASE_12.md)
 - [Phase 12 Handover](../../handovers/PHASE_12_HANDOVER.md)
-- [Phase 11 Health Architecture Index](../../health/INDEX.md)
+- [Phase 11 Health Architecture Index](../health/INDEX.md)
 - [Phase 11 Handover](../../handovers/PHASE_11_HANDOVER.md) — PARTIAL, inherited blockers
 - [Phase 11 Validation Report](../../handovers/PHASE_11_VALIDATION_REPORT.md)
 - [Engineering constitution](../../../AGENTS.md) — invariants and boundaries

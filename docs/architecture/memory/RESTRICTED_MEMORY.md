@@ -55,8 +55,8 @@ flowchart TD
 ## Related
 
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — memory privacy and security controls.
-- [MEDICAL_INTELLIGENCE.md](../../intelligence/MEDICAL_INTELLIGENCE.md) — Phase 03 medical intelligence.
+- [MEDICAL_INTELLIGENCE.md](../intelligence/MEDICAL_INTELLIGENCE.md) — Phase 03 medical intelligence.
 - [MEDICAL_SAFETY.md](../../security/MEDICAL_SAFETY.md) — medical safety (if exists).
 - [STORAGE_ARCHITECTURE.md](STORAGE_ARCHITECTURE.md) — encryption requirements.
-- [ADR-0014](../../../decisions/ADR-0014.md) — medical isolation (Phase 01).
-- [ADR-0050](../../../decisions/ADR-0050.md) — sensitive-data isolation decision.
+- [ADR-0014](../../decisions/ADR-0014.md) — medical isolation (Phase 01).
+- [ADR-0050](../../decisions/ADR-0050.md) — sensitive-data isolation decision.

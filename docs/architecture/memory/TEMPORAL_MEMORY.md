@@ -86,4 +86,4 @@ flowchart TD
 - [DATA_MODEL.md](DATA_MODEL.md) — memory_record temporal fields.
 - [MEMORY_CONSOLIDATION.md](MEMORY_CONSOLIDATION.md) — expiration and archiving.
 - [MEMORY_RETRIEVAL.md](MEMORY_RETRIEVAL.md) — conflict handling in retrieval.
-- [ADR-0049](../../../decisions/ADR-0049.md) — temporal memory decision.
+- [ADR-0049](../../decisions/ADR-0049.md) — temporal memory decision.

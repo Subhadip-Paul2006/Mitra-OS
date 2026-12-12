@@ -8,12 +8,12 @@
 
 | Stage 0 resolution (source) | Stage 1A implementation | Alignment |
 |---|---|---|
-| Canonical Core-owned task lifecycle ([TASK_LIFECYCLE_RECONCILIATION.md](docs/stage-0/TASK_LIFECYCLE_RECONCILIATION.md)) | `crates/mitra-core/src/lifecycle.rs`: single `Task` state machine, CAS on `(task_id, state_version, attempt_generation)`, Core is the lifecycle owner. | Aligned. Only ONE lifecycle owner (Core); no competing scheduler lifecycle. |
+| Canonical Core-owned task lifecycle ([TASK_LIFECYCLE_RECONCILIATION.md](../../stage-0/TASK_LIFECYCLE_RECONCILIATION.md)) | `crates/mitra-core/src/lifecycle.rs`: single `Task` state machine, CAS on `(task_id, state_version, attempt_generation)`, Core is the lifecycle owner. | Aligned. Only ONE lifecycle owner (Core); no competing scheduler lifecycle. |
 | No durable scheduler in Stage 1A (spec §4) | No scheduler crate or module added. `Task` is in-memory and non-durable. | Aligned. |
-| Permission gateway owned by Mitra Core ([PERMISSION_GATEWAY_OWNERSHIP.md](docs/stage-0/PERMISSION_GATEWAY_OWNERSHIP.md)) | `crates/mitra-core/src/permission.rs`: `PermissionGateway` lives in `mitra-core`, is fail-closed, deny-by-default, receipt-based, auditable. Desktop would own only the consent UI (not implemented here). | Aligned. |
-| One canonical secret authority ([SECRET_MANAGEMENT_OWNERSHIP.md](docs/stage-0/SECRET_MANAGEMENT_OWNERSHIP.md)) | No secret vault implemented in Stage 1A (spec §5: no privileged Windows operations, no DPAPI integration yet). No secrets embedded anywhere. | Aligned as a deliberate deferral; see KNOWN_LIMITATIONS.md. |
-| Scheduler/background-execution ownership ([SCHEDULER_OWNERSHIP.md](docs/stage-0/SCHEDULER_OWNERSHIP.md)) | No scheduler, no Windows Task Scheduler registration, no background daemon. | Aligned (out of Stage 1A scope). |
-| All 152 ADRs remain PROPOSED ([ADR_RECONCILIATION.md](docs/stage-0/ADR_RECONCILIATION.md)) | No ADR edited, ratified, or superseded. `PHASE` remains `1`. | Aligned. Historical ADRs are NOT marked ACCEPTED. |
+| Permission gateway owned by Mitra Core ([PERMISSION_GATEWAY_OWNERSHIP.md](../../stage-0/PERMISSION_GATEWAY_OWNERSHIP.md)) | `crates/mitra-core/src/permission.rs`: `PermissionGateway` lives in `mitra-core`, is fail-closed, deny-by-default, receipt-based, auditable. Desktop would own only the consent UI (not implemented here). | Aligned. |
+| One canonical secret authority ([SECRET_MANAGEMENT_OWNERSHIP.md](../../stage-0/SECRET_MANAGEMENT_OWNERSHIP.md)) | No secret vault implemented in Stage 1A (spec §5: no privileged Windows operations, no DPAPI integration yet). No secrets embedded anywhere. | Aligned as a deliberate deferral; see KNOWN_LIMITATIONS.md. |
+| Scheduler/background-execution ownership ([SCHEDULER_OWNERSHIP.md](../../stage-0/SCHEDULER_OWNERSHIP.md)) | No scheduler, no Windows Task Scheduler registration, no background daemon. | Aligned (out of Stage 1A scope). |
+| All 152 ADRs remain PROPOSED ([ADR_RECONCILIATION.md](../../stage-0/ADR_RECONCILIATION.md)) | No ADR edited, ratified, or superseded. `PHASE` remains `1`. | Aligned. Historical ADRs are NOT marked ACCEPTED. |
 
 ## What Stage 1A deliberately does NOT claim
 

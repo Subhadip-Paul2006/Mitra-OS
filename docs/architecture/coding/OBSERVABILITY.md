@@ -50,7 +50,7 @@ Define observability for coding sessions: session events, tool calls, model call
 ## Cross-references
 
 - [CODING_ARCHITECTURE.md](CODING_ARCHITECTURE.md) — unified subsystem.
-- [AUDIT_AND_OBSERVABILITY.md](AUDIT_AND_OBSERVABILITY.md) — Phase 08 audit architecture (if exists).
+- AUDIT_AND_OBSERVABILITY.md — Phase 08 audit architecture (if exists).
 - [COMMAND_EXECUTION.md](COMMAND_EXECUTION.md) — command execution events.
 - [CHECKPOINTS_AND_ROLLBACK.md](CHECKPOINTS_AND_ROLLBACK.md) — recovery events.
 - docs/security/PERMISSION_MODEL.md — permission gate.

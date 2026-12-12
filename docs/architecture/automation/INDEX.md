@@ -39,14 +39,14 @@ This directory documents the proposed Mitra Automate subsystem: autonomous task 
 
 ## Companion documents
 
-- [ADRs](../../../decisions/) — Phase 08 ADRs (ADR-0095 onward, PROPOSED).
+- [ADRs](../../decisions/INDEX.md) — Phase 08 ADRs (ADR-0095 onward, PROPOSED).
 - [Visual index](../visuals/phase-08/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Phase 07 handover](../../handovers/PHASE_07_HANDOVER.md) — research architecture baseline that automation builds on.
-- [Phase 02 runtime architecture](../../runtime/INDEX.md) — task lifecycle and cancellation foundation.
-- [Phase 03 intelligence architecture](../../intelligence/INDEX.md) — model gateway and quota management.
-- [Phase 04 memory architecture](../../memory/INDEX.md) — source catalog and semantic memory.
-- [Phase 05 voice architecture](../../voice/INDEX.md) — voice interaction foundation.
-- [Phase 06 connector architecture](../../connectors/INDEX.md) — connector lifecycle and registry.
+- [Phase 02 runtime architecture](../runtime/INDEX.md) — task lifecycle and cancellation foundation.
+- [Phase 03 intelligence architecture](../intelligence/INDEX.md) — model gateway and quota management.
+- [Phase 04 memory architecture](../memory/INDEX.md) — source catalog and semantic memory.
+- [Phase 05 voice architecture](../voice/INDEX.md) — voice interaction foundation.
+- [Phase 06 connector architecture](../connectors/INDEX.md) — connector lifecycle and registry.
 
 ## Boundaries
 

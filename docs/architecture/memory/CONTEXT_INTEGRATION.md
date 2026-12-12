@@ -79,10 +79,10 @@ flowchart TB
 
 ## Related
 
-- [CONTEXT_MANAGEMENT.md](../../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 context layers L0–L5.
+- [CONTEXT_MANAGEMENT.md](../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 context layers L0–L5.
 - [MEMORY_RETRIEVAL.md](MEMORY_RETRIEVAL.md) — memory retrieval mechanisms.
 - [MEMORY_TAXONOMY.md](MEMORY_TAXONOMY.md) — memory categories.
 - [PROJECT_MEMORY.md](PROJECT_MEMORY.md) — project memory.
 - [CONNECTOR_KNOWLEDGE.md](CONNECTOR_KNOWLEDGE.md) — connector memory.
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — privacy filtering.
-- [ADR-0052](../../../decisions/ADR-0052.md) — context integration decision.
+- [ADR-0052](../../decisions/ADR-0052.md) — context integration decision.

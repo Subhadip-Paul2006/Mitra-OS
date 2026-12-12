@@ -136,10 +136,10 @@ Mandatory validation gates could not be executed because all `node` commands bey
 
 ## Cross-references
 
-- [Phase 11 Health Architecture Index](architecture/health/INDEX.md)
-- [Phase 11 ADRs](decisions/INDEX.md) — ADR-0124 through ADR-0137
-- [Phase 11 Visual Index](architecture/visuals/phase-11/INDEX.md)
-- [Phase 11 Roadmap](roadmap/PHASE_11.md)
+- [Phase 11 Health Architecture Index](../architecture/health/INDEX.md)
+- [Phase 11 ADRs](../decisions/INDEX.md) — ADR-0124 through ADR-0137
+- [Phase 11 Visual Index](../architecture/visuals/phase-11/INDEX.md)
+- [Phase 11 Roadmap](../roadmap/PHASE_11.md)
 - [Phase 10 Handover](PHASE_10_HANDOVER.md) — PARTIAL, inherited blockers
 - [Phase 10 Validation Report](PHASE_10_VALIDATION_REPORT.md)
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

@@ -35,11 +35,11 @@ This directory documents the proposed connector ecosystem for Mitra OS: the univ
 
 ## Companion documents
 
-- [ADRs](../../../decisions/) — Phase 06 ADRs (ADR-0068 onward, PROPOSED).
+- [ADRs](../../decisions/INDEX.md) — Phase 06 ADRs (ADR-0068 onward, PROPOSED).
 - [Visual index](../visuals/phase-06/INDEX.md) — Mermaid diagrams and Archify artifacts.
 - [Phase 04 memory architecture](../memory/INDEX.md) — memory baseline that connectors read/write.
 - [Phase 05 voice architecture](../voice/INDEX.md) — voice integration point for connector events.
-- [Phase 02 runtime architecture](runtime/INDEX.md) — Mitra Core, event bus and task lifecycle connectors build on.
+- [Phase 02 runtime architecture](../runtime/INDEX.md) — Mitra Core, event bus and task lifecycle connectors build on.
 
 ## Boundaries
 

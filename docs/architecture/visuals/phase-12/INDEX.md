@@ -20,4 +20,4 @@
 | UI security | [JSON](ui-security.architecture.json) | [UI_SECURITY.md](../../desktop/UI_SECURITY.md) |
 | User journeys | [JSON](user-journeys.architecture.json) | [USER_JOURNEYS.md](../../desktop/USER_JOURNEYS.md) |
 
-No private data or credentials are intended in these static artifacts. All 13 artifacts are proposed architecture documentation; none are implemented. See the [Archify workflow](../../../development/ARCHIFY_WORKFLOWS.md).
+No private data or credentials are intended in these static artifacts. All 13 artifacts are proposed architecture documentation; none are implemented. See the [Archify workflow](../../../development/ARCHIFY_WORKFLOW.md).

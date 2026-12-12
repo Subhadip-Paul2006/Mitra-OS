@@ -134,8 +134,8 @@ If postcondition not verified: report failure, not success.
 - [HARDWARE_CAPABILITIES.md](HARDWARE_CAPABILITIES.md) — capability failure classification.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — resource exhaustion.
 - [BACKGROUND_LIFECYCLE.md](BACKGROUND_LIFECYCLE.md) — session recovery.
-- [CHECKPOINTS_AND_ROLLBACK.md](../../coding/CHECKPOINTS_AND_ROLLBACK.md) — checkpointing (Phase 09).
-- [AGENTS.md](../../../../AGENTS.md) — cancellation and recovery invariants.
+- [CHECKPOINTS_AND_ROLLBACK.md](../coding/CHECKPOINTS_AND_ROLLBACK.md) — checkpointing (Phase 09).
+- [AGENTS.md](../../../AGENTS.md) — cancellation and recovery invariants.
 
 ## Documentation-only boundary
 

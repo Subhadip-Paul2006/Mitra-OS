@@ -125,11 +125,11 @@ Define collection consent, data minimization, retention, encryption, access cont
 
 - [WINDOWS_ARCHITECTURE.md](WINDOWS_ARCHITECTURE.md) — unified subsystem.
 - [WINDOWS_PERMISSIONS.md](WINDOWS_PERMISSIONS.md) — permission model.
-- [CLIPBOARD](CLIPBOARD_ADAPTER) — clipboard operations.
+- [CLIPBOARD](../../security/PERMISSION_MODEL.md) — clipboard operations.
 - [AUDIO_HARDWARE.md](AUDIO_HARDWARE.md) — microphone privacy.
 - [DISPLAY_AND_GRAPHICS.md](DISPLAY_AND_GRAPHICS.md) — window metadata.
 - [SECURITY_THREAT_MODEL.md](SECURITY_THREAT_MODEL.md) — privacy threats.
-- [AGENTS.md](../../../../AGENTS.md) — sensitive data local invariant.
+- [AGENTS.md](../../../AGENTS.md) — sensitive data local invariant.
 
 ## Documentation-only boundary
 

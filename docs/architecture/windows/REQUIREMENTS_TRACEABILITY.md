@@ -67,7 +67,7 @@ Trace requirements from the Phase 10 specification to design documents, ADRs, an
 
 ## Cross-references
 
-- [Phase 09 Requirements Traceability](../../coding/REQUIREMENTS_TRACEABILITY.md) — Phase 08/09 traceability (for reference).
+- [Phase 09 Requirements Traceability](../coding/REQUIREMENTS_TRACEABILITY.md) — Phase 08/09 traceability (for reference).
 - [WINDOWS_ARCHITECTURE.md](WINDOWS_ARCHITECTURE.md) — unified subsystem.
 - [SECURITY_THREAT_MODEL.md](SECURITY_THREAT_MODEL.md) — threat-to-control mappings.
 - [EXECUTION_SCENARIOS.md](EXECUTION_SCENARIOS.md) — scenario-to-requirement mapping.

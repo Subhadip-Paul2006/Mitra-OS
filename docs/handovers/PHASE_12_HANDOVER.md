@@ -140,9 +140,9 @@ Mandatory validation gates could not be executed because all `node` commands bey
 
 ## Cross-references
 
-- [Phase 12 Desktop Architecture Index](architecture/desktop/INDEX.md)
-- [Phase 12 ADRs](decisions/INDEX.md) — ADR-0138 through ADR-0152
-- [Phase 12 Roadmap](roadmap/PHASE_12.md)
+- [Phase 12 Desktop Architecture Index](../architecture/desktop/INDEX.md)
+- [Phase 12 ADRs](../decisions/INDEX.md) — ADR-0138 through ADR-0152
+- [Phase 12 Roadmap](../roadmap/PHASE_12.md)
 - [Phase 11 Handover](PHASE_11_HANDOVER.md) — PARTIAL, inherited blockers
 - [Phase 11 Validation Report](PHASE_11_VALIDATION_REPORT.md)
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

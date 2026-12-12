@@ -50,7 +50,7 @@ All language support is UNVERIFIED pending implementation and testing.
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
 - [Model Management](MODEL_MANAGEMENT.md)
-- [Phase 05 Voice Architecture](../../voice/INDEX.md) — baseline (reference only)
+- [Phase 05 Voice Architecture](../voice/INDEX.md) — baseline (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

@@ -208,5 +208,5 @@ flowchart TD
 - [MEMORY_INGESTION.md](MEMORY_INGESTION.md) — admission pipeline.
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — privacy and security controls.
 - [RESTRICTED_MEMORY.md](RESTRICTED_MEMORY.md) — medical memory boundaries.
-- [CONTEXT_MANAGEMENT.md](../../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 context layers L0–L5.
-- [INTELLIGENCE_CACHING.md](../../intelligence/INTELLIGENCE_CACHING.md) — Phase 03 caching policies.
+- [CONTEXT_MANAGEMENT.md](../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 context layers L0–L5.
+- [INTELLIGENCE_CACHING.md](../intelligence/INTELLIGENCE_CACHING.md) — Phase 03 caching policies.

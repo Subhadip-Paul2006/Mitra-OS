@@ -118,4 +118,4 @@ These must be addressed before Stage 1B implementation begins.
 
 - [FINDINGS_REGISTER.md](./FINDINGS_REGISTER.md) — Source findings
 - [FINAL_STAGE_1A5_REPORT.md](./FINAL_STAGE_1A5_REPORT.md) — Acceptance determination
-- [AGENTS.md](../../../../AGENTS.md) — Engineering constitution and invariants
+- [AGENTS.md](../../../AGENTS.md) — Engineering constitution and invariants

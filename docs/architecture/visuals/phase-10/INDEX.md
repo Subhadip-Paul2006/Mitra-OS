@@ -46,6 +46,6 @@ All Archify artifacts are proposed visualizations, not deployed runtime componen
 
 ## Cross-references
 
-- [Phase 10 Windows Architecture Index](../windows/INDEX.md)
-- [Phase 10 ADRs](../../../decisions/) — ADR-0110 through ADR-0123+
+- [Phase 10 Windows Architecture Index](../../windows/INDEX.md)
+- [Phase 10 ADRs](../../../decisions/INDEX.md) — ADR-0110 through ADR-0123+
 - [Phase 09 Visual Index](../phase-09/INDEX.md) — coding visual baseline

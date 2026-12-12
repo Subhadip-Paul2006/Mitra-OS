@@ -131,5 +131,5 @@ erDiagram
 - [MEMORY_INGESTION.md](MEMORY_INGESTION.md) — admission pipeline coordinates writes.
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — encryption and access controls.
 - [RESTRICTED_MEMORY.md](RESTRICTED_MEMORY.md) — encrypted medical storage domain.
-- [ADR-0005](../../../decisions/ADR-0005.md) — SQLite persistence decision.
-- [ADR-0006](../../../decisions/ADR-0006.md) — strict zero-cost APIs decision.
+- [ADR-0005](../../decisions/ADR-0005.md) — SQLite persistence decision.
+- [ADR-0006](../../decisions/ADR-0006.md) — strict zero-cost APIs decision.

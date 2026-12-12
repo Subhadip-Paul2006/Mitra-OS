@@ -100,7 +100,7 @@ flowchart TB
 
 - [THREAT_MODEL.md](../../security/THREAT_MODEL.md) — Phase 02 threat model.
 - [PERMISSION_MODEL.md](../../security/PERMISSION_MODEL.md) — independent permission gate.
-- [AI_SECURITY.md](../../intelligence/AI_SECURITY.md) — Phase 03 AI security.
+- [AI_SECURITY.md](../intelligence/AI_SECURITY.md) — Phase 03 AI security.
 - [RESTRICTED_MEMORY.md](RESTRICTED_MEMORY.md) — restricted medical memory.
 - [STORAGE_ARCHITECTURE.md](STORAGE_ARCHITECTURE.md) — encryption requirements.
-- [ADR-0050](../../../decisions/ADR-0050.md) — sensitive-data isolation decision.
+- [ADR-0050](../../decisions/ADR-0050.md) — sensitive-data isolation decision.

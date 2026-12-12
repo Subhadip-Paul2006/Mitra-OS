@@ -9,30 +9,30 @@ Phase 05 specifies the proposed voice and audio interaction architecture for Mit
 
 **Documentation inventory (24 files under docs/architecture/voice/):**
 
-1. [INDEX.md](INDEX.md) — directory index and navigation
-2. [VOICE_ARCHITECTURE.md](VOICE_ARCHITECTURE.md) — unified voice subsystem + 18 invariants
-3. [AUDIO_CAPTURE.md](AUDIO_CAPTURE.md) — Windows audio capture, device lifecycle, buffering
-4. [AUDIO_PREPROCESSING.md](AUDIO_PREPROCESSING.md) — noise suppression, echo cancellation, AGC, profiles
-5. [WAKE_WORD.md](WAKE_WORD.md) — always-on wake-word detection, sensitivity, pre-roll
-6. [VOICE_ACTIVITY_DETECTION.md](VOICE_ACTIVITY_DETECTION.md) — VAD, endpointing, interaction modes
-7. [SPEECH_RECOGNITION.md](SPEECH_RECOGNITION.md) — STT gateway, unified recognition contract, failover
-8. [MULTILINGUAL_INTERACTION.md](MULTILINGUAL_INTERACTION.md) — EN/HI/BN, code-switching, language detection
-9. [CUSTOM_VOICE_COMMANDS.md](CUSTOM_VOICE_COMMANDS.md) — user-configurable commands, TOML schema, permission gating
-10. [SPEAKER_RECOGNITION.md](SPEAKER_RECOGNITION.md) — enrollment, verification, spoofing threat boundaries
-11. [SPEECH_GENERATION.md](SPEECH_GENERATION.md) — TTS gateway, streaming, interruption, fallback
-12. [CONVERSATION_MODES.md](CONVERSATION_MODES.md) — 7 modes, session lifecycle, state machine
-13. [BARGE_IN_AND_CANCELLATION.md](BARGE_IN_AND_CANCELLATION.md) — interruption phrases, emergency stop, cancellation propagation
-14. [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — 3 resource profiles, model activation/unloading, degradation
-15. [OFFLINE_VOICE.md](OFFLINE_VOICE.md) — offline capability matrix, fallback behavior, network recovery
-16. [VOICE_SECURITY.md](VOICE_SECURITY.md) — 13 threats + controls, trust boundaries, consent, deletion
-17. [VOICE_PERSONALIZATION.md](VOICE_PERSONALIZATION.md) — voice preferences + restricted speaker profiles
-18. [SUBSYSTEM_INTEGRATION.md](SUBSYSTEM_INTEGRATION.md) — integration with Core, Brain, Memory, Tasks, System, Connect, Health
-19. [VOICE_CONFIGURATION.md](VOICE_CONFIGURATION.md) — configuration schema, precedence, validation, hot-reload
-20. [OBSERVABILITY_AND_BENCHMARKS.md](OBSERVABILITY_AND_BENCHMARKS.md) — future measurements, methodology, cohorts
-21. [TECHNOLOGY_FEASIBILITY.md](TECHNOLOGY_FEASIBILITY.md) — comparison matrix, minimal and advanced stacks
-22. [EXECUTION_SCENARIOS.md](EXECUTION_SCENARIOS.md) — 20 end-to-end scenarios with Mermaid sequence diagrams
-23. [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) — MITRA-VOICE-* through MITRA-VOICEPERF-* IDs
-24. [IMPLEMENTATION_CONTRACT.md](IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, M1–M8 ordering
+1. [INDEX.md](../architecture/voice/INDEX.md) — directory index and navigation
+2. [VOICE_ARCHITECTURE.md](../architecture/voice/VOICE_ARCHITECTURE.md) — unified voice subsystem + 18 invariants
+3. [AUDIO_CAPTURE.md](../architecture/voice/AUDIO_CAPTURE.md) — Windows audio capture, device lifecycle, buffering
+4. [AUDIO_PREPROCESSING.md](../architecture/voice/AUDIO_PREPROCESSING.md) — noise suppression, echo cancellation, AGC, profiles
+5. [WAKE_WORD.md](../architecture/voice/WAKE_WORD.md) — always-on wake-word detection, sensitivity, pre-roll
+6. [VOICE_ACTIVITY_DETECTION.md](../architecture/voice/VOICE_ACTIVITY_DETECTION.md) — VAD, endpointing, interaction modes
+7. [SPEECH_RECOGNITION.md](../architecture/voice/SPEECH_RECOGNITION.md) — STT gateway, unified recognition contract, failover
+8. [MULTILINGUAL_INTERACTION.md](../architecture/voice/MULTILINGUAL_INTERACTION.md) — EN/HI/BN, code-switching, language detection
+9. [CUSTOM_VOICE_COMMANDS.md](../architecture/voice/CUSTOM_VOICE_COMMANDS.md) — user-configurable commands, TOML schema, permission gating
+10. [SPEAKER_RECOGNITION.md](../architecture/voice/SPEAKER_RECOGNITION.md) — enrollment, verification, spoofing threat boundaries
+11. [SPEECH_GENERATION.md](../architecture/voice/SPEECH_GENERATION.md) — TTS gateway, streaming, interruption, fallback
+12. [CONVERSATION_MODES.md](../architecture/voice/CONVERSATION_MODES.md) — 7 modes, session lifecycle, state machine
+13. [BARGE_IN_AND_CANCELLATION.md](../architecture/voice/BARGE_IN_AND_CANCELLATION.md) — interruption phrases, emergency stop, cancellation propagation
+14. [RESOURCE_MANAGEMENT.md](../architecture/voice/RESOURCE_MANAGEMENT.md) — 3 resource profiles, model activation/unloading, degradation
+15. [OFFLINE_VOICE.md](../architecture/voice/OFFLINE_VOICE.md) — offline capability matrix, fallback behavior, network recovery
+16. [VOICE_SECURITY.md](../architecture/voice/VOICE_SECURITY.md) — 13 threats + controls, trust boundaries, consent, deletion
+17. [VOICE_PERSONALIZATION.md](../architecture/voice/VOICE_PERSONALIZATION.md) — voice preferences + restricted speaker profiles
+18. [SUBSYSTEM_INTEGRATION.md](../architecture/voice/SUBSYSTEM_INTEGRATION.md) — integration with Core, Brain, Memory, Tasks, System, Connect, Health
+19. [VOICE_CONFIGURATION.md](../architecture/voice/VOICE_CONFIGURATION.md) — configuration schema, precedence, validation, hot-reload
+20. [OBSERVABILITY_AND_BENCHMARKS.md](../architecture/voice/OBSERVABILITY_AND_BENCHMARKS.md) — future measurements, methodology, cohorts
+21. [TECHNOLOGY_FEASIBILITY.md](../architecture/voice/TECHNOLOGY_FEASIBILITY.md) — comparison matrix, minimal and advanced stacks
+22. [EXECUTION_SCENARIOS.md](../architecture/voice/EXECUTION_SCENARIOS.md) — 20 end-to-end scenarios with Mermaid sequence diagrams
+23. [REQUIREMENTS_TRACEABILITY.md](../architecture/voice/REQUIREMENTS_TRACEABILITY.md) — MITRA-VOICE-* through MITRA-VOICEPERF-* IDs
+24. [IMPLEMENTATION_CONTRACT.md](../architecture/voice/IMPLEMENTATION_CONTRACT.md) — module boundaries, illustrative traits, M1–M8 ordering
 
 ## Design decisions
 
@@ -65,7 +65,7 @@ No Rust source, Cargo, crate, dependency, or runtime changes were made. No live 
 
 ## Review, security and resources
 
-Threats reviewed: unauthorized microphone activation, continuous audio surveillance, accidental recording, voice replay attacks, synthetic voice attacks, speaker impersonation, malicious spoken commands, background media activation, unauthorized cloud audio transmission, audio retention leakage, speaker embedding theft, cross-user voice profile leakage, malicious speech model downloads, audio processing denial of service, voice-triggered privileged execution. Proposed controls are documented in [VOICE_SECURITY.md](VOICE_SECURITY.md).
+Threats reviewed: unauthorized microphone activation, continuous audio surveillance, accidental recording, voice replay attacks, synthetic voice attacks, speaker impersonation, malicious spoken commands, background media activation, unauthorized cloud audio transmission, audio retention leakage, speaker embedding theft, cross-user voice profile leakage, malicious speech model downloads, audio processing denial of service, voice-triggered privileged execution. Proposed controls are documented in [VOICE_SECURITY.md](../architecture/voice/VOICE_SECURITY.md).
 
 Open risks: all embedding/model/language claims are UNVERIFIED; no executable prototype exists; 4 GB benchmarks are unbenchmarked; Windows audio capture tests (WASAPI, CPAL, Core Audio) are pending; all numerical targets are unbenchmarked. Architecture readiness is GO for Phase 05 documentation handover; implementation remains NOT AUTHORIZED.
 

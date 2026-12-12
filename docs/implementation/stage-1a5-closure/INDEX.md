@@ -34,5 +34,5 @@ This directory contains the full Stage 1A.5 closure output for Mitra OS, produce
 ## Cross-References
 
 - [Stage 1A implementation docs](../stage-1a/) — IMPLEMENTATION_SUMMARY.md, SECURITY_REVIEW.md, TEST_REPORT.md
-- [Stage 0 baseline docs](../../../../stage-0/) — TASK_LIFECYCLE_RECONCILIATION.md, PERMISSION_GATEWAY_OWNERSHIP.md, SECURITY_BASELINE.md, STAGE_1_READINESS.md
-- [AGENTS.md](../../../../AGENTS.md) — Engineering constitution and invariants
+- [Stage 0 baseline docs](../../stage-0) — TASK_LIFECYCLE_RECONCILIATION.md, PERMISSION_GATEWAY_OWNERSHIP.md, SECURITY_BASELINE.md, STAGE_1_READINESS.md
+- [AGENTS.md](../../../AGENTS.md) — Engineering constitution and invariants

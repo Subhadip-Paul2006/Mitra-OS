@@ -37,7 +37,7 @@ Define the proposed connector manager integrated with Phase 06 connectors archit
 - [Desktop Architecture](DESKTOP_ARCHITECTURE.md)
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
-- [Phase 06 Connectors Architecture](../../connectors/INDEX.md) — baseline (reference only)
+- [Phase 06 Connectors Architecture](../connectors/INDEX.md) — baseline (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

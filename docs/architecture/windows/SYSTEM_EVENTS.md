@@ -89,7 +89,7 @@ Design system event contracts for Mitra System on Windows. Define event identity
 - [BACKGROUND_LIFECYCLE.md](BACKGROUND_LIFECYCLE.md) — session events.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — resource events.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — event data privacy.
-- [AGENTS.md](../../../../AGENTS.md) — event-driven execution invariant.
+- [AGENTS.md](../../../AGENTS.md) — event-driven execution invariant.
 
 ## Documentation-only boundary
 

@@ -80,4 +80,4 @@ flowchart TD
 - [MEMORY_TAXONOMY.md](MEMORY_TAXONOMY.md) — semantic memory category.
 - [MEMORY_INGESTION.md](MEMORY_INGESTION.md) — admission pipeline for preferences.
 - [MEMORY_SECURITY.md](MEMORY_SECURITY.md) — sensitive-data handling.
-- [ADR-0051](../../../decisions/ADR-0051.md) — user-controlled forgetting.
+- [ADR-0051](../../decisions/ADR-0051.md) — user-controlled forgetting.

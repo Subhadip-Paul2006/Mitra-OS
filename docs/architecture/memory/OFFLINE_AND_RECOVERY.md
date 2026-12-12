@@ -68,4 +68,4 @@ flowchart TD
 - [MEMORY_TAXONOMY.md](MEMORY_TAXONOMY.md) — offline availability per category.
 - [RESOURCE_MANAGEMENT.md](RESOURCE_MANAGEMENT.md) — behavior under memory pressure.
 - [MEMORY_INGESTION.md](MEMORY_INGESTION.md) — admission pipeline writes via transactions.
-- [CONTEXT_MANAGEMENT.md](../../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 deterministic execution.
+- [CONTEXT_MANAGEMENT.md](../intelligence/CONTEXT_MANAGEMENT.md) — Phase 03 deterministic execution.

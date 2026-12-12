@@ -52,7 +52,7 @@ All documents in this directory are proposed architecture contracts only. No Rus
 ## Cross-references
 
 - [Phase 10 Roadmap](../../roadmap/PHASE_10.md)
-- [Phase 10 Handover](../../../handovers/PHASE_10_HANDOVER.md)
-- [Phase 09 Coding Index](../../coding/INDEX.md)
-- [Phase 08 Automation Index](../../automation/INDEX.md)
-- [Engineering constitution](../../../../AGENTS.md)
+- [Phase 10 Handover](../../handovers/PHASE_10_HANDOVER.md)
+- [Phase 09 Coding Index](../coding/INDEX.md)
+- [Phase 08 Automation Index](../automation/INDEX.md)
+- [Engineering constitution](../../../AGENTS.md)

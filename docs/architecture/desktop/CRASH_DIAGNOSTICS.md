@@ -36,7 +36,7 @@ Define the proposed crash handling and diagnostics architecture for the Mitra OS
 - [Application Lifecycle](APPLICATION_LIFECYCLE.md)
 - [Settings](SETTINGS.md)
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
-- [Health Data Vault](../../health/HEALTH_DATA_VAULT.md) — health data isolation (reference only)
+- [Health Data Vault](../health/HEALTH_DATA_VAULT.md) — health data isolation (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)

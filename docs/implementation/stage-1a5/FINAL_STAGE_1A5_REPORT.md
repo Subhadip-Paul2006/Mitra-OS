@@ -83,5 +83,5 @@ An independent review must be completed before Stage 1B implementation begins (r
 ## Cross-References
 
 - [Stage 1A implementation docs](../stage-1a/) — IMPLEMENTATION_SUMMARY.md, SECURITY_REVIEW.md, TEST_REPORT.md, KNOWN_LIMITATIONS.md, STAGE_1B_READINESS.md
-- [AGENTS.md](../../../../AGENTS.md) — Engineering constitution and invariants
-- [docs/roadmap/CURRENT_PHASE.md](../../../../docs/roadmap/CURRENT_PHASE.md) — Current phase status
+- [AGENTS.md](../../../AGENTS.md) — Engineering constitution and invariants
+- [docs/roadmap/CURRENT_PHASE.md](../../roadmap/CURRENT_PHASE.md) — Current phase status

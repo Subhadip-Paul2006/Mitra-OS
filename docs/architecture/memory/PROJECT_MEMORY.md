@@ -56,4 +56,4 @@ sequenceDiagram
 - [DATA_MODEL.md](DATA_MODEL.md) — project_context, task_checkpoint schemas.
 - [MEMORY_TAXONOMY.md](MEMORY_TAXONOMY.md) — project memory category.
 - [CONTEXT_INTEGRATION.md](CONTEXT_INTEGRATION.md) — project memory feeds context Layer 3.
-- [Graphify](graphify-out/) — development tool for repository exploration (not end-user runtime).
+- [Graphify](../../../graphify-out/) — development tool for repository exploration (not end-user runtime).

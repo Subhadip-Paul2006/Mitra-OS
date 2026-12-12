@@ -79,7 +79,7 @@ Cover: privilege escalation, UAC bypass attempts, arbitrary process execution, u
 - [SYSTEM_ACTION_POLICIES.md](SYSTEM_ACTION_POLICIES.md) — risk levels.
 - [PRIVACY_AND_DATA_PROTECTION.md](PRIVACY_AND_DATA_PROTECTION.md) — data protection.
 - [HARDWARE_CAPABILITIES.md](HARDWARE_CAPABILITIES.md) — capability as attack surface.
-- [AGENTS.md](../../../../AGENTS.md) — security invariants.
+- [AGENTS.md](../../../AGENTS.md) — security invariants.
 
 ## Documentation-only boundary
 

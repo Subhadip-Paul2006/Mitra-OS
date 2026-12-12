@@ -49,7 +49,7 @@ Phase 10 remains documentation-only and cannot proceed to implementation without
 ## Cross-references
 
 - [Phase 10 Handover](PHASE_10_HANDOVER.md)
-- [Phase 10 Roadmap](roadmap/PHASE_10.md)
-- [Phase 10 Visual Index](architecture/visuals/phase-10/INDEX.md)
-- [Phase 10 Windows Architecture Index](architecture/windows/INDEX.md)
+- [Phase 10 Roadmap](../roadmap/PHASE_10.md)
+- [Phase 10 Visual Index](../architecture/visuals/phase-10/INDEX.md)
+- [Phase 10 Windows Architecture Index](../architecture/windows/INDEX.md)
 - [Engineering constitution](../../AGENTS.md)

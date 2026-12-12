@@ -173,10 +173,10 @@ No next phase defined. Phase 12 remains documentation-only pending owner authori
 
 ## Cross-references
 
-- [Phase 12 Desktop Architecture Index](architecture/desktop/INDEX.md)
-- [Phase 12 ADRs](decisions/INDEX.md) — ADR-0138 through ADR-0152
-- [Phase 12 Visual Index](architecture/visuals/phase-12/INDEX.md)
-- [Phase 12 Handover](handovers/PHASE_12_HANDOVER.md)
-- [Phase 11 Handover](handovers/PHASE_11_HANDOVER.md) — PARTIAL, inherited blockers
-- [Phase 11 Validation Report](handovers/PHASE_11_VALIDATION_REPORT.md)
+- [Phase 12 Desktop Architecture Index](../architecture/desktop/INDEX.md)
+- [Phase 12 ADRs](../decisions/INDEX.md) — ADR-0138 through ADR-0152
+- [Phase 12 Visual Index](../architecture/visuals/phase-12/INDEX.md)
+- [Phase 12 Handover](../handovers/PHASE_12_HANDOVER.md)
+- [Phase 11 Handover](../handovers/PHASE_11_HANDOVER.md) — PARTIAL, inherited blockers
+- [Phase 11 Validation Report](../handovers/PHASE_11_VALIDATION_REPORT.md)
 - [Engineering constitution](../../AGENTS.md) — invariants and boundaries

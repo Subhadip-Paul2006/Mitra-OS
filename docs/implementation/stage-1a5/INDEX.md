@@ -31,5 +31,5 @@ This directory contains the full Stage 1A.5 security review output for Mitra OS.
 
 - [Stage 1A implementation docs](../stage-1a/) — IMPLEMENTATION_SUMMARY.md, SECURITY_REVIEW.md, TEST_REPORT.md, KNOWN_LIMITATIONS.md, STAGE_1B_READINESS.md
 - [Stage 1A architecture decisions](../stage-1a/) — ADR-0028 through ADR-0057 (proposed, none accepted)
-- [AGENTS.md](../../../../AGENTS.md) — Engineering constitution and invariants
-- [docs/roadmap/CURRENT_PHASE.md](../../../../docs/roadmap/CURRENT_PHASE.md) — Current phase status
+- [AGENTS.md](../../../AGENTS.md) — Engineering constitution and invariants
+- [docs/roadmap/CURRENT_PHASE.md](../../roadmap/CURRENT_PHASE.md) — Current phase status

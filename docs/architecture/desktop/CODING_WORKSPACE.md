@@ -39,7 +39,7 @@ Define the proposed coding workspace integrated with Phase 09 coding agent archi
 - [Desktop Architecture](DESKTOP_ARCHITECTURE.md)
 - [Information Architecture](INFORMATION_ARCHITECTURE.md)
 - [Privacy and Permission Center](PRIVACY_PERMISSION_CENTER.md)
-- [Phase 09 Coding Agent Architecture](../../coding/INDEX.md) — baseline (reference only)
+- [Phase 09 Coding Agent Architecture](../coding/INDEX.md) — baseline (reference only)
 - [User Journeys](USER_JOURNEYS.md)
 - [Requirements Traceability](REQUIREMENTS_TRACEABILITY.md)
 - [Engineering constitution](../../../AGENTS.md)
