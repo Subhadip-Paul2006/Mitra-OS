@@ -62,7 +62,7 @@ where
         let decision = self.gateway.decide(action, scope, context)?;
 
         let (outcome, output) = match &decision {
-            Decision::Allowed { receipt } => {
+            Decision::Allowed { receipt: _ } => {
                 // Re-check consent revocation just before executing to close
                 // the TOCTOU window between decision and operation start.
                 if let Some(consent_id) = &context.consent_receipt_id {

@@ -276,7 +276,9 @@ impl PermissionPolicy for RestrictedPolicy {
 
 /// The permission gateway: stamps receipts, enforces revocation, logs every
 /// decision for audit, and returns the fail-closed decision.
-#[derive(Debug)]
+///
+/// `Debug` is not derived because `AuditLogger` is a `dyn Fn` trait object
+/// which does not implement `Debug`.
 pub struct PermissionGateway<P: PermissionPolicy> {
     policy: P,
     revocation: Arc<RevocationStore>,
@@ -610,7 +612,7 @@ mod tests {
         use std::sync::Mutex;
 
         let revocation = Arc::new(RevocationStore::new());
-        let logged: Mutex<Vec<ReceiptId>> = Mutex::new(Vec::new());
+        let logged: Arc<Mutex<Vec<ReceiptId>>> = Arc::new(Mutex::new(Vec::new()));
         let logged_clone = logged.clone();
 
         let gateway = PermissionGateway::new(DenyAllPolicy, revocation).with_audit_logger(
