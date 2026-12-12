@@ -35,7 +35,9 @@ fn bench_deny_all_decisions() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
+        if let Err(error) = gateway.decide(&action(), &scope(), &ctx) {
+            panic!("permission decision failed: {error}");
+        }
     }
     let elapsed = start.elapsed();
 
@@ -58,7 +60,9 @@ fn bench_restricted_allowed_decisions() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
+        if let Err(error) = gateway.decide(&action(), &scope(), &ctx) {
+            panic!("permission decision failed: {error}");
+        }
     }
     let elapsed = start.elapsed();
 
@@ -82,7 +86,9 @@ fn bench_revocation_check() {
 
     let start = Instant::now();
     for _ in 0..n {
-        let _ = gateway.is_consent_revoked(&ReceiptId(1)).unwrap();
+        if let Err(error) = gateway.is_consent_revoked(&ReceiptId(1)) {
+            panic!("consent revocation check failed: {error}");
+        }
     }
     let elapsed = start.elapsed();
 

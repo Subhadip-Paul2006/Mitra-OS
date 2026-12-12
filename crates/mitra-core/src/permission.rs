@@ -617,16 +617,26 @@ mod tests {
 
         let gateway = PermissionGateway::new(DenyAllPolicy, revocation).with_audit_logger(
             Arc::new(move |receipt: &Receipt| {
-                logged_clone.lock().unwrap().push(receipt.id);
+                let mut logged = match logged_clone.lock() {
+                    Ok(logged) => logged,
+                    Err(error) => panic!("audit log mutex poisoned: {error}"),
+                };
+                logged.push(receipt.id);
                 Ok(())
             }),
         );
 
         let ctx = context("audit-test");
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
-        let _ = gateway.decide(&action(), &scope(), &ctx).unwrap();
+        for _ in 0..2 {
+            if let Err(error) = gateway.decide(&action(), &scope(), &ctx) {
+                panic!("unexpected permission error: {error}");
+            }
+        }
 
-        let recorded = logged.lock().unwrap();
+        let recorded = match logged.lock() {
+            Ok(recorded) => recorded,
+            Err(error) => panic!("audit log mutex poisoned: {error}"),
+        };
         assert_eq!(
             recorded.len(),
             2,
