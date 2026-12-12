@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6bc09819-7569-4637-9484-561c6d05fa3f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\proactive-agents.html",
+  "specification": {
+    "sha256": "6a659d7a2ddc412fc7b4e66ae91faa4c72570124765efc31c33466aba90657ee",
+    "bytes": 3368
+  },
+  "artifact": {
+    "sha256": "6053f4487853679dd11636fb4dd5dbb0885c498d583cb2813ed80a64a143d6ec",
+    "bytes": 946447
+  }
+}

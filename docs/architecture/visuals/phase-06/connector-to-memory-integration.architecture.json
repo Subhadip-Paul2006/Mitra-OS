@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Connector-to-Memory Integration",
+    "subtitle": "Proposed design only; no memory integration implemented",
+    "output": "docs/architecture/visuals/phase-06/connector-to-memory-integration.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Connector",
+      "sublabel": "synchronized results"
+    },
+    {
+      "id": "n1",
+      "type": "database",
+      "label": "Offline Cache",
+      "sublabel": "temporary results with TTL"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Mitra Memory",
+      "sublabel": "Phase 04 general memory"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Restricted Memory",
+      "sublabel": "medical / credential / sensitive"
+    },
+    {
+      "id": "n4",
+      "type": "external",
+      "label": "User",
+      "sublabel": "approves retention and deletion"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "store synchronized result" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "propose retention (user-approved)" },
+    { "id": "e2", "from": "n2", "to": "n4", "label": "consent prompt" },
+    { "id": "e3", "from": "n4", "to": "n2", "label": "approve retention" },
+    { "id": "e4", "from": "n0", "to": "n3", "label": "sensitive data (restricted)" },
+    { "id": "e5", "from": "n3", "to": "n4", "label": "explicit consent required" },
+    { "id": "e6", "from": "n4", "to": "n1", "label": "revoke / delete propagates" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/CONNECTOR_PRIVACY.md",
+        "Connector results to memory lifecycle"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Connector access does not imply indefinite retention",
+        "Sensitive data routes to restricted memory",
+        "Source provenance recorded for deletion propagation",
+        "Revocation clears cache and derived responses"
+      ]
+    }
+  ]
+}

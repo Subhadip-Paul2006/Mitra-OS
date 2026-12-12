@@ -12,6 +12,19 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      - name: Install 64-bit MinGW-w64
+        shell: pwsh
+        run: |
+          choco install mingw --version=16.2.0 --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw "mingw installation failed" }
+          $gcc = Join-Path $env:ProgramData 'mingw64\mingw64\bin\x86_64-w64-mingw32-gcc.exe'
+          if (-not (Test-Path -LiteralPath $gcc)) { throw "64-bit MinGW-w64 compiler not found at $gcc" }
+          $target = & $gcc -dumpmachine
+          if ($LASTEXITCODE -ne 0 -or $target -notmatch '^x86_64-w64-mingw32') {
+            throw "Unexpected compiler target: $target"
+          }
+          "CC_x86_64_pc_windows_gnu=$gcc" >> $env:GITHUB_ENV
+          (Split-Path -Parent $gcc) >> $env:GITHUB_PATH
       - name: Validate foundation
         shell: pwsh
         run: ./scripts/validate.ps1

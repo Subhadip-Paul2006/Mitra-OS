@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Low-Memory Architecture",
+    "subtitle": "Ultra Lite / Balanced / Performance profiles — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/low-memory-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Target Device", "sublabel": "4 GB RAM" },
+    { "id": "n1", "type": "backend", "label": "Resource Profiles", "sublabel": "Ultra Lite/Balanced/Performance" },
+    { "id": "n2", "type": "backend", "label": "Ultra Lite (4 GB)", "sublabel": "default" },
+    { "id": "n3", "type": "backend", "label": "Balanced (8 GB)", "sublabel": "optional" },
+    { "id": "n4", "type": "backend", "label": "Performance (16 GB+)", "sublabel": "optional" },
+    { "id": "n5", "type": "backend", "label": "Lazy Initializer", "sublabel": "load on demand" },
+    { "id": "n6", "type": "backend", "label": "Resource Admission Controller", "sublabel": "enforce" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "constrains" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "defines" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "defines" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "defines" },
+    { "id": "e4", "from": "n2", "to": "n5", "label": "applies" },
+    { "id": "e5", "from": "n5", "to": "n6", "label": "reports" },
+    { "id": "e6", "from": "n6", "to": "n1", "label": "enforces" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "Budgets UNBENCHMARKED",
+        "Ultra Lite default"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Behavior",
+      "items": [
+        "Lazy initialization",
+        "Non-essential unloaded",
+        "No auto profile escalation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.architecture.json",
+    "sha256": "a6bc1d4b5a9348ab1eb0e3117e99c35a2eb210367bfb0ab47bfcb6b01e5be958",
+    "bytes": 2698
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.html",
+    "sha256": "d7d83d3917e2c76b203580462b7b81bbe3d01912a3d2f214152222f3ab614e5e",
+    "bytes": 940480
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\browser-session.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 32246,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

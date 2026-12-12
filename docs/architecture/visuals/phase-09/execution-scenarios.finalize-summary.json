@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+    "sha256": "11df21c8803cd2f9c55edf688e00dd562b4b3b9d3f5507dfc580ea46ee92aaa5",
+    "bytes": 6460
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.html",
+    "sha256": "2dcad20da98fbf2d2b127dc3ae9b63e26e2d2b9c005b3cd495b0af7e17a31450",
+    "bytes": 210167
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 40 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.explainer.json",
+        "line": 9,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 40 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 40,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-09\\execution-scenarios.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4586,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

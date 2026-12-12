@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Resource Management",
+    "subtitle": "Ultra Lite / Balanced / Performance profiles and resource budgets — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/resource-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Resource Admission Controller",
+      "sublabel": "admits tasks based on resource budgets"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Ultra Lite profile",
+      "sublabel": "4 GB RAM; minimal lazy workers"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Balanced profile",
+      "sublabel": "8 GB RAM; moderate workers"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Performance profile",
+      "sublabel": "16 GB+ RAM; higher concurrency"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Task Queue",
+      "sublabel": "admits if RAM headroom exists"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Idle suspension",
+      "sublabel": "suspends non-urgent tasks when system idle"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Power-aware scheduling",
+      "sublabel": "defers non-urgent work on battery or low power"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n4", "to": "n0", "label": "admission request" },
+    { "id": "e1", "from": "n0", "to": "n1", "label": "evaluate against Ultra Lite" },
+    { "id": "e2", "from": "n0", "to": "n2", "label": "evaluate against Balanced" },
+    { "id": "e3", "from": "n0", "to": "n3", "label": "evaluate against Performance" },
+    { "id": "e4", "from": "n0", "to": "n4", "label": "deny if budget exceeded" },
+    { "id": "e5", "from": "n0", "to": "n5", "label": "suspend idle non-urgent" },
+    { "id": "e6", "from": "n0", "to": "n6", "label": "defer on battery / low power" },
+    { "id": "e7", "from": "n0", "to": "n4", "label": "queue admitted task" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Profiles (UNBENCHMARKED)",
+      "items": [
+        "Ultra Lite — 4 GB target hardware (Windows 10/11 x64, no GPU)",
+        "Balanced — 8 GB RAM",
+        "Performance — 16 GB+ RAM"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Budgets",
+      "items": [
+        "CPU ceilings per task and per agent",
+        "RAM admission, disk quotas, network polling intervals",
+        "Task concurrency, agent concurrency, idle suspension"
+      ]
+    }
+  ]
+}

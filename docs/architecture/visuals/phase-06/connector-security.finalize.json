@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-10T13:24:44.496Z",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.architecture.json",
+    "sha256": "af6bde0c51de2fef56dfd28a81648bb3880f6d36e6236d647d8b28864cd56481",
+    "bytes": 2383
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+    "sha256": "f1185afe07cb57e2d9e5b95905f9ca2ad6e0e9e3a98908a2eed3a65c99f45217",
+    "bytes": 936094
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.architecture.json",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "af6bde0c51de2fef56dfd28a81648bb3880f6d36e6236d647d8b28864cd56481",
+          "bytes": 2383
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 2191,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "deliver",
+        "architecture",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.architecture.json",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "33cc44f3-8dba-4d9c-acf5-8bb64c9f43b6",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.architecture.json",
+        "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "specification": {
+          "sha256": "af6bde0c51de2fef56dfd28a81648bb3880f6d36e6236d647d8b28864cd56481",
+          "bytes": 2383
+        },
+        "artifact": {
+          "sha256": "f1185afe07cb57e2d9e5b95905f9ca2ad6e0e9e3a98908a2eed3a65c99f45217",
+          "bytes": 936094
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 429,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "artifact": {
+          "sha256": "f1185afe07cb57e2d9e5b95905f9ca2ad6e0e9e3a98908a2eed3a65c99f45217",
+          "bytes": 936094
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 13,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 9.728033472803347,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 24,
+            "minInteriorSegmentPx": 69,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "crowdedSides": [
+              {
+                "node": "n3",
+                "label": "Adapter Layer",
+                "side": "right",
+                "relationships": 4,
+                "sidePx": 60,
+                "neededPx": 74
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "e2",
+                  "from": "n1",
+                  "to": "n3",
+                  "label": "allow / deny",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 3,
+                "stretch": 1
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.098,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 488,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "recognized-declared-wide",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "actualReaderWidth": 960,
+            "desiredReaderWidth": 960,
+            "viewportCap": 1376,
+            "limit": "source-size",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": true,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "edge",
+              "id": "e0",
+              "from": "n0",
+              "to": "n3"
+            },
+            "minimumSourceTextPx": 10,
+            "minimumProjectedTextPx": 9.728033472803347,
+            "semanticTextCount": 19
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "33cc44f3-8dba-4d9c-acf5-8bb64c9f43b6"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 7590,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "D:\\Mitra OS\\.tools\\archify-sparse\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "33cc44f3-8dba-4d9c-acf5-8bb64c9f43b6",
+        "artifact": {
+          "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html",
+          "sha256": "f1185afe07cb57e2d9e5b95905f9ca2ad6e0e9e3a98908a2eed3a65c99f45217",
+          "bytes": 936094
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/temp-cleanup-incomplete",
+            "severity": "error",
+            "message": "Browser cleanup could not safely finish; inspect the reported retained path.",
+            "subject": {
+              "artifact": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html"
+            },
+            "evidence": {
+              "reason": "Chrome did not exit; retained temporary profile \"C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-Q8fSqQ\".",
+              "retainedDirectory": "C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-Q8fSqQ"
+            },
+            "supportedFixes": [
+              "resolve the reported process or filesystem failure; verify directory ownership before manual cleanup"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "connector-security.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome did not exit; retained temporary profile \"C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-Q8fSqQ\"."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/temp-cleanup-incomplete",
+      "severity": "error",
+      "message": "Browser cleanup could not safely finish; inspect the reported retained path.",
+      "subject": {
+        "artifact": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.html"
+      },
+      "evidence": {
+        "reason": "Chrome did not exit; retained temporary profile \"C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-Q8fSqQ\".",
+        "retainedDirectory": "C:\\Users\\SUBHADIP PAUL\\AppData\\Local\\Temp\\archify-visual-check-profile-Q8fSqQ"
+      },
+      "supportedFixes": [
+        "resolve the reported process or filesystem failure; verify directory ownership before manual cleanup"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\connector-security.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-10T13:24:56.646Z",
+  "durationMs": 12149,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

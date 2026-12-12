@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7f8ae380-0cea-4707-b0ef-9949271a83e4",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\wake-word.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\wake-word.html",
+  "specification": {
+    "sha256": "5439fb00dd8d8d1611c9b3c4f3802af5a32b634b9e751e38b63f23bbf3203024",
+    "bytes": 2913
+  },
+  "artifact": {
+    "sha256": "1482d48aa524af60466659a50e867fc98976e0d2173de29e621f673136e7afcb",
+    "bytes": 941856
+  }
+}

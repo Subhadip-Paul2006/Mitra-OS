@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Human Approvals",
+    "subtitle": "Approval levels 0-4 and approval contract — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/human-approvals.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Execution Coordinator",
+      "sublabel": "submits approval requests for consequential actions"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Approval Manager",
+      "sublabel": "manages approval requests, standing authorization, audit"
+    },
+    {
+      "id": "n2",
+      "type": "external",
+      "label": "User",
+      "sublabel": "reviews action, scope, and risk level"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "final authority; records single-use approval tokens"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "submit approval request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "present action, scope, risk level" },
+    { "id": "e2", "from": "n2", "to": "n1", "label": "approve within expiry" },
+    { "id": "e3", "from": "n1", "to": "n3", "label": "record single-use approval token" },
+    { "id": "e4", "from": "n3", "to": "n0", "label": "proceed with approved action" },
+    { "id": "e5", "from": "n2", "to": "n1", "label": "deny or request expires" },
+    { "id": "e6", "from": "n1", "to": "n0", "label": "action blocked; denial recorded" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Approval levels",
+      "items": [
+        "Level 0 — deterministic local read, established permissions",
+        "Level 1 — low-risk reversible, standing authorization",
+        "Level 2 — external write, approval or narrow standing authorization",
+        "Level 3 — high-impact/irreversible, fresh explicit confirmation",
+        "Level 4 — prohibited or unsupported, must not execute"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Rules",
+      "items": [
+        "Silence is never approval",
+        "Single-use tokens bound to task, action, and expiry",
+        "Denied or expired approvals never default to execution",
+        "Stale standing authorization downgraded after review window"
+      ]
+    }
+  ]
+}

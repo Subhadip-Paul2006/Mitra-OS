@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c890d1fc-3e5d-46a5-9380-6456d75af2ea",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\windows-background.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\windows-background.html",
+  "specification": {
+    "sha256": "5bfcad6b74c78eb1f1d9539b9264e20b26e3873318e75a34bdad9a27aeaea738",
+    "bytes": 2458
+  },
+  "artifact": {
+    "sha256": "9834b11a3fe0996c07081b3c46d287aa1af110881c394f05338160bd05bdfcf1",
+    "bytes": 935356
+  }
+}

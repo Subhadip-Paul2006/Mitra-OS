@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Permission Boundaries",
+    "subtitle": "Permission Gateway and Security Broker — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/permission-boundaries.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Owner", "sublabel": "requests" },
+    { "id": "n1", "type": "security", "label": "Permission Gateway", "sublabel": "final authority" },
+    { "id": "n2", "type": "security", "label": "Security Broker", "sublabel": "UAC/ACL/integrity" },
+    { "id": "n3", "type": "backend", "label": "Windows ACL", "sublabel": "access control" },
+    { "id": "n4", "type": "backend", "label": "UAC Boundary", "sublabel": "no bypass" },
+    { "id": "n5", "type": "backend", "label": "Audit Manager", "sublabel": "auditable" },
+    { "id": "n6", "type": "backend", "label": "Mitra System", "sublabel": "consumer" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "consult" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "check" },
+    { "id": "e3", "from": "n2", "to": "n4", "label": "respect" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "audit" },
+    { "id": "e5", "from": "n1", "to": "n6", "label": "decide" },
+    { "id": "e6", "from": "n6", "to": "n1", "label": "check" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "Permission Gateway final authority",
+        "No UAC bypass"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Boundaries",
+      "items": [
+        "Administrator not assumed",
+        "Read/write split",
+        "Elevation approved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.explainer.json",
+    "sha256": "54ed91ea185aedfc496a6e6d48161a1300c8286d9605b3f88d9106e84c1f98e8",
+    "bytes": 6439
+  },
+  "artifact": {
+    "path": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.html",
+    "sha256": "7a7aeab1139d958e8e9444a800522927ac656031e695b3cd944b76876d1e2b79",
+    "bytes": 204355
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-sentence-length",
+      "severity": "warning",
+      "message": "Sentence has 85 reading units, above the configured en limit of 28.",
+      "subject": {
+        "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.explainer.json",
+        "line": 9,
+        "component": "answer"
+      },
+      "evidence": {
+        "reason": "Sentence has 85 reading units, above the configured en limit of 28.",
+        "example": "先查缓存。未命中时再查数据库。 / Check the cache first. Query the database on a miss.",
+        "rule": "sentence-length",
+        "units": 85,
+        "limit": 28
+      },
+      "supportedFixes": [
+        "Split at a logical action or condition boundary while preserving qualifications and causal links."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.finalize.json",
+    "summaryReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\execution-scenarios.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T13:20:26.845Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 17358,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "c0b8dc44-e008-4909-83b3-101bbd570159",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-ingestion.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-ingestion.html",
+  "specification": {
+    "sha256": "7dee1e2f86f59bb27739711434e3c5564ce33be175515075100e992a5b1b42ff",
+    "bytes": 2994
+  },
+  "artifact": {
+    "sha256": "8b11f9dab3ed63c4f111119ffa52e135b370dc2b9484a8e6f8b2798740d93f49",
+    "bytes": 940369
+  }
+}

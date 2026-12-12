@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "859230ab-8451-4ef0-82ae-6e4d45854f16",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\mcp-architecture.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\mcp-architecture.html",
+  "specification": {
+    "sha256": "e7a18146cfd351ff329635f078942f47ec32872f05983bc3d71b90ab05b81d44",
+    "bytes": 2835
+  },
+  "artifact": {
+    "sha256": "9aaace5d840a080bc867b4e6680ddd46d329ba59229cd81b390a7be5c5784c7a",
+    "bytes": 941954
+  }
+}

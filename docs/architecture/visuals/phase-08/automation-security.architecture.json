@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 08 — Automation Security",
+    "subtitle": "Threat-to-control matrix and security boundary — proposed design only",
+    "output": "docs/architecture/visuals/phase-08/automation-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "security",
+      "label": "Untrusted content",
+      "sublabel": "browser results, connector results, external events"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "final authority; approves all triggers"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Automation execution",
+      "sublabel": "trusted execution boundary"
+    },
+    {
+      "id": "n3",
+      "type": "external",
+      "label": "External actions",
+      "sublabel": "consequential actions outside automation"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Audit log",
+      "sublabel": "append-only record of automation events"
+    },
+    {
+      "id": "n5",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "approves permissions; inspects automation"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Approval Manager",
+      "sublabel": "manages approval levels 0-4"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "untrusted content filtered" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "approved trigger admitted" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "external action" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "audit record" },
+    { "id": "e4", "from": "n5", "to": "n1", "label": "authorize permissions" },
+    { "id": "e5", "from": "n1", "to": "n6", "label": "record approval token" },
+    { "id": "e6", "from": "n6", "to": "n5", "label": "present for decision" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Key controls",
+      "items": [
+        "Permission Gateway approves all triggers; external content cannot create automations",
+        "Single-use approval tokens prevent replay",
+        "Stale standing authorization downgraded after review windows",
+        "No blind replay after reconnection; revalidated"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security boundary",
+      "items": [
+        "Read and write permissions remain separate",
+        "Emergency stop prevents new work and cancels eligible active work",
+        "Every automation is discoverable, inspectable, editable, removable"
+      ]
+    }
+  ]
+}

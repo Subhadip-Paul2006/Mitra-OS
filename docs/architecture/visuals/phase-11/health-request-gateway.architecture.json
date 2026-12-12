@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Health Request Gateway",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/health-request-gateway.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Submits health request"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Health Request Gateway",
+      "sublabel": "Classifies and routes health requests"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Clinical Safety Classifier",
+      "sublabel": "Deterministic rule-based safety check"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Restricted Action Policy Engine",
+      "sublabel": "Enforces abstain/escalate/deny"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records classification outcome"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "12 request categories; allowed response class per category"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Fail-closed when classifier unavailable",
+        "No autonomous clinical action for high-risk/prohibited categories"
+      ]
+    }
+  ]
+}

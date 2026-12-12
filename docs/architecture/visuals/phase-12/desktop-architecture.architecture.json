@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Desktop Architecture",
+    "subtitle": "Phase 12 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-12/desktop-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Interacts with desktop UI"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Desktop Application Shell",
+      "sublabel": "Owns window, tray, launcher, lifecycle"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Local IPC Client",
+      "sublabel": "Communicates with Mitra Core"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Mitra Core (Phases 02-11)",
+      "sublabel": "Permission gate, model gateway, scheduler, memory"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Windows OS / User Session",
+      "sublabel": "Tray, notifications, file system, network"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Desktop shell consumes core services via IPC"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "No duplication of core services",
+        "Health features isolated until separately authorized"
+      ]
+    }
+  ]
+}

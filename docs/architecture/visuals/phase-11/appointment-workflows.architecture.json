@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Appointment Workflows",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/appointment-workflows.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Enters appointment details"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Appointment Reminder Coordinator",
+      "sublabel": "No silent booking or transmission"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Phase 06 Calendar",
+      "sublabel": "Calendar integration requires explicit consent"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Phase 08 Scheduler",
+      "sublabel": "Durable scheduling; notifications"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records appointment state changes"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "No silent booking or transmission of appointment details"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Calendar access requires explicit user consent",
+        "No provider communication without explicit consent"
+      ]
+    }
+  ]
+}

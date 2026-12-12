@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6961fa2a-0697-4181-be14-7976d8c06739",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\data-model.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\data-model.html",
+  "specification": {
+    "sha256": "e91f50bbc99305db1a57b4ded6aaad7840d68bd066860aba3bfd384a287f33b3",
+    "bytes": 3651
+  },
+  "artifact": {
+    "sha256": "ebf06b51c824dd95703a0360644c9f197b7ec3174cf5928cfb19e22844ec712f",
+    "bytes": 945894
+  }
+}

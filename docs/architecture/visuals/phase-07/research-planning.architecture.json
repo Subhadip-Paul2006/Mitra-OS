@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Research Planning",
+    "subtitle": "Proposed design only; no research planner implemented",
+    "output": "docs/architecture/visuals/phase-07/research-planning.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "submits research question"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Research Planner",
+      "sublabel": "task lifecycle, subquestion decomposition"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Query Generator",
+      "sublabel": "generates search queries"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Search Provider Router",
+      "sublabel": "routes queries to search providers"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Research Supervisor",
+      "sublabel": "budget enforcement, stopping conditions"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "admission control, consent"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "research question + profile" },
+    { "id": "e1", "from": "n1", "to": "n5", "label": "admission check" },
+    { "id": "e2", "from": "n5", "to": "n1", "label": "allow / deny" },
+    { "id": "e3", "from": "n1", "to": "n2", "label": "subquestions → queries" },
+    { "id": "e4", "from": "n2", "to": "n3", "label": "search queries" },
+    { "id": "e5", "from": "n3", "to": "n4", "label": "budget + stopping conditions" },
+    { "id": "e6", "from": "n4", "to": "n1", "label": "iterate or stop" },
+    { "id": "e7", "from": "n1", "to": "n0", "label": "research plan" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/RESEARCH_PLANNING.md",
+        "7 research profiles with budgets and stopping criteria",
+        "Task lifecycle: Admitted → Complete/Partial",
+        "Max depth rule, budget admission decision tree"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Execution budgets bound all research tasks",
+        "No paid inference, no quota evasion",
+        "User consent required for research admission"
+      ]
+    }
+  ]
+}

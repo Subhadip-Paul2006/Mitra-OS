@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "83ff3b4b-8737-476c-9042-94f29e861891",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\provider-ecosystem.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\provider-ecosystem.html",
+  "specification": {
+    "sha256": "9fd4116fbe9cf4c40f77ed9ac67b251cb04488c8ae5bb3a8bfc8d65a5a61e738",
+    "bytes": 3709
+  },
+  "artifact": {
+    "sha256": "480aabcad58c5193a2423635c80076e208cb8296edb4a12bb54d61ed0fd74cd1",
+    "bytes": 950952
+  }
+}

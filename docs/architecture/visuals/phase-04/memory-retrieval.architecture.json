@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Memory Retrieval",
+    "subtitle": "Proposed design only; no retrieval implemented",
+    "output": "docs/architecture/visuals/phase-04/memory-retrieval.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Submits query"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Query understanding",
+      "sublabel": "Parse intent and scope"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Privacy filter",
+      "sublabel": "Hard filter before relevance"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Authorization gate",
+      "sublabel": "Scope-restricted access"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "FTS5 keyword search",
+      "sublabel": "Baseline retrieval mechanism"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Ranking",
+      "sublabel": "Relevance + freshness + reliability"
+    },
+    {
+      "id": "n6",
+      "type": "database",
+      "label": "SQLite store",
+      "sublabel": "Memory records and FTS5 index"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Context assembly",
+      "sublabel": "Token-budgeted context"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "user query"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "parsed query"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "privacy-filtered"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "authorized scope"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n6",
+      "label": "search index"
+    },
+    {
+      "id": "e5",
+      "from": "n6",
+      "to": "n5",
+      "label": "candidate records"
+    },
+    {
+      "id": "e6",
+      "from": "n5",
+      "to": "n7",
+      "label": "ranked results"
+    },
+    {
+      "id": "e7",
+      "from": "n7",
+      "to": "n0",
+      "label": "response with citations"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/MEMORY_RETRIEVAL.md",
+        "Keyword-first (FTS5) baseline retrieval"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Privacy filter before relevance ranking",
+        "Authorization gate before search",
+        "No retrieval from restricted domain without separate approval"
+      ]
+    }
+  ]
+}

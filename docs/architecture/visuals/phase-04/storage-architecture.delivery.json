@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2795dc4a-17d9-4705-b21e-8c2055f1f0e9",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\storage-architecture.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\storage-architecture.html",
+  "specification": {
+    "sha256": "f3edf5391a0f6e8ac7537600ba8a9f94efcf30cce878d205f2ecd7dd8de4e9f7",
+    "bytes": 2661
+  },
+  "artifact": {
+    "sha256": "48ec4da6a02393e8c351ce95a70f150bb5fdb87d9bf01fc6065062e4dbc7d7fb",
+    "bytes": 937099
+  }
+}

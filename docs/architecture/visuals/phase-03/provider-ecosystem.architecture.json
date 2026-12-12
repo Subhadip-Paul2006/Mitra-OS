@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Provider and model ecosystem — proposed map",
+    "subtitle": "Phase 03 design only; all provider claims UNVERIFIED unless marked",
+    "output": "docs/architecture/visuals/phase-03/provider-ecosystem.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "p0",
+      "type": "backend",
+      "label": "Google Gemini",
+      "sublabel": "General model; free tier for some models; UNVERIFIED limits"
+    },
+    {
+      "id": "p1",
+      "type": "backend",
+      "label": "NVIDIA NIM",
+      "sublabel": "Hosted inference; all fields UNVERIFIED"
+    },
+    {
+      "id": "p2",
+      "type": "backend",
+      "label": "OpenRouter",
+      "sublabel": "Model routing; 25+ free models, 50 req/day free cap"
+    },
+    {
+      "id": "p3",
+      "type": "backend",
+      "label": "Groq",
+      "sublabel": "Inference; all fields UNVERIFIED"
+    },
+    {
+      "id": "p4",
+      "type": "backend",
+      "label": "Cerebras",
+      "sublabel": "gpt-oss-120b / qwen-3.8-27b; Free Trial + Pay as You Go"
+    },
+    {
+      "id": "p5",
+      "type": "backend",
+      "label": "Hugging Face",
+      "sublabel": "Model hosting; all fields UNVERIFIED"
+    },
+    {
+      "id": "p6",
+      "type": "backend",
+      "label": "MedGemma endpoint",
+      "sublabel": "MedGemma 2 E4B / 26B MoE; free hosted inference UNVERIFIED"
+    },
+    {
+      "id": "p7",
+      "type": "backend",
+      "label": "Local inference",
+      "sublabel": "Optional CPU inference; no key; offline"
+    },
+    {
+      "id": "m0",
+      "type": "database",
+      "label": "Model capability registry",
+      "sublabel": "Independent of provider registry"
+    },
+    {
+      "id": "r0",
+      "type": "database",
+      "label": "Provider registry",
+      "sublabel": "registry/providers.toml; all PLANNED"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "p0", "to": "m0", "label": "advertises models" },
+    { "id": "e1", "from": "p1", "to": "m0", "label": "advertises models" },
+    { "id": "e2", "from": "p2", "to": "m0", "label": "advertises models" },
+    { "id": "e3", "from": "p3", "to": "m0", "label": "advertises models" },
+    { "id": "e4", "from": "p4", "to": "m0", "label": "advertises models" },
+    { "id": "e5", "from": "p5", "to": "m0", "label": "advertises models" },
+    { "id": "e6", "from": "p6", "to": "m0", "label": "advertises models" },
+    { "id": "e7", "from": "p7", "to": "m0", "label": "advertises models" },
+    { "id": "e8", "from": "r0", "to": "p0", "label": "candidate entry" },
+    { "id": "e9", "from": "r0", "to": "p1", "label": "candidate entry" },
+    { "id": "e10", "from": "r0", "to": "p2", "label": "candidate entry" },
+    { "id": "e11", "from": "r0", "to": "p3", "label": "candidate entry" },
+    { "id": "e12", "from": "r0", "to": "p4", "label": "candidate entry" },
+    { "id": "e13", "from": "r0", "to": "p5", "label": "candidate entry" },
+    { "id": "e14", "from": "r0", "to": "p6", "label": "candidate entry" },
+    { "id": "e15", "from": "r0", "to": "p7", "label": "candidate entry" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed provider/model ecosystem, not implemented",
+        "Free model weights do not imply free hosted inference",
+        "All unverified claims marked explicitly"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Research status",
+      "items": [
+        "Gemini, OpenRouter, Cerebras, MedGemma: PARTIAL",
+        "NVIDIA NIM, Groq, Hugging Face, local: UNVERIFIED",
+        "Research date: 2026-12-10"
+      ]
+    }
+  ]
+}

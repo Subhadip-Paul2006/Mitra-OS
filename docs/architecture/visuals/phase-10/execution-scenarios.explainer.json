@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Execution Scenarios",
+    "subtitle": "28 end-to-end scenarios — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/execution-scenarios.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Owner", "sublabel": "requests" },
+    { "id": "n1", "type": "backend", "label": "Windows Integration Gateway", "sublabel": "entry" },
+    { "id": "n2", "type": "backend", "label": "Permission Gateway", "sublabel": "authorizes" },
+    { "id": "n3", "type": "backend", "label": "Component", "sublabel": "executes" },
+    { "id": "n4", "type": "backend", "label": "Windows API", "sublabel": "system call" },
+    { "id": "n5", "type": "backend", "label": "System Event Router", "sublabel": "publishes" },
+    { "id": "n6", "type": "backend", "label": "Outcome", "sublabel": "COMPLETED/FAILED" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "check" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "permit" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "invoke" },
+    { "id": "e4", "from": "n3", "to": "n5", "label": "event" },
+    { "id": "e5", "from": "n3", "to": "n6", "label": "result" },
+    { "id": "e6", "from": "n5", "to": "n6", "label": "record" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "28 end-to-end scenarios",
+        "UNBENCHMARKED"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Outcomes",
+      "items": [
+        "COMPLETED",
+        "FAILED with reason",
+        "CANCELLED"
+      ]
+    }
+  ]
+}

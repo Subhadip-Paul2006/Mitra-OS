@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Windows System Architecture",
+    "subtitle": "Mitra System — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/windows-system-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Owner", "sublabel": "requests" },
+    { "id": "n1", "type": "backend", "label": "Windows Integration Gateway", "sublabel": "entry point" },
+    { "id": "n2", "type": "backend", "label": "Permission Gateway", "sublabel": "authorizes" },
+    { "id": "n3", "type": "backend", "label": "System Capability Registry", "sublabel": "capabilities" },
+    { "id": "n4", "type": "backend", "label": "Process Manager", "sublabel": "processes" },
+    { "id": "n5", "type": "backend", "label": "Window Manager", "sublabel": "windows" },
+    { "id": "n6", "type": "backend", "label": "File System Adapter", "sublabel": "files" },
+    { "id": "n7", "type": "backend", "label": "Audio Device Adapter", "sublabel": "audio" },
+    { "id": "n8", "type": "backend", "label": "Display Adapter", "sublabel": "displays" },
+    { "id": "n9", "type": "backend", "label": "Power Manager", "sublabel": "power" },
+    { "id": "n10", "type": "backend", "label": "Network Adapter", "sublabel": "network" },
+    { "id": "n11", "type": "backend", "label": "Hardware Monitor", "sublabel": "CPU/RAM/disk" },
+    { "id": "n12", "type": "security", "label": "Security Broker", "sublabel": "UAC/ACL" },
+    { "id": "n13", "type": "backend", "label": "Resource Admission Controller", "sublabel": "budgets" },
+    { "id": "n14", "type": "backend", "label": "System Event Router", "sublabel": "events" },
+    { "id": "n15", "type": "backend", "label": "Audit Manager", "sublabel": "logs" },
+    { "id": "n16", "type": "backend", "label": "Session Lifecycle Manager", "sublabel": "sessions" },
+    { "id": "n17", "type": "backend", "label": "Background Execution Adapter", "sublabel": "tray/startup" },
+    { "id": "n18", "type": "backend", "label": "Notification Adapter", "sublabel": "notifications" },
+    { "id": "n19", "type": "backend", "label": "Hotkey Manager", "sublabel": "hotkeys" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "permit" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "capability" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "process" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "window" },
+    { "id": "e5", "from": "n1", "to": "n6", "label": "file" },
+    { "id": "e6", "from": "n1", "to": "n7", "label": "audio" },
+    { "id": "e7", "from": "n1", "to": "n8", "label": "display" },
+    { "id": "e8", "from": "n1", "to": "n9", "label": "power" },
+    { "id": "e9", "from": "n1", "to": "n10", "label": "network" },
+    { "id": "e10", "from": "n13", "to": "n1", "label": "admit" },
+    { "id": "e11", "from": "n4", "to": "n14", "label": "event" },
+    { "id": "e12", "from": "n6", "to": "n14", "label": "event" },
+    { "id": "e13", "from": "n16", "to": "n14", "label": "event" },
+    { "id": "e14", "from": "n12", "to": "n2", "label": "authorize" },
+    { "id": "e15", "from": "n1", "to": "n15", "label": "audit" },
+    { "id": "e16", "from": "n17", "to": "n16", "label": "lifecycle" },
+    { "id": "e17", "from": "n0", "to": "n18", "label": "notify" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "20 components",
+        "No runtime implemented"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trust boundaries",
+      "items": [
+        "Permission Gateway",
+        "UAC boundary respected",
+        "Workspace isolation"
+      ]
+    }
+  ]
+}

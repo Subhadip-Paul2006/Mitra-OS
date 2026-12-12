@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Memory Taxonomy",
+    "subtitle": "Proposed design only; no memory component implemented",
+    "output": "docs/architecture/visuals/phase-04/memory-taxonomy.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "States preferences, facts, instructions"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Working memory",
+      "sublabel": "Session-scoped, transient"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Short-term memory",
+      "sublabel": "Recent conversation window"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Episodic memory",
+      "sublabel": "Dated events and experiences"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Semantic memory",
+      "sublabel": "General facts and concepts"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Procedural memory",
+      "sublabel": "How-to knowledge and routines"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Prospective memory",
+      "sublabel": "Pending actions and reminders"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Project memory",
+      "sublabel": "Repository context and checkpoints"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Connector memory",
+      "sublabel": "Synchronized application data"
+    },
+    {
+      "id": "n9",
+      "type": "security",
+      "label": "Restricted memory",
+      "sublabel": "Medical and credential data, encrypted domain"
+    },
+    {
+      "id": "n10",
+      "type": "database",
+      "label": "SQLite store",
+      "sublabel": "WAL mode, FTS5, all categories persisted"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "explicit instruction"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "session end promotes"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n3",
+      "label": "consolidate to episodic"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "abstract to semantic"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n5",
+      "label": "encode as procedure"
+    },
+    {
+      "id": "e5",
+      "from": "n0",
+      "to": "n6",
+      "label": "set reminder"
+    },
+    {
+      "id": "e6",
+      "from": "n7",
+      "to": "n10",
+      "label": "project checkpoint"
+    },
+    {
+      "id": "e7",
+      "from": "n8",
+      "to": "n10",
+      "label": "connector sync"
+    },
+    {
+      "id": "e8",
+      "from": "n9",
+      "to": "n10",
+      "label": "restricted domain write"
+    },
+    {
+      "id": "e9",
+      "from": "n1",
+      "to": "n10",
+      "label": "persist"
+    },
+    {
+      "id": "e10",
+      "from": "n2",
+      "to": "n10",
+      "label": "persist"
+    },
+    {
+      "id": "e11",
+      "from": "n3",
+      "to": "n10",
+      "label": "persist"
+    },
+    {
+      "id": "e12",
+      "from": "n4",
+      "to": "n10",
+      "label": "persist"
+    },
+    {
+      "id": "e13",
+      "from": "n5",
+      "to": "n10",
+      "label": "persist"
+    },
+    {
+      "id": "e14",
+      "from": "n6",
+      "to": "n10",
+      "label": "persist"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/MEMORY_TAXONOMY.md",
+        "13 proposed memory categories"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Restricted memory is a separate encrypted domain",
+        "Credentials and medical data never enter general memory",
+        "All persistence requires independent authorization"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8f89420f-796e-44f0-8d25-f01f1dd341cc",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\multilingual-interaction.explainer.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\multilingual-interaction.html",
+  "specification": {
+    "sha256": "28a6d90f35d7b9f538fccdef66b3a11719dadd75f73a6d25f0b7ef7f6b9ec451",
+    "bytes": 5512
+  },
+  "artifact": {
+    "sha256": "b9c267a4994bb120037abbc79d81758044f16e710b877bc94fc0f52cd4ab807a",
+    "bytes": 200534
+  },
+  "explainer": {
+    "preparedSha256": "e2c8aaff0115a046cdd7047467c00fc7c457bba1f3bdd12319e4bd6838dafa64",
+    "dependencies": []
+  }
+}

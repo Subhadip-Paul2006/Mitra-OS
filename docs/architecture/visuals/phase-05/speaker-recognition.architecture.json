@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Speaker Recognition and Security",
+    "subtitle": "Proposed design only; no speaker recognition implemented",
+    "output": "docs/architecture/visuals/phase-05/speaker-recognition.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Enrolls or speaks for verification"
+    },
+    {
+      "id": "n1",
+      "type": "frontend",
+      "label": "Microphone",
+      "sublabel": "Audio capture for enrollment / verification"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Speaker enrollment",
+      "sublabel": "Explicit consent, quality checks"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Speaker verification",
+      "sublabel": "ECAPA-TDNN / embeddings / sherpa-onnx (proposed)"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Voice profile store",
+      "sublabel": "Encrypted, restricted memory domain"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Consent gate",
+      "sublabel": "Explicit consent required for enrollment"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Unknown speaker handling",
+      "sublabel": "Operation-sensitivity based response"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Spoofing threat boundary",
+      "sublabel": "Replay / synthetic voice detection"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Permission gateway",
+      "sublabel": "Speaker recognition never sole authorization"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n5", "label": "explicit consent" },
+    { "id": "e1", "from": "n5", "to": "n2", "label": "consent granted" },
+    { "id": "e2", "from": "n2", "to": "n1", "label": "capture samples" },
+    { "id": "e3", "from": "n1", "to": "n2", "label": "audio samples" },
+    { "id": "e4", "from": "n2", "to": "n4", "label": "encrypted profile" },
+    { "id": "e5", "from": "n0", "to": "n1", "label": "speaks for verification" },
+    { "id": "e6", "from": "n1", "to": "n3", "label": "audio input" },
+    { "id": "e7", "from": "n4", "to": "n3", "label": "enrolled profile" },
+    { "id": "e8", "from": "n3", "to": "n6", "label": "verification result" },
+    { "id": "e9", "from": "n7", "to": "n3", "label": "spoofing check" },
+    { "id": "e10", "from": "n6", "to": "n8", "label": "authorization request" },
+    { "id": "e11", "from": "n8", "to": "n6", "label": "authorized / denied" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not implemented",
+        "Source: docs/architecture/voice/SPEAKER_RECOGNITION.md",
+        "Speaker recognition is advisory, not authentication"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Explicit consent required for enrollment",
+        "Voice profiles encrypted in restricted memory",
+        "Profile revocation and deletion supported",
+        "Never sole factor for authorization"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Privacy and Permissions",
+    "subtitle": "Phase 12 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-12/privacy-permissions.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Approves, denies, revokes permissions"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Privacy and Permission Center",
+      "sublabel": "Centralized permission management"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Permission Categories",
+      "sublabel": "Mic, camera, files, connectors, cloud, coding, etc."
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Phase 02 Permission Gate",
+      "sublabel": "Authoritative permission engine"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Audit History",
+      "sublabel": "Requests, approvals, denials, revocations"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n4",
+      "to": "n1",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed permission center, not implemented",
+        "All permissions revocable"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Reuses existing policy engines",
+        "Audit history for all permission events"
+      ]
+    }
+  ]
+}

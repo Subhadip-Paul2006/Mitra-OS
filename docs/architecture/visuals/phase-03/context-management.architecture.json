@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Context management — proposed assembly pipeline",
+    "subtitle": "Phase 03 design only; six context layers within token budgets",
+    "output": "docs/architecture/visuals/phase-03/context-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "c0",
+      "type": "external",
+      "label": "Request",
+      "sublabel": "Current user request"
+    },
+    {
+      "id": "c1",
+      "type": "backend",
+      "label": "Layer 0: mandatory instructions",
+      "sublabel": "Safety policies; never removed in compression"
+    },
+    {
+      "id": "c2",
+      "type": "backend",
+      "label": "Layer 1: task context",
+      "sublabel": "Current request and constraints"
+    },
+    {
+      "id": "c3",
+      "type": "backend",
+      "label": "Layer 2: conversation context",
+      "sublabel": "Recent relevant history"
+    },
+    {
+      "id": "c4",
+      "type": "backend",
+      "label": "Layer 3: retrieved context",
+      "sublabel": "Memories, documents, repository, connector results"
+    },
+    {
+      "id": "c5",
+      "type": "backend",
+      "label": "Layer 4: specialized context",
+      "sublabel": "Task policies, tools, domain instructions"
+    },
+    {
+      "id": "c6",
+      "type": "backend",
+      "label": "Layer 5: extended reasoning context",
+      "sublabel": "Loaded only when required"
+    },
+    {
+      "id": "c7",
+      "type": "backend",
+      "label": "Budget + compression",
+      "sublabel": "Token estimation, truncation, summarization, dedup"
+    },
+    {
+      "id": "c8",
+      "type": "backend",
+      "label": "Prepared context",
+      "sublabel": "Within provider context window"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "c0", "to": "c1", "label": "add" },
+    { "id": "e1", "from": "c1", "to": "c2", "label": "add" },
+    { "id": "e2", "from": "c2", "to": "c3", "label": "add" },
+    { "id": "e3", "from": "c3", "to": "c4", "label": "add" },
+    { "id": "e4", "from": "c4", "to": "c5", "label": "add" },
+    { "id": "e5", "from": "c5", "to": "c6", "label": "add if required" },
+    { "id": "e6", "from": "c6", "to": "c7", "label": "check budget" },
+    { "id": "e7", "from": "c7", "to": "c8", "label": "compress / truncate" },
+    { "id": "e8", "from": "c1", "to": "c7", "label": "Layer 0 preserved" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed context engine, not implemented",
+        "Summaries not exact replacements for source evidence"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Invariants",
+      "items": [
+        "Layer 0 safety instructions never removed",
+        "Sensitive-data filtering per classification",
+        "Preserve user constraints and unresolved decisions"
+      ]
+    }
+  ]
+}

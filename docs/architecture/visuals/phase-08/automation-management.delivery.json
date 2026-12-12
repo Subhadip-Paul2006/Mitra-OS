@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "79577420-8451-4a06-8058-16da9b66dbf2",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\automation-management.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\automation-management.html",
+  "specification": {
+    "sha256": "76c02b4af2cddf610bfcaf292366c70fba9a90732b8fba351cf012bc9a9e92a5",
+    "bytes": 3271
+  },
+  "artifact": {
+    "sha256": "f7a9c94d40fcb03fb4ef3c93a5caeb9a843cad0b447410c14d9516fefef0a9ef",
+    "bytes": 943419
+  }
+}

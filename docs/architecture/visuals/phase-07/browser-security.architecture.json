@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Browser Security",
+    "subtitle": "Proposed design only; no security runtime implemented",
+    "output": "docs/architecture/visuals/phase-07/browser-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Web Page",
+      "sublabel": "untrusted content"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Content Sanitizer",
+      "sublabel": "prompt injection protection"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Browser Automation Adapter",
+      "sublabel": "navigation control"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "URL Allowlist/Denylist",
+      "sublabel": "domain restrictions"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "SSRF Protection",
+      "sublabel": "block private IP ranges"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "DNS Rebinding Guard",
+      "sublabel": "re-validate after redirects"
+    },
+    {
+      "id": "n6",
+      "type": "security",
+      "label": "Download Quarantine",
+      "sublabel": "scan before user approval"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "user approval for actions"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n2", "label": "page content (untrusted)" },
+    { "id": "e1", "from": "n2", "to": "n1", "label": "sanitize before AI prompt" },
+    { "id": "e2", "from": "n1", "to": "n2", "label": "block injected instruction" },
+    { "id": "e3", "from": "n2", "to": "n3", "label": "domain check" },
+    { "id": "e4", "from": "n2", "to": "n4", "label": "SSRF check" },
+    { "id": "e5", "from": "n2", "to": "n5", "label": "rebinding check" },
+    { "id": "e6", "from": "n0", "to": "n6", "label": "download quarantine" },
+    { "id": "e7", "from": "n6", "to": "n7", "label": "user approval required" },
+    { "id": "e8", "from": "n2", "to": "n7", "label": "action authorization" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/BROWSER_SECURITY.md",
+        "18-threat control matrix",
+        "Trust boundary flowchart",
+        "Deterministic security controls"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Page content treated as untrusted",
+        "SSRF: block local/private IP ranges",
+        "DNS rebinding: re-validate IP after redirects",
+        "Downloads quarantined, user approval before opening"
+      ]
+    }
+  ]
+}

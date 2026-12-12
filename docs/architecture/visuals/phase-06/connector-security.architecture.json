@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Connector Security Architecture",
+    "subtitle": "Proposed design only; no security controls implemented",
+    "output": "docs/architecture/visuals/phase-06/connector-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "External systems",
+      "sublabel": "providers, MCP servers, web pages"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "authorizes every external action"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Credential Broker",
+      "sublabel": "secure token storage and delivery"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Adapter Layer",
+      "sublabel": "native, REST, MCP, browser"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Audit Log",
+      "sublabel": "lifecycle, auth, sync, errors"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Mitra Core",
+      "sublabel": "isolated from connector failures"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n3", "label": "untrusted data / results" },
+    { "id": "e1", "from": "n3", "to": "n1", "label": "action request" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "allow / deny" },
+    { "id": "e3", "from": "n3", "to": "n2", "label": "token on demand" },
+    { "id": "e4", "from": "n2", "to": "n0", "label": "token to provider" },
+    { "id": "e5", "from": "n3", "to": "n4", "label": "audit event" },
+    { "id": "e6", "from": "n5", "to": "n1", "label": "isolated boundary" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/connectors/CONNECTOR_SECURITY.md",
+        "Connector threat model and controls"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Third-party MCP servers treated as untrusted",
+        "Credentials never in logs or AI prompts",
+        "Revocation stops future authorized access",
+        "Connector failures cannot crash Mitra Core"
+      ]
+    }
+  ]
+}

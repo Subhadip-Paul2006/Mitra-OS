@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "aa114713-abfc-4b90-a0d7-8124619e989e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\speech-generation.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\speech-generation.html",
+  "specification": {
+    "sha256": "f6b1139402aa133c94ef7f93e5929897a559f9255252c084956f46ff120e583e",
+    "bytes": 3081
+  },
+  "artifact": {
+    "sha256": "713889b2d26cc313e649bb2c1e09bc0493a8b58c03597ac193a0178580af2d83",
+    "bytes": 944445
+  }
+}

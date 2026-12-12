@@ -1,6 +1,22 @@
-//! Phase 01 foundation metadata. Runtime services begin in Phase 02.
+//! Phase 01 foundation metadata plus Stage 1A prototype runtime services.
+//!
+//! Stage 1A implements a limited, independently testable Core foundation
+//! (task lifecycle, permission policy, cancellation, configuration, errors,
+//! logging) without authorizing the full Phase 02 runtime. `PHASE` remains 1
+//! because no Phase 02 runtime service is activated by this workspace.
 
-/// The architectural phase implemented by this workspace.
+pub mod cancellation;
+pub mod config;
+pub mod error;
+pub mod execution;
+pub mod lifecycle;
+pub mod logging;
+pub mod permission;
+pub mod persistence;
+pub mod recovery;
+
+pub use error::{MitraError, MitraResult};
+
 pub const PHASE: u8 = 1;
 
 /// Human-readable foundation status; does not imply runtime readiness.

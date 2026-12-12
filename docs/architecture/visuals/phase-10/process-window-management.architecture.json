@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Process/Window Management",
+    "subtitle": "Process Manager and Window Manager — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/process-window-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Owner", "sublabel": "requests" },
+    { "id": "n1", "type": "backend", "label": "Permission Gateway", "sublabel": "authorizes" },
+    { "id": "n2", "type": "backend", "label": "Process Manager", "sublabel": "discover/launch/terminate" },
+    { "id": "n3", "type": "backend", "label": "Window Manager", "sublabel": "discover/focus/inspect" },
+    { "id": "n4", "type": "backend", "label": "Command Allowlist", "sublabel": "validates" },
+    { "id": "n5", "type": "backend", "label": "Windows API", "sublabel": "CreateProcess/EnumWindows" },
+    { "id": "n6", "type": "security", "label": "UIPI Boundary", "sublabel": "integrity levels" },
+    { "id": "n7", "type": "backend", "label": "System Event Router", "sublabel": "events" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "request" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "permit" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "permit" },
+    { "id": "e3", "from": "n2", "to": "n4", "label": "check" },
+    { "id": "e4", "from": "n2", "to": "n5", "label": "launch" },
+    { "id": "e5", "from": "n3", "to": "n5", "label": "enumerate" },
+    { "id": "e6", "from": "n3", "to": "n6", "label": "respect" },
+    { "id": "e7", "from": "n2", "to": "n7", "label": "event" },
+    { "id": "e8", "from": "n3", "to": "n7", "label": "event" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "Allowlisted commands",
+        "UIPI respected"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Boundaries",
+      "items": [
+        "No secure desktop access",
+        "Focus change approved",
+        "No arbitrary execution"
+      ]
+    }
+  ]
+}

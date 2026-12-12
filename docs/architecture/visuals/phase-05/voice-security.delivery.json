@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7c813c42-967c-459c-bdc1-01b30326494d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\voice-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-05\\voice-security.html",
+  "specification": {
+    "sha256": "e4ff91672563225e0e91a0bfa904b9fa1df647082f2884299529bf96cd420a90",
+    "bytes": 3138
+  },
+  "artifact": {
+    "sha256": "1ceb33f9f1370e89cf5497f2aaab7a1e026b2fefed13068da100859ada20e5be",
+    "bytes": 945100
+  }
+}

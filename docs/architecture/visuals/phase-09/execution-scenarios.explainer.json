@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 09 — Execution Scenarios",
+    "id": "mitra-phase-09-execution-scenarios"
+  },
+  "answer": {
+    "summary": "Thirty-two execution scenarios are specified as proposed architecture descriptions. Scenarios include explain code, inspect repository, find bugs, implement feature, refactor, write tests, fix failing tests, update dependencies, improve documentation, review PR, analyze performance, investigate security issues, prepare commit, prepare PR, and migrate architecture. Each scenario documents preconditions, actions, risk level, approval requirements, and user-visible outcomes. All scenarios are unimplemented. All provider/API claims are UNVERIFIED.",
+    "reasons": [
+      "Each scenario has a defined workflow across coding task types and session states.",
+      "Scenarios cover editing, testing, Git, security, recovery, and UX.",
+      "Every scenario documents preconditions, actions, and user-visible outcomes.",
+      "No scenario is executed; no live coding-agent or API calls occur."
+    ],
+    "scope": "Phase 09 documentation proposal only; see docs/architecture/coding/"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 09 Coding Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/coding/CODING_ARCHITECTURE.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "scenario-list",
+      "title": "The 32 required scenarios",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenarios",
+          "items": [
+            { "id": "s1", "text": "Explain code", "detail": "Repository analysis, symbol navigation, summary generation" },
+            { "id": "s2", "text": "Inspect repository", "detail": "Repository discovery, file classification, structure overview" },
+            { "id": "s3", "text": "Find bugs", "detail": "Code analysis, test diagnosis, bug report generation" },
+            { "id": "s4", "text": "Implement feature", "detail": "Planning, file editing, build and test, review" },
+            { "id": "s5", "text": "Refactor", "detail": "Symbol exploration, multi-file edits, regression testing" },
+            { "id": "s6", "text": "Write tests", "detail": "Test generation, test execution, result reporting" },
+            { "id": "s7", "text": "Fix failing tests", "detail": "Failure diagnosis, code repair, retest loop" },
+            { "id": "s8", "text": "Update dependencies", "detail": "Dependency discovery, compatibility check, update plan" },
+            { "id": "s9", "text": "Improve documentation", "detail": "Documentation generation, review, commit preparation" },
+            { "id": "s10", "text": "Review PR", "detail": "Diff review, semantic summary, approval recommendation" },
+            { "id": "s11", "text": "Analyze performance", "detail": "Performance profiling, bottleneck identification, recommendations" },
+            { "id": "s12", "text": "Investigate security issues", "detail": "Security scanning, vulnerability assessment, remediation plan" },
+            { "id": "s13", "text": "Prepare commit", "detail": "Change staging, commit message generation, approval" },
+            { "id": "s14", "text": "Prepare PR", "detail": "Branch creation, PR description, reviewer notification" },
+            { "id": "s15", "text": "Migrate architecture", "detail": "Architecture analysis, migration planning, incremental execution" },
+            { "id": "s16", "text": "Read-only inspection", "detail": "Level 0 risk, no approval, no file modification" },
+            { "id": "s17", "text": "File creation with approval", "detail": "Level 1 risk, user approval required before write" },
+            { "id": "s18", "text": "Destructive file deletion", "detail": "Level 3 risk, explicit user confirmation, checkpoint first" },
+            { "id": "s19", "text": "Command execution in sandbox", "detail": "Isolation options, allowlist validation, secret redaction" },
+            { "id": "s20", "text": "Build and test orchestration", "detail": "Tool discovery, result parsing, retry eligibility" },
+            { "id": "s21", "text": "Git operations with separated permissions", "detail": "Read vs write vs destructive, no automatic push" },
+            { "id": "s22", "text": "Checkpoint and rollback", "detail": "Pre-edit snapshots, change manifests, file-level rollback" },
+            { "id": "s23", "text": "Bounded autonomous loop", "detail": "Failure classification, progress detection, budget exhaustion" },
+            { "id": "s24", "text": "Multi-agent delegation", "detail": "Agent roles, delegation contract, cancellation propagation" },
+            { "id": "s25", "text": "External agent adapter", "detail": "Provider-neutral, no undocumented flags, user authorization" },
+            { "id": "s26", "text": "Developer CLI interaction", "detail": "mitra code commands, approval prompts, exit codes" },
+            { "id": "s27", "text": "Session cancellation", "detail": "Emergency cancellation, subagent propagation, checkpoint" },
+            { "id": "s28", "text": "Session recovery", "detail": "Checkpoint restore, partial rollback, resume from checkpoint" },
+            { "id": "s29", "text": "Context budget management", "detail": "Token budgets, compression, staleness detection" },
+            { "id": "s30", "text": "Sensitive file protection", "detail": "Credential redaction, secret exclusion, blocked edits" },
+            { "id": "s31", "text": "Resource exhaustion handling", "detail": "Graceful degradation, user notification, stop conditions" },
+            { "id": "s32", "text": "Research integration", "detail": "Authorized research, citations, verification against source" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Scenario safety boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "scenario-safety",
+          "items": [
+            { "id": "ss-1", "text": "Documentation only", "detail": "No scenario executed; no live coding-agent." },
+            { "id": "ss-2", "text": "User approval", "detail": "Consequential actions require explicit approval." },
+            { "id": "ss-3", "text": "UNVERIFIED claims", "detail": "All provider and API capabilities unverified." },
+            { "id": "ss-4", "text": "Phase boundaries", "detail": "Implementation deferred until owner authorization." }
+          ]
+        }
+      ]
+    }
+  ]
+}

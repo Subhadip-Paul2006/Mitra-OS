@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Resource-Aware UI",
+    "subtitle": "Phase 12 design only; all budgets UNBENCHMARKED",
+    "output": "docs/architecture/visuals/phase-12/resource-aware-ui.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Device",
+      "sublabel": "4 GB / 8 GB / 16 GB+ RAM"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "4 GB — Ultra Lite",
+      "sublabel": "Minimal UI, lazy loading, bounded WebView"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "8 GB — Balanced",
+      "sublabel": "Moderate caching, concurrent panels"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "16 GB+ — Performance",
+      "sublabel": "Larger caches, concurrent workflows"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Future Benchmarks",
+      "sublabel": "Cold/warm startup, idle RAM, responsiveness"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n0",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n2",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n3",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed resource profiles, not benchmarked",
+        "No large local model on 4 GB claim"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "All budgets UNBENCHMARKED",
+        "Target-device validation required"
+      ]
+    }
+  ]
+}

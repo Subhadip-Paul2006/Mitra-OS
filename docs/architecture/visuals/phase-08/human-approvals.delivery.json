@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0387df3b-1782-4d7e-a36e-06303790e21d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\human-approvals.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-08\\human-approvals.html",
+  "specification": {
+    "sha256": "e80a097c33994c1ca04323c1c3037f624720d8dfe1a2c348a47069e6c3e6c3cc",
+    "bytes": 2474
+  },
+  "artifact": {
+    "sha256": "64fb12f58e567dd6c81af9515db84dd8c1d0beacefdae96d5cf3025a699563b7",
+    "bytes": 934117
+  }
+}

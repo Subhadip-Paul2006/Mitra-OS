@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "03652634-94e7-4353-8ee3-615dc3fde1c0",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\long-running-research.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\long-running-research.html",
+  "specification": {
+    "sha256": "35a924738d200c1fc93d2981033d4d0a5b8def70747dcd9f7e62b75aca451566",
+    "bytes": 2311
+  },
+  "artifact": {
+    "sha256": "48394d3cd144c1acfd5570bcb8ed554c7c497e8303dae487def075294b5d215e",
+    "bytes": 934060
+  }
+}

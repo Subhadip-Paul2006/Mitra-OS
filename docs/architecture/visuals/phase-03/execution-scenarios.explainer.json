@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra Phase 03 end-to-end execution scenarios",
+    "id": "mitra-phase-03-scenarios"
+  },
+  "answer": {
+    "summary": "Twelve proposed execution scenarios (A–L) show how the intelligence architecture behaves; none is implemented or tested against runtime behavior.",
+    "reasons": [
+      "Deterministic tasks bypass AI entirely (Scenario A).",
+      "Quota exhaustion degrades without paid fallback (Scenarios E–F).",
+      "Provider failure mid-stream discards partial output and fails over (Scenario G).",
+      "Medical requests use dedicated privacy and safety boundaries (Scenario H)."
+    ],
+    "scope": "Phase 03 documentation proposal only; scenarios A–L documented in docs/architecture/intelligence/EXECUTION_SCENARIOS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 03 AI Intelligence Architecture — Execution Scenarios",
+      "url": "https://mitra-os.example.com/docs/architecture/intelligence/EXECUTION_SCENARIOS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "deterministic",
+      "title": "No-AI and degradation paths",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "det-steps",
+          "items": [
+            {
+              "id": "scenario-a",
+              "text": "A — Deterministic command (open Notepad)",
+              "detail": "Intent classification matches registered command; no AI inference; permission gate authorizes launch."
+            },
+            {
+              "id": "scenario-f",
+              "text": "F — All free providers unavailable",
+              "detail": "Deterministic → local inference → reduced-complexity → defer → unavailable; never paid fallback."
+            },
+            {
+              "id": "scenario-i",
+              "text": "I — Low-memory 4 GB device",
+              "detail": "Resource manager blocks unsuitable local model loading; deterministic execution is the fallback."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-paths",
+      "title": "AI inference and failure paths",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "ai-steps",
+          "items": [
+            {
+              "id": "scenario-b",
+              "text": "B — Simple conversation",
+              "detail": "Lightweight eligible free-tier model handles the question within bounded context."
+            },
+            {
+              "id": "scenario-e",
+              "text": "E — Gemini quota exhausted",
+              "detail": "Router evaluates other legitimate eligible free-tier providers; no paid switch."
+            },
+            {
+              "id": "scenario-g",
+              "text": "G — Provider fails during streaming",
+              "detail": "Partial output discarded; failover to next eligible provider within deadline."
+            },
+            {
+              "id": "scenario-k",
+              "text": "K — Malicious model-generated tool request",
+              "detail": "Independent permission gateway denies unauthorized execution; audit denial redacted."
+            },
+            {
+              "id": "scenario-l",
+              "text": "L — User cancels inference",
+              "detail": "Cancellation propagates through gateway, provider adapter, and in-flight call; quota released."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety and privacy boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "safety-steps",
+          "items": [
+            {
+              "id": "scenario-h",
+              "text": "H — Sensitive medical request",
+              "detail": "Dedicated privacy filtering + medical safety validation; MedGemma-compatible model; no unapproved providers."
+            },
+            {
+              "id": "scenario-j",
+              "text": "J — Repeated identical request",
+              "detail": "Cache determines safe reuse; no cross-user cache reuse; sensitive/freshness-critical bypass."
+            },
+            {
+              "id": "scenario-c",
+              "text": "C — Complex coding task",
+              "detail": "Coding-capable model with bounded repository context; tool-call validation and permission gate."
+            },
+            {
+              "id": "scenario-d",
+              "text": "D — Multi-source research",
+              "detail": "Planning, evidence synthesis, citation validation against retrieved sources."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

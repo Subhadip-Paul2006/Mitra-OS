@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 06 — Cross-Application Automation Explainer",
+    "id": "mitra-phase-06-cross-application-automation"
+  },
+  "answer": {
+    "summary": "Connector events integrate with Mitra Tasks so a trigger in one application can propose a reminder or task in another. Every cross-application action requires a user-approved rule; no unrestricted autonomous workflows are permitted. Detailed proactive automation remains Phase 08.",
+    "reasons": [
+      "Connector events carry identity, type, payload, and permission checks.",
+      "Events pass through the Permission Gateway before triggering any action.",
+      "User-approved rules gate cross-application workflows such as Slack-to-task.",
+      "Deduplication by event ID prevents duplicate reminders and tasks."
+    ],
+    "scope": "Phase 06 documentation proposal only; see docs/architecture/connectors/CONNECTOR_EVENTS.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 06 Connector Architecture — Connector Events and Automation",
+      "url": "https://mitra-os.example.com/docs/architecture/connectors/CONNECTOR_EVENTS.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "event-contract",
+      "title": "Connector event contract fields",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "event-fields",
+          "items": [
+            {
+              "id": "ef-1",
+              "text": "event_id",
+              "detail": "Globally unique event identity."
+            },
+            {
+              "id": "ef-2",
+              "text": "source",
+              "detail": "Connector that emitted the event."
+            },
+            {
+              "id": "ef-3",
+              "text": "type",
+              "detail": "Event type such as calendar.event.created."
+            },
+            {
+              "id": "ef-4",
+              "text": "permission_checks",
+              "detail": "Permissions required to act on the event."
+            },
+            {
+              "id": "ef-5",
+              "text": "deduplication_key",
+              "detail": "Key for deduplication, typically event_id."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-examples",
+      "title": "Connector-to-task examples",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "examples",
+          "items": [
+            {
+              "id": "ex-1",
+              "text": "New calendar event",
+              "detail": "Proposes a local reminder (user confirms)."
+            },
+            {
+              "id": "ex-2",
+              "text": "GitHub issue assigned",
+              "detail": "Triggers a notification (user-approved)."
+            },
+            {
+              "id": "ex-3",
+              "text": "Slack message match",
+              "detail": "Creates a task from user-approved rule."
+            },
+            {
+              "id": "ex-4",
+              "text": "Note with deadline",
+              "detail": "Proposes a reminder on explicit confirmation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Automation safety boundaries",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "safety-steps",
+          "items": [
+            {
+              "id": "sa-1",
+              "text": "User-approved rules only",
+              "detail": "No autonomous cross-application actions."
+            },
+            {
+              "id": "sa-2",
+              "text": "Permission-checked events",
+              "detail": "Write actions require explicit approval."
+            },
+            {
+              "id": "sa-3",
+              "text": "Quiet hours respected",
+              "detail": "Urgent notifications may break quiet hours with consent."
+            },
+            {
+              "id": "sa-4",
+              "text": "Phase 08 deferral",
+              "detail": "Proactive automation architecture remains Phase 08."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 04 — Restricted Medical Memory",
+    "subtitle": "Proposed design only; no restricted domain implemented",
+    "output": "docs/architecture/visuals/phase-04/restricted-memory.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Requests medical information"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Authorization gate",
+      "sublabel": "Separate authorization for restricted domain"
+    },
+    {
+      "id": "n2",
+      "type": "security",
+      "label": "Restricted encrypted store",
+      "sublabel": "DPAPI candidate, isolated from general"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Access audit (redacted)",
+      "sublabel": "Every access logged, redacted"
+    },
+    {
+      "id": "n4",
+      "type": "external",
+      "label": "Free AI providers",
+      "sublabel": "Never receive restricted data"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "request medical fact"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "authorized retrieval"
+    },
+    {
+      "id": "e2",
+      "from": "n2",
+      "to": "n1",
+      "label": "restricted record"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n3",
+      "label": "log access redacted"
+    },
+    {
+      "id": "e4",
+      "from": "n1",
+      "to": "n0",
+      "label": "information only, no diagnosis"
+    },
+    {
+      "id": "e5",
+      "from": "n2",
+      "to": "n4",
+      "label": "blocked: never transmitted"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/memory/RESTRICTED_MEMORY.md",
+        "Separate encrypted domain for medical and credential data"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Separate authorization required for access",
+        "Every access audited (redacted)",
+        "No autonomous diagnosis or prescribing",
+        "Never sent to free AI providers"
+      ]
+    }
+  ]
+}

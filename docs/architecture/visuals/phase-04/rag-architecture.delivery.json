@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d6ae0a39-307b-498d-b0a2-685427159902",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\rag-architecture.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\rag-architecture.html",
+  "specification": {
+    "sha256": "fc812be1b965a926136bcbcf43ba926f262634f252b2b4101c14b8a1dc898593",
+    "bytes": 3911
+  },
+  "artifact": {
+    "sha256": "08f56f5483d396d4061b01a961323f0214db806fe69828f10de89c1bfebaaf77",
+    "bytes": 948552
+  }
+}

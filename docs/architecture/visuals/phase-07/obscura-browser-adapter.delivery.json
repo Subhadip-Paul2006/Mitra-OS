@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f9bc35e6-c587-4696-b94c-13f298237295",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\obscura-browser-adapter.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-07\\obscura-browser-adapter.html",
+  "specification": {
+    "sha256": "cc4e01761da9cd51f7628f0ceca0527a62e6bab75e84511fb4be4253d6e15aea",
+    "bytes": 2503
+  },
+  "artifact": {
+    "sha256": "69353eb5dc6120041d194066c7cee95876a29f846201a53ad338c50e90b121b9",
+    "bytes": 934942
+  }
+}

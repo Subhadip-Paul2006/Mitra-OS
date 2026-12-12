@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra AI intelligence gateway — proposed architecture",
+    "subtitle": "Phase 03 design only; no gateway component implemented",
+    "output": "docs/architecture/visuals/phase-03/intelligence-gateway.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Submits bounded intent"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "AiGateway",
+      "sublabel": "Normalizes, classifies, routes, orchestrates inference"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "ModelRouter",
+      "sublabel": "Hard filters + scoring + deterministic tie-break"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Independent effect authorization"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "CredentialStore",
+      "sublabel": "Opaque credential references; DPAPI candidate"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "QuotaManager",
+      "sublabel": "Reserve, release, account free-tier quota"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "ContextManager",
+      "sublabel": "Assembles context layers 0-5 within budgets"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "AiProvider (adapters)",
+      "sublabel": "Gemini, OpenRouter, Cerebras, NVIDIA NIM, Groq, HF, MedGemma, local"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "ResponseValidator",
+      "sublabel": "Schema, type, required-field, size validation"
+    },
+    {
+      "id": "n9",
+      "type": "database",
+      "label": "Usage accounting",
+      "sublabel": "Measured vs estimated metrics"
+    },
+    {
+      "id": "n10",
+      "type": "backend",
+      "label": "InferenceSupervisor",
+      "sublabel": "Cancellation, retries, circuit breaker"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "bounded intent"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "model + provider selection"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "consequential action authorization"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "credential selection"
+    },
+    {
+      "id": "e4",
+      "from": "n1",
+      "to": "n5",
+      "label": "quota admission"
+    },
+    {
+      "id": "e5",
+      "from": "n1",
+      "to": "n6",
+      "label": "context preparation"
+    },
+    {
+      "id": "e6",
+      "from": "n1",
+      "to": "n7",
+      "label": "inference execution"
+    },
+    {
+      "id": "e7",
+      "from": "n7",
+      "to": "n8",
+      "label": "response normalization + validation"
+    },
+    {
+      "id": "e8",
+      "from": "n8",
+      "to": "n1",
+      "label": "validated response"
+    },
+    {
+      "id": "e9",
+      "from": "n1",
+      "to": "n9",
+      "label": "usage accounting"
+    },
+    {
+      "id": "e10",
+      "from": "n1",
+      "to": "n10",
+      "label": "retry / failover / cancel"
+    },
+    {
+      "id": "e11",
+      "from": "n3",
+      "to": "n7",
+      "label": "tool-call authorization"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/intelligence/INTELLIGENCE_GATEWAY.md",
+        "AI inference optional; deterministic-first execution"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Model responses treated as untrusted data",
+        "Model cannot authorize its own actions",
+        "Fail closed when free-tier eligibility cannot be established"
+      ]
+    }
+  ]
+}

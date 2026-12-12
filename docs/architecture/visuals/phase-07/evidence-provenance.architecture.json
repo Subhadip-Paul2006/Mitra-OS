@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Evidence and Provenance",
+    "subtitle": "Proposed design only; no evidence store implemented",
+    "output": "docs/architecture/visuals/phase-07/evidence-provenance.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Source",
+      "sublabel": "retrieved web page or document"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Source Registry",
+      "sublabel": "17 field registry, lifecycle"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Claim Extractor",
+      "sublabel": "extracts claims from sources"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Evidence Store",
+      "sublabel": "claims, evidence items, sources"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Evidence Validator",
+      "sublabel": "claim validation state machine"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Contradiction Analyzer",
+      "sublabel": "8 contradiction categories"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "register source + provenance" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "source content" },
+    { "id": "e2", "from": "n2", "to": "n3", "label": "extracted claims" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "validate claims" },
+    { "id": "e4", "from": "n4", "to": "n5", "label": "contradiction detection" },
+    { "id": "e5", "from": "n5", "to": "n3", "label": "contradiction records" },
+    { "id": "e6", "from": "n3", "to": "n0", "label": "evidence with source" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/EVIDENCE_MODEL.md and SOURCE_PROVENANCE.md",
+        "17 field source registry, publication vs retrieval date",
+        "Claim → Evidence Item → Source model",
+        "Supporting / contradicting / uncertain relationships"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Citations only from retrieved sources",
+        "No invented URLs or quotations",
+        "Confidence rationale, not calibrated probability",
+        "Access restrictions recorded per source"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 10 — Resource Admission",
+    "subtitle": "Resource Admission Controller — proposed design only",
+    "output": "docs/architecture/visuals/phase-10/resource-admission.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    { "id": "n0", "type": "external", "label": "Operation", "sublabel": "requested" },
+    { "id": "n1", "type": "backend", "label": "Resource Admission Controller", "sublabel": "admit/reject" },
+    { "id": "n2", "type": "backend", "label": "CPU Budget", "sublabel": "per profile" },
+    { "id": "n3", "type": "backend", "label": "RAM Budget", "sublabel": "per profile" },
+    { "id": "n4", "type": "backend", "label": "Disk Budget", "sublabel": "per profile" },
+    { "id": "n5", "type": "backend", "label": "Network Budget", "sublabel": "per profile" },
+    { "id": "n6", "type": "backend", "label": "Throttle/Queue", "sublabel": "defer" },
+    { "id": "n7", "type": "backend", "label": "Mitra System", "sublabel": "executor" }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "admit" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "check" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "check" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "check" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "check" },
+    { "id": "e5", "from": "n1", "to": "n6", "label": "defer" },
+    { "id": "e6", "from": "n1", "to": "n7", "label": "execute" },
+    { "id": "e7", "from": "n6", "to": "n7", "label": "resume" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed design only",
+        "CPU/RAM/disk/network budgets",
+        "Throttle/queue/reject"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Behavior",
+      "items": [
+        "Battery-aware execution",
+        "No automatic purchase",
+        "UNBENCHMARKED budgets"
+      ]
+    }
+  ]
+}

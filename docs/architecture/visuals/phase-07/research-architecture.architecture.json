@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Research Architecture",
+    "subtitle": "Proposed design only; no research runtime implemented",
+    "output": "docs/architecture/visuals/phase-07/research-architecture.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "submits research question, approves actions"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Research Gateway",
+      "sublabel": "task admission, lifecycle"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Research Planner",
+      "sublabel": "decomposes questions into subquestions"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Search Provider Router",
+      "sublabel": "routes queries to providers"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Native HTTP Fetcher",
+      "sublabel": "bounded HTTP retrieval"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Obscura Adapter UNVERIFIED",
+      "sublabel": "provider-neutral fallback, ambiguous identity"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Browser Session Manager",
+      "sublabel": "isolated browser sessions, consent"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Content Extractor",
+      "sublabel": "extracts text, provenance, OCR fallback"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Source Registry",
+      "sublabel": "provenance, lifecycle, deduplication"
+    },
+    {
+      "id": "n9",
+      "type": "backend",
+      "label": "Evidence Store",
+      "sublabel": "claims, evidence items, validation"
+    },
+    {
+      "id": "n10",
+      "type": "security",
+      "label": "Citation Manager",
+      "sublabel": "citation creation and verification"
+    },
+    {
+      "id": "n11",
+      "type": "backend",
+      "label": "Report Generator",
+      "sublabel": "exports reports with citations"
+    },
+    {
+      "id": "n12",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "authorizes consequential actions"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "research request" },
+    { "id": "e1", "from": "n1", "to": "n12", "label": "authorize research" },
+    { "id": "e2", "from": "n1", "to": "n2", "label": "plan task" },
+    { "id": "e2b", "from": "n2", "to": "n3", "label": "search queries" },
+    { "id": "e3", "from": "n3", "to": "n4", "label": "HTTP-first retrieval" },
+    { "id": "e4", "from": "n3", "to": "n5", "label": "Obscura fallback UNVERIFIED" },
+    { "id": "e5", "from": "n3", "to": "n6", "label": "browser retrieval" },
+    { "id": "e6", "from": "n4", "to": "n7", "label": "raw content" },
+    { "id": "e7", "from": "n6", "to": "n7", "label": "page content" },
+    { "id": "e8", "from": "n7", "to": "n8", "label": "extracted + provenance" },
+    { "id": "e9", "from": "n8", "to": "n9", "label": "source-backed claims" },
+    { "id": "e10", "from": "n9", "to": "n10", "label": "citation verification" },
+    { "id": "e11", "from": "n10", "to": "n11", "label": "verified citations" },
+    { "id": "e12", "from": "n11", "to": "n0", "label": "research report" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Source: docs/architecture/research/RESEARCH_ARCHITECTURE.md",
+        "22 research subsystem components",
+        "20 research invariants"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Obscura project identity ambiguous; integration UNVERIFIED",
+        "Browser sessions require explicit user consent",
+        "Citations only from retrieved sources, never model memory",
+        "No CAPTCHA or MFA bypass, no silent credential access"
+      ]
+    }
+  ]
+}

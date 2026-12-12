@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "diagram_type": "explainer",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Multilingual Interaction Explainer",
+    "id": "mitra-phase-05-multilingual"
+  },
+  "answer": {
+    "summary": "Multilingual architecture supports English, Hindi, Bengali, Banglish, Hinglish, and mixed Bengali-Hindi-English speech. Language identification timing, code-switching recognition, transliteration, and native-script preservation are specified as proposed contracts.",
+    "reasons": [
+      "Automatic language identification supports EN, HI, BN and code-switching.",
+      "User-preferred, per-session, and per-utterance language selection are specified.",
+      "Code-switching processing flow normalizes mixed-language commands.",
+      "Fallback to English when language confidence is insufficient."
+    ],
+    "scope": "Phase 05 documentation proposal only; see docs/architecture/voice/MULTILINGUAL_INTERACTION.md"
+  },
+  "sources": [
+    {
+      "id": "design",
+      "title": "Phase 05 Voice Architecture — Multilingual Interaction",
+      "url": "https://mitra-os.example.com/docs/architecture/voice/MULTILINGUAL_INTERACTION.md"
+    }
+  ],
+  "panels": [
+    {
+      "id": "supported-languages",
+      "title": "Supported languages and examples",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "language-examples",
+          "items": [
+            {
+              "id": "ex-1",
+              "text": "English — 'Mitra, open Notepad.'",
+              "detail": "Opens Notepad application."
+            },
+            {
+              "id": "ex-2",
+              "text": "Bengali — 'Mitra, amar kal sokale class ache, reminder set kore dao.'",
+              "detail": "Sets a reminder for tomorrow morning class."
+            },
+            {
+              "id": "ex-3",
+              "text": "Hindi — 'Mitra, mera Google Calendar check karo.'",
+              "detail": "Checks Google Calendar."
+            },
+            {
+              "id": "ex-4",
+              "text": "Code-switch — 'Mitra, set reminder for kal subah 6 ta.'",
+              "detail": "Mixed Bengali-English reminder."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-detection",
+      "title": "Language detection decision tree",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "detection-flow",
+          "items": [
+            {
+              "id": "det-1",
+              "text": "Utterance received",
+              "detail": "STT produces transcript."
+            },
+            {
+              "id": "det-2",
+              "text": "Language confidence check",
+              "detail": "Is detected language confidence high?"
+            },
+            {
+              "id": "det-3",
+              "text": "User preferred language",
+              "detail": "Use user's stored preference."
+            },
+            {
+              "id": "det-4",
+              "text": "Session language",
+              "detail": "Use current session language."
+            },
+            {
+              "id": "det-5",
+              "text": "Per-utterance detection",
+              "detail": "Detect language from current utterance."
+            },
+            {
+              "id": "det-6",
+              "text": "Fallback: English",
+              "detail": "Default when confidence is insufficient."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "code-switching",
+      "title": "Code-switching processing flow",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "cs-flow",
+          "items": [
+            {
+              "id": "cs-1",
+              "text": "Audio input",
+              "detail": "Mixed-language speech captured."
+            },
+            {
+              "id": "cs-2",
+              "text": "Speech recognition",
+              "detail": "STT produces mixed transcript."
+            },
+            {
+              "id": "cs-3",
+              "text": "Language detection",
+              "detail": "Identify languages present."
+            },
+            {
+              "id": "cs-4",
+              "text": "Mixed-language normalization",
+              "detail": "Normalize code-switched command."
+            },
+            {
+              "id": "cs-5",
+              "text": "Transliteration if needed",
+              "detail": "Convert script as required."
+            },
+            {
+              "id": "cs-6",
+              "text": "Intent classification",
+              "detail": "Route to capability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety and fallback",
+      "blocks": [
+        {
+          "type": "steps",
+          "id": "safety-flow",
+          "items": [
+            {
+              "id": "sf-1",
+              "text": "No translation of proper names",
+              "detail": "File paths, IDs, technical terms preserved."
+            },
+            {
+              "id": "sf-2",
+              "text": "Native script preserved",
+              "detail": "Bengali script, Devanagari, Latin kept."
+            },
+            {
+              "id": "sf-3",
+              "text": "Fallback on low confidence",
+              "detail": "Use preferred language or English."
+            },
+            {
+              "id": "sf-4",
+              "text": "UNVERIFIED claims",
+              "detail": "Bengali / Hindi code-switching accuracy not benchmarked."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

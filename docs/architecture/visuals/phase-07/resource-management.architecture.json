@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Resource Management",
+    "subtitle": "Proposed design only; no resource manager implemented",
+    "output": "docs/architecture/visuals/phase-07/resource-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "selects resource profile"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Research Supervisor",
+      "sublabel": "admission control, budget enforcement"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Ultra Lite (4 GB)",
+      "sublabel": "HTTP-first, lazy browser"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Balanced (8 GB)",
+      "sublabel": "moderate concurrency, conditional browser"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Performance (16 GB+)",
+      "sublabel": "higher concurrency, larger caches"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Browser Process Policy",
+      "sublabel": "temporary sessions, cleanup after task"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "select resource profile" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "Ultra Lite limits" },
+    { "id": "e2", "from": "n1", "to": "n3", "label": "Balanced limits" },
+    { "id": "e3", "from": "n1", "to": "n4", "label": "Performance limits" },
+    { "id": "e4", "from": "n1", "to": "n5", "label": "browser process policy" },
+    { "id": "e5", "from": "n5", "to": "n1", "label": "session cleanup" },
+    { "id": "e6", "from": "n1", "to": "n0", "label": "resource-aware plan" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/RESOURCE_MANAGEMENT.md",
+        "3 resource profiles: Ultra Lite / Balanced / Performance",
+        "All resource budgets UNBENCHMARKED",
+        "Browser process policy: temporary sessions only"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "No permanent browser process",
+        "Per-session RAM/CPU bounds",
+        "Page size limits, concurrent fetch limits",
+        "No mandatory Docker, WSL, Python, or Node.js"
+      ]
+    }
+  ]
+}

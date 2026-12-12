@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Multi-model routing — proposed pipeline",
+    "subtitle": "Phase 03 design only; scoring weights illustrative, not measured",
+    "output": "docs/architecture/visuals/phase-03/model-routing.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "r0",
+      "type": "external",
+      "label": "Inference request",
+      "sublabel": "Bounded request envelope"
+    },
+    {
+      "id": "r1",
+      "type": "backend",
+      "label": "Hard eligibility filters"
+    },
+    {
+      "id": "r2",
+      "type": "backend",
+      "label": "Candidate set",
+      "sublabel": "Models passing all hard filters"
+    },
+    {
+      "id": "r3",
+      "type": "backend",
+      "label": "Scoring policy",
+      "sublabel": "Quality, latency, efficiency, reliability, quota, resources"
+    },
+    {
+      "id": "r4",
+      "type": "backend",
+      "label": "Deterministic tie-break",
+      "sublabel": "Health, remaining quota, provider ID, model ID"
+    },
+    {
+      "id": "r5",
+      "type": "backend",
+      "label": "Selected route",
+      "sublabel": "Provider + credential + quota lease"
+    },
+    {
+      "id": "r6",
+      "type": "backend",
+      "label": "Automatic fallback",
+      "sublabel": "Next eligible candidate on failure"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "r0", "to": "r1", "label": "filter" },
+    { "id": "e1", "from": "r1", "to": "r2", "label": "candidates" },
+    { "id": "e2", "from": "r2", "to": "r3", "label": "score" },
+    { "id": "e3", "from": "r3", "to": "r4", "label": "rank" },
+    { "id": "e4", "from": "r4", "to": "r5", "label": "select best" },
+    { "id": "e5", "from": "r5", "to": "r6", "label": "on failure" },
+    { "id": "e6", "from": "r6", "to": "r1", "label": "retry with next candidate" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed routing pipeline, not implemented",
+        "Weights are UNVERIFIED placeholders; no fabricated performance scores"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Hard filters (all must pass)",
+      "items": [
+        "Required capability", "Privacy eligibility", "Free-tier eligibility",
+        "Available quota", "Provider health", "Context compatibility", "Authorization"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Hard eligibility filters",
+      "items": [
+        "Capability, privacy, free-tier, quota, health, context, authorization"
+      ]
+    }
+  ]
+}

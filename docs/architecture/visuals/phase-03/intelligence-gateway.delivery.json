@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ead03b8c-c0a6-462e-a645-ae8111650fcf",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\intelligence-gateway.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\intelligence-gateway.html",
+  "specification": {
+    "sha256": "87beedb233cffafeeabec78f013636e132fd3cbef685ac6b6dfaa7b506a6d1ca",
+    "bytes": 3987
+  },
+  "artifact": {
+    "sha256": "e77c69bb89de7c527daec19d95a9b977a4b3a46f3f7bb62654c1062e43f424f6",
+    "bytes": 948581
+  }
+}

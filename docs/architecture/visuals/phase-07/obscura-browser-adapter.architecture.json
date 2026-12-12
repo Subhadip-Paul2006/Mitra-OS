@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Obscura and Provider-Neutral Browser Adapter",
+    "subtitle": "Proposed design only; Obscura integration UNVERIFIED",
+    "output": "docs/architecture/visuals/phase-07/obscura-browser-adapter.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Dynamic Web Page",
+      "sublabel": "JavaScript-rendered content"
+    },
+    {
+      "id": "n1",
+      "type": "security",
+      "label": "Obscura Adapter UNVERIFIED",
+      "sublabel": "ambiguous project identity, fallback only"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Provider-Neutral Browser Adapter",
+      "sublabel": "CDP / WebDriver BiDi abstraction"
+    },
+    {
+      "id": "n3",
+      "type": "external",
+      "label": "Chrome / Edge",
+      "sublabel": "isolated automation profile"
+    },
+    {
+      "id": "n4",
+      "type": "security",
+      "label": "Permission Gateway",
+      "sublabel": "explicit consent, read-only actions"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "Obscura retrieval (UNVERIFIED)" },
+    { "id": "e1", "from": "n1", "to": "n2", "label": "fallback to browser adapter" },
+    { "id": "e2", "from": "n2", "to": "n4", "label": "request consent" },
+    { "id": "e3", "from": "n4", "to": "n2", "label": "approve / deny" },
+    { "id": "e4", "from": "n2", "to": "n3", "label": "launch + navigate + terminate" },
+    { "id": "e5", "from": "n3", "to": "n2", "label": "session ready + page content" },
+    { "id": "e6", "from": "n2", "to": "n0", "label": "extracted content" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/OBSCURA_INTEGRATION.md and BROWSER_INTEGRATION.md",
+        "Obscura project identity ambiguous; 5+ distinct projects found",
+        "Provider-neutral browser adapter lifecycle",
+        "UNVERIFIED integration, reservations for future verification"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Obscura marked UNVERIFIED; no installation or execution",
+        "Browser sessions require explicit user consent",
+        "Isolated profiles separate from personal profiles",
+        "No credential reading, no CAPTCHA/MFA bypass"
+      ]
+    }
+  ]
+}

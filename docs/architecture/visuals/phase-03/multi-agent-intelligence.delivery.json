@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "29c1dadd-675d-43f9-92d9-f9191c49618b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\multi-agent-intelligence.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\multi-agent-intelligence.html",
+  "specification": {
+    "sha256": "aabbf2ecfdcf53b4509e64c76b052749bc4761c119634f207b743e58c603fc44",
+    "bytes": 2857
+  },
+  "artifact": {
+    "sha256": "60ec5e3256edae722f14e10d1a0551a81d3edc44e6e3a4b943b6a49da4e7a2c4",
+    "bytes": 939991
+  }
+}

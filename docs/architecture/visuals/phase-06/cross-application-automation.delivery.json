@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "21932521-d349-4801-826a-020d15fb94aa",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\cross-application-automation.explainer.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-06\\cross-application-automation.html",
+  "specification": {
+    "sha256": "212b780cf7aaaa40325db794e20c35aea4b2b52cfcf2143231295f788494574a",
+    "bytes": 4089
+  },
+  "artifact": {
+    "sha256": "dde6466366084a836000b380059c47a006891715cf9f16de486c4e6bc4d49a4b",
+    "bytes": 194238
+  },
+  "explainer": {
+    "preparedSha256": "cddff9b8c9dd54a71d6365a5587c2a3a8943e43c49944c19386b2414ae32af19",
+    "dependencies": []
+  }
+}

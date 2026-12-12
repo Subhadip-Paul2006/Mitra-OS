@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "2b7f2e42-e16a-48af-9418-e6664bf72be6",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-04\\memory-security.html",
+  "specification": {
+    "sha256": "469c166b069a851c55724e0939cd99eacd4661079be0bc078aa72025370395d8",
+    "bytes": 2792
+  },
+  "artifact": {
+    "sha256": "bc12bea85c113d75778fae467967dc3de594739d1c0cef6123ac917bb97c3214",
+    "bytes": 938484
+  }
+}

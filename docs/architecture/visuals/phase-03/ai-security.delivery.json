@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "452dc8ba-6193-4dc9-9fec-69728557e709",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\ai-security.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\ai-security.html",
+  "specification": {
+    "sha256": "bd0547db2fbe488e39937f9c7cd6c970a18b8b40508a123b3bccf9165f4d75ed",
+    "bytes": 2418
+  },
+  "artifact": {
+    "sha256": "77e32ad3f01e18c42547f9828a53f6fdc4f0cdd8d9500c2e73bc077f7f93ca5c",
+    "bytes": 937149
+  }
+}

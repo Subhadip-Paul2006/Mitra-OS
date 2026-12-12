@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra User Journeys",
+    "subtitle": "Phase 12 design only; 32 journeys, Mermaid validation BLOCKED",
+    "output": "docs/architecture/visuals/phase-12/user-journeys.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Executes 32 required journeys"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Onboarding / First Launch",
+      "sublabel": "Journey 1-2"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Chat / Voice",
+      "sublabel": "Journey 5-8"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Tray / Command Launcher",
+      "sublabel": "Journey 11-14"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Automation / Tasks",
+      "sublabel": "Journey 15-17"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "Code / Research",
+      "sublabel": "Journey 18-19"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "Connectors / Memory / Privacy",
+      "sublabel": "Journey 20-23"
+    },
+    {
+      "id": "n7",
+      "type": "security",
+      "label": "Update / Crash / Uninstall",
+      "sublabel": "Journey 25-29"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Accessibility / Performance",
+      "sublabel": "Journey 23, 30"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n0",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n0",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n0",
+      "to": "n4",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e4",
+      "from": "n0",
+      "to": "n5",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e5",
+      "from": "n0",
+      "to": "n6",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e6",
+      "from": "n0",
+      "to": "n7",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e7",
+      "from": "n0",
+      "to": "n8",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed user journeys, not validated",
+        "32 required journeys documented"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Mermaid CLI validation BLOCKED",
+        "Diagrams manually reviewed only"
+      ]
+    }
+  ]
+}

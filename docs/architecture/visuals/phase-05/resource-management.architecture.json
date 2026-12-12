@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 05 — Low-Resource Voice Architecture",
+    "subtitle": "Proposed design only; no resource management implemented",
+    "output": "docs/architecture/visuals/phase-05/resource-management.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "backend",
+      "label": "Ultra Lite (4 GB)",
+      "sublabel": "Lightweight wake-word, models unloaded idle"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Balanced (8 GB)",
+      "sublabel": "Full wake-word, models on demand"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Performance (16 GB+)",
+      "sublabel": "Full voice, cloud optional"
+    },
+    {
+      "id": "n3",
+      "type": "backend",
+      "label": "Wake-word model",
+      "sublabel": "Always loaded, lightweight"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "VAD model",
+      "sublabel": "Lightweight on Ultra Lite"
+    },
+    {
+      "id": "n5",
+      "type": "backend",
+      "label": "STT model",
+      "sublabel": "Unloaded when idle on Ultra Lite"
+    },
+    {
+      "id": "n6",
+      "type": "backend",
+      "label": "TTS model",
+      "sublabel": "Windows SAPI on Ultra Lite"
+    },
+    {
+      "id": "n7",
+      "type": "backend",
+      "label": "Resource admission",
+      "sublabel": "Checks RAM/CPU before model load"
+    },
+    {
+      "id": "n8",
+      "type": "backend",
+      "label": "Degradation controller",
+      "sublabel": "Low RAM, high CPU, thermal, battery"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n7", "label": "admission check" },
+    { "id": "e1", "from": "n1", "to": "n7", "label": "admission check" },
+    { "id": "e2", "from": "n2", "to": "n7", "label": "admission check" },
+    { "id": "e3", "from": "n7", "to": "n3", "label": "grant / deny" },
+    { "id": "e4", "from": "n7", "to": "n4", "label": "grant / deny" },
+    { "id": "e5", "from": "n7", "to": "n5", "label": "grant / deny" },
+    { "id": "e6", "from": "n7", "to": "n6", "label": "grant / deny" },
+    { "id": "e7", "from": "n8", "to": "n0", "label": "degrade" },
+    { "id": "e8", "from": "n8", "to": "n1", "label": "degrade" },
+    { "id": "e9", "from": "n8", "to": "n2", "label": "degrade" },
+    { "id": "e10", "from": "n3", "to": "n0", "label": "used by" },
+    { "id": "e11", "from": "n5", "to": "n0", "label": "used by" },
+    { "id": "e12", "from": "n6", "to": "n0", "label": "used by" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not implemented",
+        "Source: docs/architecture/voice/RESOURCE_MANAGEMENT.md",
+        "All resource budgets UNBENCHMARKED"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Resource admission before model activation",
+        "Graceful degradation under pressure",
+        "No crash on resource exhaustion"
+      ]
+    }
+  ]
+}

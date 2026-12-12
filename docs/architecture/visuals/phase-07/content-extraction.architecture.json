@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra OS Phase 07 — Content Extraction",
+    "subtitle": "Proposed design only; no extraction runtime implemented",
+    "output": "docs/architecture/visuals/phase-07/content-extraction.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "Raw Content",
+      "sublabel": "HTML, PDF, DOCX, etc."
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Content Extractor",
+      "sublabel": "12 format pipeline"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Document Parser",
+      "sublabel": "PDF, DOCX, EPUB parsing"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "OCR Fallback",
+      "sublabel": "conditional, image-based documents"
+    },
+    {
+      "id": "n4",
+      "type": "backend",
+      "label": "Source Registry",
+      "sublabel": "provenance fields, content hash"
+    },
+    {
+      "id": "n5",
+      "type": "security",
+      "label": "Size Limits",
+      "sublabel": "bounded extraction memory"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "n0", "to": "n1", "label": "raw content" },
+    { "id": "e1", "from": "n1", "to": "n5", "label": "size check" },
+    { "id": "e2", "from": "n1", "to": "n2", "label": "document parse" },
+    { "id": "e3", "from": "n2", "to": "n3", "label": "OCR if image-based" },
+    { "id": "e4", "from": "n3", "to": "n1", "label": "OCR text" },
+    { "id": "e5", "from": "n1", "to": "n4", "label": "extract + provenance" },
+    { "id": "e6", "from": "n4", "to": "n0", "label": "registered source" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Source: docs/architecture/research/CONTENT_EXTRACTION.md",
+        "12 format table (HTML, PDF, DOCX, EPUB, etc.)",
+        "Extraction pipeline flowchart",
+        "OCR conditional fallback, quality guarantees"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Bounded extraction memory per page",
+        "Page size limits configurable",
+        "Untrusted document parsing sandboxed",
+        "Provenance fields recorded for every extraction"
+      ]
+    }
+  ]
+}

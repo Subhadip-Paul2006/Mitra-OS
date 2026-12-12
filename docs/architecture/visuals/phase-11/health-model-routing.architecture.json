@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Mitra Health Model Routing",
+    "subtitle": "Phase 11 design only; no runtime component implemented",
+    "output": "docs/architecture/visuals/phase-11/health-model-routing.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "n0",
+      "type": "external",
+      "label": "User",
+      "sublabel": "Submits health request"
+    },
+    {
+      "id": "n1",
+      "type": "backend",
+      "label": "Phase 03 AI Gateway",
+      "sublabel": "Routing pipeline; hard eligibility filters"
+    },
+    {
+      "id": "n2",
+      "type": "backend",
+      "label": "Model Capability Registry",
+      "sublabel": "6 model classes; none clinically validated"
+    },
+    {
+      "id": "n3",
+      "type": "security",
+      "label": "Clinical Safety Engine",
+      "sublabel": "Gates all model outputs"
+    },
+    {
+      "id": "n4",
+      "type": "database",
+      "label": "Health Audit Manager",
+      "sublabel": "Records routing decisions"
+    }
+  ],
+  "connections": [
+    {
+      "id": "e0",
+      "from": "n0",
+      "to": "n1",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e1",
+      "from": "n1",
+      "to": "n2",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e2",
+      "from": "n1",
+      "to": "n3",
+      "label": "proposed flow"
+    },
+    {
+      "id": "e3",
+      "from": "n1",
+      "to": "n4",
+      "label": "proposed flow"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed architecture, not a deployed runtime",
+        "Reuses Phase 03 gateway; no model selected"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Cloud model use requires explicit user consent",
+        "Model output treated as untrusted input"
+      ]
+    }
+  ]
+}

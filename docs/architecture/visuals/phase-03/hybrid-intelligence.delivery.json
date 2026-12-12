@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "21e3784b-56ee-443b-9302-10a24031a7da",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\hybrid-intelligence.architecture.json",
+  "output": "D:\\Mitra OS\\docs\\architecture\\visuals\\phase-03\\hybrid-intelligence.html",
+  "specification": {
+    "sha256": "63ac6b7cf50c45eacc1afa105e890b6dafac9d81f472211511c7a00ea8e48ead",
+    "bytes": 2571
+  },
+  "artifact": {
+    "sha256": "691c767aec9067616bd2ea7d8f85d9bd5a8b3584389933edb84e37502ddc8e81",
+    "bytes": 937668
+  }
+}

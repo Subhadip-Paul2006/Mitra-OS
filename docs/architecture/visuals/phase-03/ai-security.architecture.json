@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "AI privacy and security — proposed trust boundaries",
+    "subtitle": "Phase 03 design only; no security controls implemented",
+    "output": "docs/architecture/visuals/phase-03/ai-security.html",
+    "quality_profile": "showcase",
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "s0",
+      "type": "external",
+      "label": "Untrusted input",
+      "sublabel": "Voice, web, MCP, provider output"
+    },
+    {
+      "id": "s1",
+      "type": "security",
+      "label": "Trust boundary",
+      "sublabel": "User session"
+    },
+    {
+      "id": "s2",
+      "type": "backend",
+      "label": "Prompt injection containment",
+      "sublabel": "Separate source content from instructions"
+    },
+    {
+      "id": "s3",
+      "type": "security",
+      "label": "Permission gate",
+      "sublabel": "Model cannot self-authorize"
+    },
+    {
+      "id": "s4",
+      "type": "database",
+      "label": "Credential store",
+      "sublabel": "DPAPI-encrypted; opaque references"
+    },
+    {
+      "id": "s5",
+      "type": "backend",
+      "label": "Sensitive-data routing",
+      "sublabel": "Provider eligibility matrix by data classification"
+    },
+    {
+      "id": "s6",
+      "type": "backend",
+      "label": "Response validation",
+      "sublabel": "Treat model output as untrusted"
+    }
+  ],
+  "connections": [
+    { "id": "e0", "from": "s0", "to": "s2", "label": "sanitize" },
+    { "id": "e1", "from": "s2", "to": "s1", "label": "enter session" },
+    { "id": "e2", "from": "s1", "to": "s3", "label": "authorize action" },
+    { "id": "e3", "from": "s3", "to": "s4", "label": "lookup credential" },
+    { "id": "e4", "from": "s1", "to": "s5", "label": "route by classification" },
+    { "id": "e5", "from": "s5", "to": "s6", "label": "validate response" },
+    { "id": "e6", "from": "s6", "to": "s1", "label": "return to user" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Scope",
+      "items": [
+        "Proposed security controls, not implemented",
+        "Raw keys never in markdown, config, logs, Graphify, Archify, payloads, crash reports"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Data classifications",
+      "items": [
+        "Public, Internal, Personal, Sensitive, Medical, Credential, Restricted"
+      ]
+    }
+  ]
+}
